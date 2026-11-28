@@ -4,10 +4,15 @@ Tap it. Know it. NFC stickers + a shared app that logs household tasks with time
 
 This is the web version: each sticker holds a link (`…/?t=<sticker-id>`). Tapping a sticker with an iPhone (XS or newer) or an Android phone opens Knowd and logs the tap.
 
+## Admin dashboard
+Open `admin.html` (e.g. devin717.github.io/knowd/admin.html). Only accounts on the admin list can see it. Run `admin2.sql` once to set it up; the first account ever created becomes the admin.
+
 ## Files
 - `index.html`: the whole app
 - `config.js`: your Supabase Project URL and publishable/anon key (never the secret/service_role key)
 - `schema.sql`: database tables and security rules. Run once in Supabase → SQL Editor.
+- `admin2.sql`: admin dashboard + customer messaging. Run once after schema.sql.
+- `admin.html`: the admin dashboard
 - `supabase.js`: Supabase client library (v2.115.0)
 - `manifest.webmanifest`, icons: Add to Home Screen support
 

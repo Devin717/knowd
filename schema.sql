@@ -122,6 +122,8 @@ create policy "taps insert" on public.taps for insert with check (
 drop policy if exists "taps delete" on public.taps;
 create policy "taps delete" on public.taps for delete using (public.is_member(household_id));
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.households, public.members, public.tags, public.taps to authenticated;
 grant execute on function public.create_household(text, text) to authenticated;
 grant execute on function public.join_household(text, text) to authenticated;
 grant execute on function public.is_member(uuid) to authenticated;

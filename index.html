@@ -29,7 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:10px}
 .app{max-width:520px;margin:0 auto;padding:6px 16px calc(120px + env(safe-area-inset-bottom))}
@@ -254,6 +254,8 @@ body{padding-top:env(safe-area-inset-top)}
 .steps li::after{content:counter(s);order:-1;flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-t);color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center}
 .linkbox{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mute);word-break:break-all;padding:12px 14px}
 .code{font-size:34px;font-weight:700;letter-spacing:.18em;text-align:center;padding:10px 0 2px;font-variant-numeric:tabular-nums}
+.bub{max-width:84%;padding:10px 13px;border-radius:18px;font-size:15px;margin:6px 0;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}.bub.me{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:6px}.bub.k{background:var(--card);border-bottom-left-radius:6px}.bub small{display:block;font-size:11.5px;opacity:.7;margin-top:4px;white-space:normal}
+.ta{width:100%;min-height:110px;border:0;outline:0;background:var(--fill2);border-radius:12px;padding:12px;font-size:16px;color:var(--ink);resize:vertical;margin-top:12px}
 .cfgwarn{background:var(--orange-t);color:var(--orange);border-radius:14px;padding:14px;font-size:14px;margin-top:16px}
 </style>
 </head>
@@ -268,8 +270,8 @@ body{padding-top:env(safe-area-inset-top)}
   <button class="btn" data-act="okclose">Done</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js"></script>
-<script src="supabase.js"></script>
+<script src="config.js?v=2"></script>
+<script src="supabase.js?v=2115"></script>
 <script>
 {
 /* ================= setup ================= */
@@ -310,7 +312,7 @@ const ago=t=>{const m=(Date.now()-t)/MIN;if(m<1)return'Just now';if(m<60)return 
 const dayName=t=>{const dd=dayDiff(Date.now(),t);if(dd===0)return'Today';if(dd===1)return'Yesterday';return new Date(t).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})};
 
 /* ================= state ================= */
-let U=null,H=null,M=[],T=[],L=[],notes=[],noted={};
+let U=null,H=null,M=[],T=[],L=[],notes=[],noted={},TH=[],TM={},isAdmin=false,htype='Question',sending=false;
 let screen='loading',view='home',room='All',hq='',hm='all',ht='all';
 let sheetKind=null,sheetArg=null,draft=null,delAsk=false,toastFn=null,busy=false,authMode='signup',authMsg='',authErr='',chan=null,onb={step:'choose',err:''};
 const me=()=>U&&U.id;
@@ -348,6 +350,7 @@ const sortL=()=>L.sort((a,b)=>b.t-a.t);
 /* ================= data ================= */
 async function q(p){const {data,error}=await p;if(error)throw error;return data}
 async function loadHousehold(){
+  try{if(await q(sb.rpc('am_suspended'))){screen='suspended';return render()}}catch(e){}
   const rows=await q(sb.from('members').select('household_id').eq('user_id',me()));
   if(!rows.length){screen='onboard';return render()}
   let hid=null;try{hid=localStorage.getItem('knowd-hh')}catch(e){}
@@ -362,6 +365,8 @@ async function loadAll(hid){
     q(sb.from('tags').select('*').eq('household_id',hid).order('created_at')),
     q(sb.from('taps').select('id,tag_id,user_id,source,created_at').eq('household_id',hid).gte('created_at',since).order('created_at',{ascending:false}).limit(3000))]);
   H=hh;M=mm;T=tt;L=ll.map(toTap);
+  try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){TH=[]}
+  try{isAdmin=!!(await q(sb.rpc('is_admin')))}catch(e){isAdmin=false}
   try{localStorage.setItem('knowd-hh',hid)}catch(e){}
   screen='app';$('tabbar').hidden=false;render();subscribe();checkLate();
   const pend=takePending();if(pend)setTimeout(()=>doTap(pend,'nfc'),250);
@@ -376,9 +381,14 @@ function subscribe(){
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'taps'},p=>{const id=p.old&&p.old.id;if(id&&L.some(x=>x.id===id)){L=L.filter(x=>x.id!==id);refresh()}})
    .on('postgres_changes',{event:'*',schema:'public',table:'tags',filter:f},async()=>{T=await q(sb.from('tags').select('*').eq('household_id',H.id).order('created_at'));refresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'members',filter:f},async()=>{M=await q(sb.from('members').select('*').eq('household_id',H.id).order('created_at'));refresh()})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`owner_id=eq.${me()}`},async p=>{const m=p.new;if(TM[m.thread_id]&&!TM[m.thread_id].some(x=>x.id===m.id))TM[m.thread_id].push(m);
+      try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){}
+      if(m.from_admin){const viewing=sheetKind==='convo'&&sheetArg===m.thread_id;if(viewing){try{await sb.rpc('support_mark_read',{p_thread:m.thread_id})}catch(e){}const t=TH.find(x=>x.id===m.thread_id);if(t)t.customer_unread=false}
+        else{notes.push({t:Date.now(),tag:null,text:'The Knowd team replied to your message',read:false});toast(`${ic('send',17)}Knowd replied to your message`,'View',()=>openConvo(m.thread_id))}}
+      refresh()})
    .subscribe();
 }
-function refresh(){if(screen!=='app')return;const a=document.activeElement;const typing=a&&a.tagName==='INPUT'&&a.closest('#sheet');if(sheetKind&&!typing)renderSheet();if(!(a&&a.tagName==='INPUT'&&a.closest('#root')))render()}
+function refresh(){if(screen!=='app')return;const a=document.activeElement;const typing=a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.closest('#sheet');if(sheetKind&&!typing)renderSheet();if(!(a&&a.tagName==='INPUT'&&a.closest('#root')))render()}
 async function updTag(id,patch){const t=tagOf(id);if(!t)return;Object.assign(t,patch);refresh();try{await q(sb.from('tags').update(patch).eq('id',id))}catch(e){toast('Could not save: '+esc(e.message))}}
 function takePending(){let v=null;try{const raw=localStorage.getItem('knowd-pending');if(raw){const o=JSON.parse(raw);if(Date.now()-o.at<10*MIN)v=o.id;localStorage.removeItem('knowd-pending')}}catch(e){}return v}
 
@@ -460,7 +470,7 @@ function vHome(){
   ${T.length?`<div class="fp">${rooms.map(r=>`<button class="${r===room?'on':''}" data-act="room" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
   <div class="grid">${shown.map(({t,s})=>`<div class="tc ${s.k}"><button class="tcm" data-act="detail" data-id="${esc(t.id)}" aria-label="${esc(t.name)}">${tile(t,'',20)}<span class="tcn">${esc(t.name)}</span><span class="tcs">${pill(s)}<small>${s.k==='done'&&s.l?av(s.l.user_id,16)+esc(mname(s.l.user_id)):t.assign?'For '+(t.assign===me()?'you':esc(mem(t.assign).name)):esc(t.room||schedLabel(t))}</small></span></button><button class="tmore" data-act="tap" data-id="${esc(t.id)}" aria-label="Log ${esc(t.name)} now">${ic('ccheck',22,2)}</button></div>`).join('')}</div>`
   :`<div class="group" style="margin-top:6px"><div class="center" style="padding:28px 16px">${tile({icon:'nfc',color:'blue'},'l',30)}<h3 style="margin-top:8px">No stickers yet</h3><p>Add one, write it to an NFC sticker, and tap to check things off.</p></div></div>`}
-  <p class="foot">Tap a sticker with your phone, or tap ✓ on a card to log it</p>`;
+  <p class="foot"><button class="link" style="font-size:14px;min-height:40px" data-act="help">${ic('send',15)}Questions or feedback? Message us${unread()?` · ${unread()} new`:''}</button><br>Tap a sticker with your phone, or tap ✓ on a card to log it</p>`;
 }
 function vHistory(){
   const tagOpts=`<option value="all">All stickers</option>`+T.map(t=>`<option value="${esc(t.id)}" ${ht===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
@@ -512,7 +522,7 @@ function render(){
   if(screen==='app'){root.innerHTML=`<div class="app"><main>${V[view]()}</main></div>`;
     $('tabs').innerHTML=TABS.map(x=>x?`<button class="tab ${view===x[0]?'on':''}" data-act="go" data-v="${x[0]}" ${view===x[0]?'aria-current="page"':''}>${ic(x[2],24,view===x[0]?2.3:1.9)}${x[1]}</button>`:`<button class="tab" data-act="fab" aria-label="Log a sticker"><span class="scanb">${ic('nfc',22,2.2)}</span></button>`).join('');return}
   $('tabbar').hidden=true;
-  root.innerHTML=screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
+  root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Knowd account is paused. Reply to the Knowd team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
 }
 
 /* ================= sheets ================= */
@@ -531,7 +541,7 @@ const SH={
     const s=stat(t),es=L.filter(e=>e.tag_id===id),wk=es.filter(e=>e.t>=shiftDay(Date.now(),-6)).length,c=col(t.color),rem=r5(t.remind);
     return shd('Sticker')+`<div class="dh">${tile(t,'l',30)}<div class="g"><h3>${esc(t.name)}</h3>${pill(s)}</div></div>
     <button class="btn" data-act="tap" data-id="${esc(t.id)}">${ic('ccheck',20,2.2)}Log it now</button>
-    <div class="kd" style="margin-top:12px"><div><span>Streak</span><b>${t.sched_type==='daily'?streak(t.id)+' days':'—'}</b></div><div><span>This week</span><b>${wk}</b></div><div><span>Usually</span><b>${usual(t.id)}</b></div></div>
+    <div class="kd" style="margin-top:12px"><div><span>Streak</span><b>${t.sched_type==='daily'?(n=>n+(n===1?' day':' days'))(streak(t.id)):'—'}</b></div><div><span>This week</span><b>${wk}</b></div><div><span>Usually</span><b>${usual(t.id)}</b></div></div>
     <div class="group"><label class="fr"><span>Name</span><input class="fi" data-f="name" data-id="${esc(t.id)}" value="${esc(t.name)}" maxlength="40"></label>
     <label class="fr"><span>Room</span><input class="fi" data-f="room" data-id="${esc(t.id)}" value="${esc(t.room||'')}" maxlength="20" placeholder="None"></label></div>
     <p class="sl">Repeats</p><div class="group fpad">${opts(SCHED,schedKey(t),'sched',t.id)}</div>
@@ -563,10 +573,21 @@ const SH={
     return shd('Settings')+`<div class="dh">${av(me(),56)}<div class="g"><h3 style="margin:0">${esc(m.name)}</h3><p class="ls" style="font-size:14px">${esc(U.email||'')}</p></div></div>
     <div class="group"><label class="fr"><span>Your name</span><input class="fi" id="s-name" value="${esc(m.name)}" maxlength="24"></label>
     <label class="fr"><span>Household</span><input class="fi" id="s-home" value="${esc(H.name)}" maxlength="40"></label></div>
+    <p class="sl">Help</p><div class="group"><button class="r" data-act="help"><span class="ti s" style="--c:${COL.blue}">${ic('send',16)}</span><div class="g"><b>Message the Knowd team</b><small>Questions, feedback, problems or ideas</small></div>${unread()?`<span class="pill due" style="background:var(--brand-t);color:var(--brand)">${unread()} new</span>`:''}${ic('chev',18)}</button>
+    ${isAdmin?`<a class="r" href="admin.html" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.indigo}">${ic('shield',16)}</span><div class="g"><b>Admin dashboard</b><small>Only you can see this</small></div>${ic('chev',18)}</a>`:''}</div>
     <p class="sl">Invite code</p><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>
     <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Knowd in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Knowd and log the tap.</div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
     <p class="foot">Knowd · early version</p>`},
+  help(){const cs=TH;
+    return shd('Message Knowd','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
+    <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Knowd better?'}[htype]}"></textarea></div>
+    <div style="margin-top:12px"><button class="btn" data-act="hsend" ${sending?'disabled':''}>${ic('send',18)}${sending?'Sending…':'Send to Knowd'}</button></div>
+    ${cs.length?`<p class="sl">Your conversations</p><div class="group">${cs.map(c=>`<button class="r" data-act="convo" data-id="${esc(c.id)}"><span class="ti s" style="--c:${{Question:COL.blue,Feedback:COL.green,Problem:COL.red,Idea:COL.indigo}[c.type]||COL.blue}">${ic({Question:'send',Feedback:'heart',Problem:'warn',Idea:'star'}[c.type]||'send',16)}</span><div class="g"><b>${esc(c.subject)}</b><small>${c.status==='resolved'?'Resolved':c.customer_unread?'New reply':'Sent'} · ${ago(Date.parse(c.updated_at))}</small></div>${c.customer_unread?'<span class="pill due" style="background:var(--brand-t);color:var(--brand)">New</span>':''}${ic('chev',18)}</button>`).join('')}</div>`:''}`},
+  convo(id){const c=TH.find(x=>x.id===id),ms=TM[id];if(!c){closeSheet();return''}
+    return shd(esc(c.type),c.started_by_admin?'Message from the Knowd team':'Conversation with the Knowd team')+(ms?`<div>${ms.map(m=>`<div class="bub ${m.from_admin?'k':'me'}">${esc(m.body)}<small>${m.from_admin?'Knowd team':'You'} · ${tm(Date.parse(m.created_at))}, ${esc(dayName(Date.parse(m.created_at)).toLowerCase())}</small></div>`).join('')}</div>
+    ${ms.length&&!ms[ms.length-1].from_admin?'<p class="scap" style="margin-top:10px">Sent. You\'ll see our reply here.</p>':''}`:'<div class="loading" style="min-height:120px"><div class="spin"></div></div>')+
+    `<textarea id="c-reply" class="ta" style="min-height:70px" maxlength="4000" placeholder="Write a reply…"></textarea><div style="margin-top:10px"><button class="btn t" data-act="creply" data-id="${esc(c.id)}" ${sending?'disabled':''}>${ic('send',18)}${sending?'Sending…':'Send'}</button></div>`},
   invite(){return shd('Invite to '+esc(H.name))+`<div class="center"><span class="ti l" style="--c:${COL.teal}">${ic('userplus',28)}</span><p>They create an account and enter this code, or open your invite link.</p></div><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>`},
   entry(id){const e=L.find(x=>x.id===id);if(!e){closeSheet();return''}const t=tagOf(e.tag_id)||ghost;
     return shd('Tap')+`<div class="dh">${tile(t,'l',30)}<div class="g"><h3 style="margin:0">${esc(t.name)}</h3><p class="ls" style="font-size:14px">${new Date(e.t).toLocaleString([],{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</p></div></div>
@@ -574,6 +595,8 @@ const SH={
     <div style="margin-top:22px"><button class="btn d" data-act="entrydel" data-id="${esc(e.id)}">Delete tap</button></div>`}
 };
 
+const unread=()=>TH.filter(t=>t.customer_unread).length;
+async function openConvo(id){openSheet('convo',id);try{TM[id]=await q(sb.from('support_messages').select('*').eq('thread_id',id).order('created_at'));const t=TH.find(x=>x.id===id);if(t&&t.customer_unread){t.customer_unread=false;await sb.rpc('support_mark_read',{p_thread:id})}}catch(e){toast('Could not load messages')}if(sheetKind==='convo'&&sheetArg===id)renderSheet();render()}
 /* ================= actions ================= */
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(`${ic('check',17,2.6)}${ok}`)}catch(e){const el=$('lnk');if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Press and hold the link to copy it')}}
 async function shareInvite(){const url=`${BASE}?join=${H.invite_code}`,text=`Join ${H.name} on Knowd. Code: ${H.invite_code}`;
@@ -608,6 +631,15 @@ document.addEventListener('click',async ev=>{
       try{const rows=STARTERS.filter((_,i)=>onb.pick[i]).map(s=>({household_id:onb.hid,name:s.name,icon:s.icon,color:s.color,room:s.room,sched_type:s.sched_type,sched_n:s.sched_n||null,remind:s.remind||null,critical:!!s.critical,assign:me()}));
         if(rows.length)await q(sb.from('tags').insert(rows));await loadAll(onb.hid)}catch(e){onb.err=e.message;render()}break}
     case'signout':signout();break;
+    case'help':openSheet('help');break;
+    case'htype':{const el=$('h-msg'),keep=el?el.value:'';htype=v;renderSheet();const n=$('h-msg');if(n)n.value=keep;break}
+    case'hsend':{const el=$('h-msg'),txt=el?el.value.trim():'';if(!txt){el&&el.focus();toast('Write a message first');break}if(sending)break;sending=true;renderSheet();$('h-msg').value=txt;
+      try{const tid=await q(sb.rpc('support_new',{p_type:htype,p_body:txt}));TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}));sending=false;toast(`${ic('ccheck',18,2.2)}Sent to the Knowd team`);await openConvo(tid)}
+      catch(e){sending=false;renderSheet();const n=$('h-msg');if(n)n.value=txt;toast('Could not send: '+esc(e.message))}break}
+    case'convo':openConvo(id);break;
+    case'creply':{const el=$('c-reply'),txt=el?el.value.trim():'';if(!txt||sending)break;sending=true;
+      try{await q(sb.rpc('support_reply',{p_thread:id,p_body:txt}));TM[id]=await q(sb.from('support_messages').select('*').eq('thread_id',id).order('created_at'));const t=TH.find(x=>x.id===id);if(t){t.status='open';t.updated_at=new Date().toISOString()}sending=false;renderSheet();toast('Sent')}
+      catch(e){sending=false;toast('Could not send: '+esc(e.message))}break}
     case'go':view=v;render();scrollTo(0,0);break;
     case'room':room=v;render();break;
     case'fab':openSheet('pick');break;
