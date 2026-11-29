@@ -257,6 +257,127 @@ body{padding-top:env(safe-area-inset-top)}
 .bub{max-width:84%;padding:10px 13px;border-radius:18px;font-size:15px;margin:6px 0;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}.bub.me{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:6px}.bub.k{background:var(--card);border-bottom-left-radius:6px}.bub small{display:block;font-size:11.5px;opacity:.7;margin-top:4px;white-space:normal}
 .ta{width:100%;min-height:110px;border:0;outline:0;background:var(--fill2);border-radius:12px;padding:12px;font-size:16px;color:var(--ink);resize:vertical;margin-top:12px}
 .cfgwarn{background:var(--orange-t);color:var(--orange);border-radius:14px;padding:14px;font-size:14px;margin-top:16px}
+
+/* ===== kids ===== */
+/* ---------- approvals ---------- */
+.appr{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#ff9f0a,#ff6a00);color:#fff;text-align:left;box-shadow:0 8px 22px rgba(255,110,0,.28)}
+.appr .g{flex:1}
+.appr b{display:block;font-size:17px}
+.appr small{display:block;font-size:14px;opacity:.9}
+.thumbs{display:flex;flex:none}
+.thumbs img,.thumbs span{width:42px;height:42px;border-radius:11px;object-fit:cover;border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.thumbs>*+*{margin-left:-16px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ba.one{grid-template-columns:minmax(0,1fr);max-width:260px;margin:0 auto}
+.pho{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--fill2);margin:0}
+.pho img{width:100%;height:100%;object-fit:cover;display:block}
+.pho figcaption{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pho time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:7px}
+.note{background:var(--orange-t);color:var(--orange);border-radius:14px;padding:11px 13px;font-size:14.5px;font-weight:600;display:flex;gap:9px;align-items:flex-start;margin-top:12px}
+.note.b{background:var(--brand-t);color:var(--brand)}
+.note.r{background:var(--red-t);color:var(--red)}
+.note.g{background:var(--green-t);color:var(--green)}
+.note svg{flex:none;margin-top:1px}
+.btn.ok{background:#34c759;color:#fff}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.ta{width:100%;min-height:96px;border:0;border-radius:14px;background:var(--card);padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);resize:vertical;outline:0}
+.inb{width:100%;border:0;background:var(--card);border-radius:14px;min-height:52px;padding:0 14px;font-size:17px;color:var(--ink);outline:0}
+/* ---------- kids (parent side) ---------- */
+.kcard{background:var(--card);border-radius:18px;padding:14px;margin-top:10px;display:block;width:100%;text-align:left}
+.kcard .top2{display:flex;align-items:center;gap:12px}
+.kcard .g{flex:1}
+.kcard b{font-size:17px;display:block}
+.kcard small{color:var(--mute);font-size:13.5px}
+.starp{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14px;color:light-dark(#9a6400,#ffd60a);background:light-dark(rgba(255,204,0,.18),rgba(255,214,10,.16));border-radius:12px;padding:3px 9px;white-space:nowrap}
+.starp svg{fill:currentColor}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12.5px;font-weight:600;border-radius:10px;padding:3px 8px;background:var(--fill2);color:var(--mute);display:inline-flex;gap:4px;align-items:center}
+.chips span.done{background:var(--green-t);color:var(--green)}
+.chips span.wait{background:var(--orange-t);color:var(--orange)}
+.chips span.redo{background:var(--red-t);color:var(--red)}
+.pinbox{font-size:24px;letter-spacing:.5em;text-align:center;font-weight:700}
+/* ---------- kid app ---------- */
+body.kid{--bg:light-dark(#fff7e8,#14110b);--card:light-dark(#fff,#221d14);font-family:ui-rounded,"SF Pro Rounded",Nunito,"Varela Round",-apple-system,system-ui,sans-serif;letter-spacing:0}
+body.kid button,body.kid input{font-family:inherit}
+.kapp{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.khead{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+.khead .g{flex:1}
+.khead h1{font-size:30px;font-weight:800;margin:0;line-height:1.1}
+.khead small{color:var(--mute);font-weight:700;font-size:14px}
+.stars{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffe066,#ffa94d);color:#3a2300;font-weight:800;border-radius:22px;padding:7px 13px 7px 10px;font-size:18px;box-shadow:0 4px 14px rgba(255,159,10,.35);white-space:nowrap}
+.stars svg{fill:currentColor}
+.kprog{border-radius:26px;padding:18px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.25),transparent 55%),linear-gradient(140deg,#8b5cf6,#3b6bff);box-shadow:0 10px 26px rgba(90,80,240,.3)}
+.kprog b{font-size:24px;font-weight:800;display:block}
+.kprog span{font-weight:700;opacity:.92;font-size:15px}
+.kbar{height:16px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:12px}
+.kbar i{display:block;height:100%;background:linear-gradient(90deg,#ffe066,#ffc078);border-radius:8px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ksec{font-size:15px;font-weight:800;color:var(--mute);margin:22px 6px 4px}
+.kc{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:24px;padding:14px;margin-top:10px;text-align:left;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45));transition:transform .15s}
+.kc:active{transform:scale(.97)}
+.kc .ti{width:62px;height:62px;border-radius:19px}
+.kc .g{flex:1}
+.kc b{font-size:19px;font-weight:800;display:block;line-height:1.2}
+.kc small{font-size:14px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:4px;margin-top:3px}
+.kc.done{opacity:.75}
+.kst{flex:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:14px;white-space:nowrap}
+.kst.todo{background:#ffe066;color:#3a2300}
+.kst.wait{background:var(--orange-t);color:var(--orange)}
+.kst.done{background:var(--green-t);color:var(--green)}
+.kst.redo{background:var(--red-t);color:var(--red)}
+.ktabs .tabs>div,.tabs.k3>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.kid .tab{font-size:12px;font-weight:800}
+body.kid .tab.on{color:#7c3aed}
+.kbtn{min-height:60px;border-radius:20px;font-size:19px;font-weight:800;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#8b5cf6,#3b6bff);color:#fff;box-shadow:0 5px 0 #2a3fb8}
+.kbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #2a3fb8}
+.kbtn.y{background:linear-gradient(135deg,#ffe066,#ffa94d);color:#3a2300;box-shadow:0 5px 0 #d9822b}
+.kbtn.g{background:var(--fill2);color:var(--ink);box-shadow:none}
+.kbtn[disabled]{opacity:.45}
+.slot{width:100%;aspect-ratio:4/3;border-radius:24px;border:3px dashed color-mix(in srgb,#7c3aed 45%,transparent);background:light-dark(rgba(124,58,237,.06),rgba(139,92,246,.12));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#7c3aed;font-weight:800;font-size:18px}
+.slot .cam{width:72px;height:72px;border-radius:50%;background:#7c3aed;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.kshot{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--fill2)}
+.kshot img{width:100%;height:100%;object-fit:cover;display:block}
+.kshot figcaption{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:10px}
+.kshot button{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:800;padding:7px 12px;border-radius:12px;display:flex;gap:5px;align-items:center}
+.ksteps{display:flex;gap:6px;margin:2px 0 16px}
+.ksteps i{flex:1;height:8px;border-radius:4px;background:var(--fill2)}
+.ksteps i.on{background:linear-gradient(90deg,#ffe066,#ffa94d)}
+.kt{font-size:24px;font-weight:800;margin:0 0 4px;line-height:1.15}
+.kpp{color:var(--mute);font-weight:700;margin:0 0 16px;font-size:16px;line-height:1.35}
+.klink{display:block;margin:12px auto 0;color:#7c3aed;font-weight:800;font-size:15px;min-height:40px}
+.kpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpick button{background:var(--card);border-radius:24px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800;font-size:19px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.pind{display:flex;gap:18px;justify-content:center;margin:22px 0 26px}
+.pind i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transition:background .15s}
+.pind i.on{background:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 24px;justify-content:center}
+.pad button{width:76px;height:76px;border-radius:50%;background:var(--card);font-size:30px;font-weight:700;box-shadow:0 3px 0 light-dark(rgba(0,0,0,.07),rgba(0,0,0,.45))}
+.pad button.e{background:none;box-shadow:none;font-size:16px;color:var(--mute)}
+.shake{animation:shake .42s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.codein{width:100%;border:0;outline:0;background:var(--card);border-radius:20px;min-height:68px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-family:inherit;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.kbig{font-size:56px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;gap:10px;color:light-dark(#c77700,#ffd43b)}
+.kbig svg{fill:currentColor}
+.rw{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:14px;margin-top:10px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.rw .g{flex:1}
+.rw b{font-size:18px;font-weight:800;display:block}
+.rw .meter{height:10px;border-radius:5px}
+.rw .sb{font-weight:800;min-height:38px;border-radius:19px}
+body.kid .sheet{background:var(--bg)}
+.kidhead{text-align:center;margin:30px 0 22px}
+.kidhead h1{font-size:30px;font-weight:800;margin:14px 0 4px}
+.kidhead p{color:var(--mute);font-weight:700;margin:0}
+.kidmk{width:84px;height:84px;border-radius:26px;margin:0 auto;display:grid;place-items:center;color:#3a2300;background:linear-gradient(135deg,#ffe066,#ffa94d);box-shadow:0 10px 26px rgba(255,159,10,.35)}
+body.kidauth{--bg:light-dark(#fff7e8,#14110b);font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,system-ui,sans-serif}
+.rq{padding:12px 14px;position:relative}.rq+.rq::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:.5px solid var(--sep)}.rq .top2{display:flex;gap:12px;align-items:center}.rq .g{flex:1}.rq b{display:block;font-size:16px}.rq small{color:var(--mute);font-size:13.5px}.rq .row2{margin-top:10px;gap:8px}.rq .sb{justify-content:center;min-height:38px;border-radius:12px}
+.abk{display:inline-flex;align-items:center;gap:2px;color:var(--brand);font-weight:500;min-height:44px;font-size:17px;margin-left:-8px;align-self:flex-start}
+.kidauthw{align-items:stretch;text-align:center}
+.kidb{min-height:54px;border-radius:14px;background:linear-gradient(135deg,#ffd43b,#ff9f0a);color:#3a2300;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,system-ui,sans-serif;box-shadow:0 6px 18px rgba(255,159,10,.28);margin-top:14px}
+.chk2{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 4px 0;text-align:left;line-height:1.4}
+.chk2 input{width:22px;height:22px;accent-color:var(--brand);flex:none;margin:0}
+.tabs.k3>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.kid .tabs .tab{font-size:12px;font-weight:800}
+body.kid .tabs .tab.on{color:#7c3aed}
+.sec h2 .cnt{display:none}
 </style>
 </head>
 <body>
@@ -270,6 +391,7 @@ body{padding-top:env(safe-area-inset-top)}
   <button class="btn" data-act="okclose">Done</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="kcam" accept="image/*" capture="environment" hidden>
 <script src="config.js?v=4"></script>
 <script src="supabase.js?v=2115"></script>
 <script>
@@ -278,7 +400,7 @@ body{padding-top:env(safe-area-inset-top)}
 const D=864e5,MIN=6e4;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P={"door":"<path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\" /> <path d=\"M2 20h20\" /> <path d=\"M14 12v.01\" />","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\" /> <path d=\"m8.5 8.5 7 7\" />","paw":"<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\" />","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","alarm":"<circle cx=\"12\" cy=\"13\" r=\"8\" /> <path d=\"M12 9v4l2 2\" /> <path d=\"M5 3 2 6\" /> <path d=\"m22 6-3-3\" /> <path d=\"M6.38 18.7 4 21\" /> <path d=\"M17.64 18.67 20 21\" />","leaf":"<path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" />","trash":"<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","drop":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\" />","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\" />","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />","key":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","bill":"<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />","wifi":"<path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />","tooth":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />","dumbbell":"<path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />","book":"<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","bowl":"<path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\" /> <path d=\"M7 21h10\" /> <path d=\"M19.5 12 22 6\" /> <path d=\"M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62\" /> <path d=\"M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62\" /> <path d=\"M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62\" />","tag":"<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","list":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />","fam":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","chart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","dots":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","gear":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","out":"<path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /> <path d=\"M2 20h3\" /> <path d=\"M13 20h9\" /> <path d=\"M10 12v.01\" /> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" />","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />","nfc":"<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"1\" /> <path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\" />","streak":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />","warn":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />","bolt":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />","trash2":"<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","star":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />","building":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />","chev":"<path d=\"m9 18 6-6-6-6\" />","userplus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","ccheck":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />","scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M7 12h10\" />","cal":"<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" /> <path d=\"M16 2v4\" /> <path d=\"M8 2v4\" /> <path d=\"M3 10h5\" /> <path d=\"M17.5 17.5 16 16.3V14\" /> <circle cx=\"16\" cy=\"16\" r=\"6\" />"};
+const P={"door":"<path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\" /> <path d=\"M2 20h20\" /> <path d=\"M14 12v.01\" />","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\" /> <path d=\"m8.5 8.5 7 7\" />","paw":"<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\" />","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","alarm":"<circle cx=\"12\" cy=\"13\" r=\"8\" /> <path d=\"M12 9v4l2 2\" /> <path d=\"M5 3 2 6\" /> <path d=\"m22 6-3-3\" /> <path d=\"M6.38 18.7 4 21\" /> <path d=\"M17.64 18.67 20 21\" />","leaf":"<path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" />","trash":"<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","drop":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\" />","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\" />","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />","key":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","bill":"<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />","wifi":"<path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />","tooth":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />","dumbbell":"<path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />","book":"<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","bowl":"<path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\" /> <path d=\"M7 21h10\" /> <path d=\"M19.5 12 22 6\" /> <path d=\"M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62\" /> <path d=\"M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62\" /> <path d=\"M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62\" />","tag":"<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","list":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />","fam":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","chart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","dots":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","gear":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","out":"<path d=\"M13 4h3a2 2 0 0 1 2 2v14\" /> <path d=\"M2 20h3\" /> <path d=\"M13 20h9\" /> <path d=\"M10 12v.01\" /> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\" />","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />","nfc":"<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"1\" /> <path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\" />","streak":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />","warn":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />","bolt":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />","trash2":"<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","star":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />","building":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />","chev":"<path d=\"m9 18 6-6-6-6\" />","userplus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","ccheck":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />","scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M7 12h10\" />","cal":"<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" /> <path d=\"M16 2v4\" /> <path d=\"M8 2v4\" /> <path d=\"M3 10h5\" /> <path d=\"M17.5 17.5 16 16.3V14\" /> <circle cx=\"16\" cy=\"16\" r=\"6\" />","sparkle":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","gift":"<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />","file":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />","logout":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","crown":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />","bed":"<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\" /> <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\" /> <path d=\"M12 4v6\" /> <path d=\"M2 18h20\" />","fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z\" /> <path d=\"M18 12v.5\" /> <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /> <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /> <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /> <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />","baby":"<path d=\"M9 12h.01\" /> <path d=\"M15 12h.01\" /> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />","back":"<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />","undo":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />","mail":"<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />","calcheck":"<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","list2":"<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />","dash":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\" /> <path d=\"M4 3h.01\" /> <path d=\"M22 8h.01\" /> <path d=\"M15 2h.01\" /> <path d=\"M22 20h.01\" /> <path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /> <path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /> <path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /> <path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />","toy":"<rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <path d=\"M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3\" />","school":"<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />","smile":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />","palette":"<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />"};
 const ic=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.tag}</svg>`;
 const COL={blue:'#2f6bff',indigo:'#5856d6',pink:'#ff2d55',orange:'#ff9500',red:'#ff3b30',green:'#34c759',teal:'#30b0c7',yellow:'#ffb800',gray:'#8e8e93'};
 const col=c=>COL[c]||COL.blue;
@@ -368,6 +490,7 @@ async function loadAll(hid){
   try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){TH=[]}
   try{isAdmin=!!(await q(sb.rpc('is_admin')))}catch(e){isAdmin=false}
   await loadBilling(hid);
+  await loadKids(hid);
   try{localStorage.setItem('knowd-hh',hid)}catch(e){}
   screen='app';$('tabbar').hidden=false;render();subscribe();checkLate();
   const pend=takePending();if(pend)setTimeout(()=>doTap(pend,'nfc'),250);
@@ -382,7 +505,10 @@ function subscribe(){
       refresh()})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'taps'},p=>{const id=p.old&&p.old.id;if(id&&L.some(x=>x.id===id)){L=L.filter(x=>x.id!==id);refresh()}})
    .on('postgres_changes',{event:'*',schema:'public',table:'tags',filter:f},async()=>{T=await q(sb.from('tags').select('*').eq('household_id',H.id).order('created_at'));refresh()})
-   .on('postgres_changes',{event:'*',schema:'public',table:'billing',filter:f},p=>{const was=planOf();BILL=p.new&&p.new.household_id?p.new:null;if(was==='free'&&planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);refresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'billing',filter:f},p=>{const was=planOf();BILL=p.new&&p.new.household_id?p.new:null;loadKids(H.id).then(refresh);if(was==='free'&&planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);refresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'chore_subs',filter:f},p=>kidsChanged({...p,table:'chore_subs'}))
+   .on('postgres_changes',{event:'*',schema:'public',table:'reward_reqs',filter:f},p=>kidsChanged({...p,table:'reward_reqs'}))
+   .on('postgres_changes',{event:'*',schema:'public',table:'kids',filter:f},p=>kidsChanged({...p,table:'kids'}))
    .on('postgres_changes',{event:'*',schema:'public',table:'members',filter:f},async()=>{M=await q(sb.from('members').select('*').eq('household_id',H.id).order('created_at'));refresh()})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`owner_id=eq.${me()}`},async p=>{const m=p.new;if(TM[m.thread_id]&&!TM[m.thread_id].some(x=>x.id===m.id))TM[m.thread_id].push(m);
       try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){}
@@ -465,7 +591,8 @@ function vAuth(){
   <label class="fr"><span>Password</span><input class="fi" id="a-pass" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'6+ characters':'Password'}"></label></div>
   <p class="err" id="a-err">${esc(authErr)}</p>${authMsg?`<p class="okmsg">${esc(authMsg)}</p>`:''}
   <button class="btn" type="submit" id="a-go" style="margin-top:8px">${up?'Create account':'Sign in'}</button>
-  <p class="switch-link">${up?'Already have an account?':'New to Knowd?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p></form>`;
+  <p class="switch-link">${up?'Already have an account?':'New to Knowd?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p>
+  <button type="button" class="kidb" data-act="kidstart">${ic('smile',22,2.4)}I'm a kid</button></form>`;
 }
 function vOnboard(){
   const nm=(U&&U.user_metadata&&U.user_metadata.name)||'';let join='';try{join=localStorage.getItem('knowd-join')||''}catch(e){}
@@ -493,7 +620,7 @@ function vHome(){
   const shown=all.filter(x=>room==='All'||x.t.room===room);
   const msg=!tot?'Add your first sticker to get started':done===tot?'All clear. Nothing left to wonder about.':late.length?`${late.length} missed · ${tot-done} still to do`:`${tot-done} still to do today`;
   return`<header class="top"><div class="brand"><span class="mark">${ic('check',17,3.2)}</span>knowd</div>${acts()}</header>
-  <h1 class="lt">${greet}</h1><p class="ls">${esc(H.name)} · ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</p>
+  <h1 class="lt">${greet}</h1><p class="ls">${esc(H.name)} · ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</p>${apprBanner()}
   <section class="hero"><div class="hero-top"><div><p class="hk">Today</p><p class="hn">${done}<span> of ${tot} done</span></p><p class="hs">${msg}</p></div>
   <div class="ring"><svg viewBox="0 0 76 76" width="76" height="76"><circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8"/><circle class="rg" cx="38" cy="38" r="31" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 38 38)"/></svg><b>${Math.round(p*100)}%</b></div></div>
   ${tot?`<div class="segs">${tr.map(x=>`<i class="${x.s.k==='done'?'on':''}"></i>`).join('')}</div>`:'<div style="height:14px"></div>'}
@@ -526,6 +653,7 @@ function vFamily(){
   return pageHead('Family')+`<p class="ls">${esc(H.name)} · ${M.length} member${M.length>1?'s':''}</p>
   <div class="group" style="margin-top:16px"><div class="mems">${M.map(m=>{const n=L.filter(e=>e.user_id===m.user_id&&isToday(e.t)).length;return`<div class="mem">${av(m.user_id,52)}${esc(mname(m.user_id))}<small>${n} today</small></div>`}).join('')}
   ${M.length<6?`<button class="mem" data-act="invite"><span class="addm">${ic('userplus',22)}</span>Invite</button>`:''}</div></div>
+  ${kidsSection()}
   <p class="sl">Who's on it · ${open.length} open</p>
   <div class="group">${open.length?open.map(({t,s})=>`<div class="r">${tile(t,'s',17)}<div class="g"><b>${esc(t.name)}</b><small style="color:var(--${s.k==='late'?'red':'orange'})">${esc(s.pill)}</small></div>
     <button class="ab" data-act="cycle" data-id="${esc(t.id)}" aria-label="Assigned to ${t.assign?esc(mname(t.assign)):'nobody'}. Tap to change">${t.assign?av(t.assign,30):`<span class="addm" style="width:30px;height:30px;margin:0">${ic('plus',15,2.4)}</span>`}</button></div>`).join(''):`<div class="empty">${T.length?"Everything's covered today.":'Add stickers to share tasks.'}</div>`}</div>
@@ -552,11 +680,11 @@ function vInsights(){
 const V={home:vHome,history:vHistory,family:vFamily,insights:vInsights};
 const TABS=[['home','Home','home'],['history','History','list'],null,['family','Family','fam'],['insights','Insights','chart']];
 function render(){
-  const root=$('root');
+  const root=$('root');document.body.classList.toggle('kid',screen==='kid'||screen==='kidauth');
   if(screen==='app'){root.innerHTML=`<div class="app"><main>${V[view]()}</main></div>`;
     $('tabs').innerHTML=TABS.map(x=>x?`<button class="tab ${view===x[0]?'on':''}" data-act="go" data-v="${x[0]}" ${view===x[0]?'aria-current="page"':''}>${ic(x[2],24,view===x[0]?2.3:1.9)}${x[1]}${!isFam()&&(x[0]==='family'||x[0]==='insights')?`<span style="position:absolute;top:4px;left:calc(50% + 6px);width:17px;height:17px;border-radius:9px;background:#7c3aed;color:#fff;display:grid;place-items:center">${ic('lock',10,3)}</span>`:''}</button>`:`<button class="tab" data-act="fab" aria-label="How to check things off"><span class="scanb">${ic('nfc',22,2.2)}</span></button>`).join('');return}
   $('tabbar').hidden=true;
-  root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Knowd account is paused. Reply to the Knowd team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
+  root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Knowd account is paused. Reply to the Knowd team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='kidauth'?vKidAuth():screen==='kid'?vKid():screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
 }
 
 /* ================= sheets ================= */
@@ -675,6 +803,7 @@ document.addEventListener('submit',async ev=>{
 });
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v,t=id?tagOf(id):null;
+  if(KACT[a]){KACT[a](b,id,v);return}
   switch(a){
     case'authmode':authMode=authMode==='signup'?'signin':'signup';authErr='';authMsg='';render();break;
     case'create':case'join':{const name=$('o-name').value.trim();if(!name){onb.err='Enter your name';render();break}
@@ -683,7 +812,7 @@ document.addEventListener('click',async ev=>{
         else{const code=$('o-code').value.trim();if(code.length!==6){onb.err='Invite codes are 6 characters';b.disabled=false;render();break}
           const hid=await q(sb.rpc('join_household',{p_code:code,p_member_name:name}));try{localStorage.removeItem('knowd-join')}catch(e){}await loadAll(hid)}}
       catch(e){onb.err=e.message;b.disabled=false;render()}break}
-    case'starter':if(!onb.pick[+v]&&onb.pick.filter(Boolean).length>=FREE_TAGS){toast('The Free plan includes 5 stickers. You can upgrade later.');break}onb.pick[+v]=!onb.pick[+v];render();break;
+    case'starter':if(!onb.pick[+v]&&onb.pick.filter(Boolean).length>=FREE_TAGS){toast('The Free plan includes 6 stickers. You can upgrade later.');break}onb.pick[+v]=!onb.pick[+v];render();break;
     case'starterdone':{b.disabled=true;b.textContent='Setting up…';
       try{const rows=STARTERS.filter((_,i)=>onb.pick[i]).map(s=>({household_id:onb.hid,name:s.name,icon:s.icon,color:s.color,room:s.room,sched_type:s.sched_type,sched_n:s.sched_n||null,remind:s.remind||null,critical:!!s.critical,assign:me()}));
         if(rows.length)await q(sb.from('tags').insert(rows));await loadAll(onb.hid)}catch(e){onb.err=e.message;render()}break}
@@ -760,6 +889,212 @@ document.addEventListener('change',async ev=>{
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('ok').classList.contains('show'))closeOk();else closeSheet()}});
 {const b=$('burst');for(let i=0;i<10;i++){const s=document.createElement('span');s.style.setProperty('--a',(i*36)+'deg');b.appendChild(s)}}
 
+/* ================= kids (Family plan) ================= */
+let KIDS=[],CH=[],SUBS=[],RW=[],REQS=[],PH={},AK=null,CE=null,RE=null,RET='';
+let KID=null,KD=null,KS={tab:'chores'},KF={cid:null,slot:null},KA={step:'code',code:'',fam:null,kid:null,pin:'',err:''},KDRAFT={};
+const KCOLORS=['#af52de','#ff2d55','#ff9500','#34c759','#30b0c7','#2f6bff','#5856d6','#ff3b30'];
+const KICONS=['bed','tooth','toy','book','school','paw','trash','shirt','bowl','leaf','dumbbell','sparkle'];
+const RICONS=['sparkle','bowl','party','gift','star','trophy','toy','heart'];
+const STARTER_CHORES=[['Make your bed','bed',2,'ba'],['Brush teeth','tooth',1,'after'],['Clean your room','toy',5,'ba'],['Put toys away','toy',3,'ba'],['Homework','book',3,'after'],['Feed the pet','paw',2,'after'],['Set the table','bowl',1,'after']];
+const kidsOn=()=>['family','comp'].includes(planOf());
+const isAdultMe=()=>{const m=mem(me());return!!m&&(m.role==='owner'||m.role==='adult')};
+const kidOf=id=>KIDS.find(k=>k.id===id);
+const choreOf=id=>CH.find(c=>c.id===id);
+const kav=(k,s=40)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;--a:${esc(k?k.color:'#8e8e93')}">${esc(k?(k.name[0]||'?').toUpperCase():'?')}</span>`;
+const ktile=(icon,color,cls='',s=20)=>`<span class="ti ${cls}" style="--c:${esc(color)}">${ic(icon,s,2.1)}</span>`;
+const starI=(s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`;
+const isWeekday=()=>{const d=new Date().getDay();return d>0&&d<6};
+const sow=()=>{const d=new Date(sod(Date.now()));d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+const repText=r=>({daily:'Every day',weekdays:'School days',weekly:'Once a week',once:'One time'})[r]||r;
+const proofText=p=>p==='ba'?'Before + after photo':'After photo';
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function choreSince(c){return c.repeat==='weekly'?sow():c.repeat==='once'?0:sod(Date.now())}
+function choreState(c,subs){const s=subs.filter(x=>x.chore_id===c.id&&Date.parse(x.created_at)>=choreSince(c)).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0];return{k:s?{approved:'done',pending:'wait',returned:'redo'}[s.status]:'todo',s}}
+function choresToday(kidId,chores,subs){return chores.filter(c=>c.kid_id===kidId&&(c.repeat!=='weekdays'||isWeekday())).filter(c=>{if(c.repeat!=='once')return true;const st=choreState(c,subs);return!(st.k==='done'&&Date.parse(st.s.reviewed_at||st.s.created_at)<sod(Date.now()))})}
+function readPhoto(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=720,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};img.onerror=rej;img.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+const pendingCount=()=>kidsOn()?SUBS.filter(s=>s.status==='pending').length+REQS.filter(r=>r.status==='pending').length:0;
+
+/* ---------- parent data ---------- */
+async function loadKids(hid){
+  if(!kidsOn()){KIDS=[];CH=[];SUBS=[];RW=[];REQS=[];return}
+  try{const since=new Date(shiftDay(Date.now(),-30)).toISOString();
+    [KIDS,CH,SUBS,RW,REQS]=await Promise.all([
+      q(sb.from('kids').select('id,household_id,name,color,age,stars,created_at').eq('household_id',hid).order('created_at')),
+      q(sb.from('chores').select('*').eq('household_id',hid).order('created_at')),
+      q(sb.from('chore_subs').select('id,chore_id,kid_id,created_at,before_at,after_at,stars,status,note,reviewed_by,reviewed_at').eq('household_id',hid).gte('created_at',since).order('created_at',{ascending:false})),
+      q(sb.from('rewards').select('*').eq('household_id',hid).order('cost')),
+      q(sb.from('reward_reqs').select('*').eq('household_id',hid).eq('status','pending'))]);
+    const need=SUBS.filter(s=>s.status==='pending'&&!PH[s.id]).map(s=>s.id);
+    if(need.length){const rows=await q(sb.from('chore_subs').select('id,before_photo,after_photo').in('id',need));rows.forEach(r=>PH[r.id]={b:r.before_photo,a:r.after_photo})}
+  }catch(e){console.warn('kids',e)}
+}
+async function kidsChanged(p){if(!H)return;const isNew=p&&p.eventType==='INSERT'&&p.table==='chore_subs';await loadKids(H.id);
+  if(isNew&&isAdultMe()){const s=p.new,k=kidOf(s.kid_id),c=choreOf(s.chore_id);if(k&&c){notes.push({t:Date.now(),tag:null,text:`${k.name} finished “${c.name}” — check the photos`,read:false});toast(`${ic('camera',17)}<span><b>${esc(k.name)}</b> finished ${esc(c.name)}</span>`,'Check',()=>openSheet('approvals'))}}
+  if(p&&p.eventType==='INSERT'&&p.table==='reward_reqs'&&isAdultMe()){const r=p.new,k=kidOf(r.kid_id),w=RW.find(x=>x.id===r.reward_id);if(k&&w)toast(`${ic('gift',17)}<span><b>${esc(k.name)}</b> wants ${esc(w.name)}</span>`,'View',()=>openSheet('approvals'))}
+  refresh()}
+
+/* ---------- parent views ---------- */
+function apprBanner(){const n=pendingCount();if(!n||!isAdultMe())return'';const ps=SUBS.filter(s=>s.status==='pending'),pr=REQS.filter(r=>r.status==='pending');
+  return`<button class="appr" data-act="approvals"><div class="thumbs">${ps.slice(0,2).map(s=>PH[s.id]&&PH[s.id].a?`<img src="${esc(PH[s.id].a)}" alt="">`:`<span>${ic('camera',20)}</span>`).join('')}${pr.length&&ps.length<2?`<span>${ic('gift',20)}</span>`:''}</div><div class="g"><b>${n} waiting for you</b><small>${[ps.length?plural(ps.length,'chore')+' to check':'',pr.length?plural(pr.length,'reward request'):''].filter(Boolean).join(' · ')}</small></div>${ic('chev',18)}</button>`}
+function kidsSection(){
+  if(!kidsOn())return`<p class="sl">Kids</p><div class="group"><button class="r" data-act="upsell" data-v="family">${ktile('baby','#af52de','s',17)}<div class="g"><b>Kids accounts</b><small>Come with Knowd Family: photo proof, stars and rewards</small></div>${ic('chev',18)}</button></div>`;
+  const adult=isAdultMe();
+  return`${apprBanner()}<div class="sec"><h2>Kids</h2>${adult?`<button class="link" data-act="addkid">${ic('plus',17)}Add a kid</button>`:''}</div>
+  ${KIDS.length?KIDS.map(k=>{const cs=choresToday(k.id,CH,SUBS).map(c=>[c,choreState(c,SUBS)]),dn=cs.filter(x=>x[1].k==='done').length;return`<button class="kcard" data-act="kid" data-id="${esc(k.id)}"><div class="top2">${kav(k,44)}<div class="g"><b>${esc(k.name)}</b><small>${dn} of ${cs.length} chores done today</small></div><span class="starp">${starI(14)}${k.stars}</span>${ic('chev',16)}</div><div class="meter" style="--a:${esc(k.color)}"><i style="width:${cs.length?dn/cs.length*100:0}%"></i></div><div class="chips">${cs.map(([c,s])=>`<span class="${s.k}">${s.k==='done'?ic('check',12,3):s.k==='wait'?ic('clock',12):s.k==='redo'?ic('undo',12):''}${esc(c.name)}</span>`).join('')||'<span>No chores yet</span>'}</div></button>`}).join(''):`<div class="group"><div class="r">${ktile('baby','#af52de','',20)}<div class="g"><b>Add your first kid</b><small>They get their own kid-friendly app. You approve their chores with before and after photos.</small></div></div></div>`}
+  <div class="sec"><h2>Rewards</h2>${adult?`<button class="link" data-act="rwedit">${ic('plus',17)}Add</button>`:''}</div>
+  <div class="group">${RW.map(r=>`<button class="r" data-act="rwedit" data-id="${esc(r.id)}">${ktile(r.icon,'#ff9500','s',17)}<div class="g"><b>${esc(r.name)}</b></div><span class="starp">${starI(13)}${r.cost}</span>${ic('chev',16)}</button>`).join('')||`<div class="empty">Kids spend their stars on these. Try "Pick Friday dinner" for 50 stars.</div>`}</div>
+  ${KIDS.length?`<div class="group" style="margin-top:12px"><button class="r" data-act="kidhow">${ktile('smile','#ff9500','s',17)}<div class="g"><b>How kids sign in</b><small>Family code ${esc(H.invite_code)} + their PIN</small></div>${ic('chev',16)}</button></div>`:''}`}
+
+/* ---------- parent sheets ---------- */
+Object.assign(SH,{
+  approvals(){const P=SUBS.filter(s=>s.status==='pending').sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)),R=REQS.filter(r=>r.status==='pending');
+    if(!P.length&&!R.length)return shd('Approvals')+`<div class="center"><span class="ti l" style="--c:#34c759">${ic('ccheck',28)}</span><h3 style="margin-top:8px">All caught up</h3><p>New chore photos and reward requests show up here.</p></div>`;
+    return shd('Waiting for you',plural(P.length+R.length,'item'))+(P.length?`<p class="sl">Chores to check</p><div class="group">${P.map(s=>{const c=choreOf(s.chore_id),k=kidOf(s.kid_id);if(!c||!k)return'';return`<button class="r" data-act="review" data-id="${esc(s.id)}">${PH[s.id]&&PH[s.id].a?`<img src="${esc(PH[s.id].a)}" alt="" style="width:46px;height:46px;border-radius:11px;object-fit:cover;flex:none">`:ktile(c.icon,c.color,'',20)}<div class="g"><b>${esc(k.name)}: ${esc(c.name)}</b><small>${c.proof==='ba'?'Before + after':'After photo'} · ${ago(Date.parse(s.created_at))}</small></div>${ic('chev',16)}</button>`}).join('')}</div>`:'')+
+    (R.length?`<p class="sl">Reward requests</p><div class="group">${R.map(r=>{const w=RW.find(x=>x.id===r.reward_id),k=kidOf(r.kid_id);if(!w||!k)return'';return`<div class="rq"><div class="top2">${kav(k,40)}<div class="g"><b>${esc(k.name)} wants ${esc(w.name)}</b><small>${w.cost} stars · ${esc(k.name)} has ${k.stars}</small></div></div><div class="row2"><button class="sb" data-act="reqno" data-id="${esc(r.id)}">Not now</button><button class="sb p" data-act="reqok" data-id="${esc(r.id)}" ${k.stars<w.cost?'disabled':''}>Approve · −${w.cost} ★</button></div></div>`}).join('')}</div>`:'')},
+  review(id){const s=SUBS.find(x=>x.id===id);if(!s)return shd('Chore')+'<div class="empty">This was already checked.</div>';const c=choreOf(s.chore_id),k=kidOf(s.kid_id),ph=PH[s.id];
+    if(!ph)return shd(esc(c?c.name:'Chore'),'Loading photos…')+`<div class="loading"><div class="spin"></div></div>`;
+    const fig=(src,l,t)=>src?`<figure class="pho"><img src="${esc(src)}" alt="${l} photo"><figcaption>${l}</figcaption>${t?`<time>${tm(Date.parse(t))}</time>`:''}</figure>`:'';
+    return shd(esc(c?c.name:'Chore'),`${esc(k?k.name:'')} · sent ${ago(Date.parse(s.created_at)).toLowerCase()}`)+`<div class="ba ${ph.b?'':'one'}">${fig(ph.b,'Before',s.before_at)}${fig(ph.a,'After',s.after_at||s.created_at)}</div>
+    ${s.status==='pending'?`<div class="note b">${starI(18)}<span>Approving gives ${esc(k?k.name:'them')} ${plural(s.stars,'star')}. Only a grown-up can check this off.</span></div>
+    <div class="row2"><button class="btn g" data-act="ret" data-id="${esc(s.id)}">${ic('undo',18)}Send back</button><button class="btn ok" data-act="approve" data-id="${esc(s.id)}">${ic('check',18,3)}Approve</button></div>`:`<div class="note g">${ic('ccheck',18)}<span>${s.status==='approved'?'Approved':'Sent back'}</span></div>`}
+    <button class="link" style="margin:10px auto 0;display:flex" data-act="approvals">Back to all</button>`},
+  ret(id){const s=SUBS.find(x=>x.id===id),k=s&&kidOf(s.kid_id);return shd('Send back to '+esc(k?k.name:''),'They\'ll see your note and can try again')+`<div class="opts" style="margin-bottom:10px">${['Almost! Finish the last bit.','Let\'s try that one again.','The photo is too blurry.','Great start, but not done yet.'].map(n=>`<button data-act="retchip" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <textarea class="ta" id="ret-n" placeholder="Add a note for ${esc(k?k.name:'them')}" maxlength="200"></textarea><div style="margin-top:14px"><button class="btn" data-act="retsend" data-id="${esc(id)}">Send back</button></div><div style="margin-top:10px"><button class="btn g" data-act="review" data-id="${esc(id)}">Cancel</button></div>`},
+  kid(id){const k=kidOf(id);if(!k){closeSheet();return''}const C=CH.filter(c=>c.kid_id===k.id),adult=isAdultMe();
+    return shd(esc(k.name),k.age?`Kid · age ${k.age}`:'Kid')+`<div class="dh">${kav(k,60)}<div class="g"><h3>${esc(k.name)}</h3><span class="starp">${starI(14)}${k.stars} stars</span></div></div>
+    <p class="sl">Chores</p><div class="group">${C.map(c=>{const s=choreState(c,SUBS);return`<button class="r" data-act="choreedit" data-id="${esc(c.id)}">${ktile(c.icon,c.color,'s',17)}<div class="g"><b>${esc(c.name)}</b><small>${repText(c.repeat)} · ${proofText(c.proof)} · ${c.stars}★</small></div><span class="pill ${s.k==='done'?'done':s.k==='wait'?'due':s.k==='redo'?'late':'idle'}">${{todo:'To do',wait:'Check it',done:'Done',redo:'Sent back'}[s.k]}</span></button>`}).join('')||'<div class="empty">No chores yet.</div>'}</div>
+    ${adult?`<div style="margin-top:12px"><button class="btn t" data-act="chorenew" data-id="${esc(k.id)}">${ic('plus',18)}Add a chore</button></div>`:''}
+    <p class="sl">Signing in</p><div class="group"><div class="r"><div class="g"><b>Family code</b></div><span class="tm">${esc(H.invite_code)}</span></div>${adult?`<button class="r" data-act="pinchg" data-id="${esc(k.id)}"><div class="g"><b>Change PIN</b><small>For security, PINs can't be shown. Set a new one anytime.</small></div>${ic('chev',16)}</button>`:''}</div>
+    ${adult?`<div style="margin-top:20px"><button class="btn d" data-act="kiddel" data-id="${esc(k.id)}">Remove ${esc(k.name)}</button></div>`:''}`},
+  pin(id){const k=kidOf(id);return shd('New PIN for '+esc(k?k.name:''))+`<input class="fi pinbox" id="np" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" style="width:100%;background:var(--card);border-radius:14px;min-height:56px"><div style="margin-top:14px"><button class="btn" data-act="pinsave" data-id="${esc(id)}">Save PIN</button></div><div style="margin-top:10px"><button class="btn g" data-act="kid" data-id="${esc(id)}">Cancel</button></div>`},
+  addkid(){const a=AK;return shd('Add a kid','They get their own kid-friendly app')+`<div class="group"><label class="fr"><span>Name</span><input class="fi" id="ak-n" placeholder="First name" value="${esc(a.name)}" maxlength="20" autocomplete="off"></label><label class="fr"><span>PIN</span><input class="fi" id="ak-p" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 numbers" value="${esc(a.pin)}" autocomplete="off"></label></div>
+    <p class="sl">Age</p><div class="group fpad"><div class="opts">${[4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(x=>`<button class="${a.age===x?'on':''}" data-act="akage" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <p class="sl">Color</p><div class="group fpad"><div class="sws">${KCOLORS.map(c=>`<button class="swc ${a.color===c?'on':''}" style="--c:${c}" data-act="akcolor" data-v="${c}" aria-label="Color"></button>`).join('')}</div></div>
+    <p class="sl">Starter chores</p><div class="group fpad"><div class="opts">${STARTER_CHORES.map((c,i)=>`<button class="${a.ch.includes(i)?'on':''}" data-act="akch" data-v="${i}">${esc(c[0])}</button>`).join('')}</div><p class="ls" style="margin:10px 0 0;font-size:13px">You can change stars, photos and schedule after.</p></div>
+    <label class="chk2"><input type="checkbox" id="ak-ok" ${a.ok?'checked':''}><span>I'm this child's parent or legal guardian, and I agree to Knowd collecting their first name, chores and chore photos as described in the Privacy Policy.</span></label><p class="err" id="ak-err">${esc(a.err||'')}</p>
+    <button class="btn" data-act="aksave">Create kid account</button>`},
+  kidadded(id){const k=kidOf(id);return shd(esc(k?k.name:'')+' is all set')+`<div class="center"><span class="ti l" style="--c:#34c759">${ic('party',28)}</span><h3 style="margin-top:8px">Here's how ${esc(k?k.name:'they')} sign${k?'s':''} in</h3><p>On their phone or tablet, open Knowd and tap <b>I'm a kid</b>.</p></div>
+    <div class="group"><div class="r"><div class="g"><b>Family code</b></div><span class="tm" style="color:var(--ink);font-weight:700">${esc(H.invite_code)}</span></div><div class="r"><div class="g"><b>${esc(k?k.name:'')}'s PIN</b></div><span class="tm" style="color:var(--ink);font-weight:700">${esc(AK&&AK.shownPin||'')}</span></div></div>
+    <div class="note b">${ic('camera',18)}<span>When ${esc(k?k.name:'they')} finish a chore, they take before and after photos. You approve them here, and they earn stars.</span></div><div style="margin-top:16px"><button class="btn" data-act="close">Done</button></div>`},
+  chore(){const c=CE,k=kidOf(c.kid_id),adult=isAdultMe();return shd(c.id?'Edit chore':'New chore','For '+esc(k?k.name:''))+`<div class="group"><label class="fr"><span>Chore</span><input class="fi" id="ce-n" placeholder="e.g. Make your bed" value="${esc(c.name)}" maxlength="40"></label></div>
+    <p class="sl">Icon</p><div class="group fpad"><div class="icg" style="--c:${esc(c.color)}">${KICONS.map(i=>`<button class="${c.icon===i?'on':''}" data-act="cef" data-k="icon" data-v="${i}" aria-label="${i}">${ic(i,20)}</button>`).join('')}</div></div>
+    <p class="sl">Proof</p><div class="group fpad"><div class="opts">${[['ba','Before + after photo'],['after','After photo only']].map(o=>`<button class="${c.proof===o[0]?'on':''}" data-act="cef" data-k="proof" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
+    <p class="sl">Stars earned</p><div class="group fpad"><div class="opts">${[1,2,3,5,10].map(n=>`<button class="${c.stars===n?'on':''}" data-act="cef" data-k="stars" data-v="${n}">${n} ★</button>`).join('')}</div></div>
+    <p class="sl">How often</p><div class="group fpad"><div class="opts">${[['daily','Every day'],['weekdays','School days'],['weekly','Once a week'],['once','One time']].map(o=>`<button class="${c.repeat===o[0]?'on':''}" data-act="cef" data-k="repeat" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
+    ${adult?`<div style="margin-top:18px"><button class="btn" data-act="cesave">${c.id?'Save':'Add chore'}</button></div>${c.id?`<div style="margin-top:10px"><button class="btn d" data-act="cedel">Delete chore</button></div>`:''}`:''}<button class="link" style="margin:10px auto 0;display:flex" data-act="kid" data-id="${esc(c.kid_id)}">Back to ${esc(k?k.name:'')}</button>`},
+  reward(){const r=RE;return shd(r.id?'Edit reward':'New reward','Kids ask for it with their stars')+`<div class="group"><label class="fr"><span>Reward</span><input class="fi" id="re-n" placeholder="e.g. Pick Friday dinner" value="${esc(r.name)}" maxlength="40"></label></div>
+    <p class="sl">Icon</p><div class="group fpad"><div class="icg" style="--c:#ff9500">${RICONS.map(i=>`<button class="${r.icon===i?'on':''}" data-act="ref" data-k="icon" data-v="${i}" aria-label="${i}">${ic(i,20)}</button>`).join('')}</div></div>
+    <p class="sl">Costs</p><div class="group fpad"><div class="opts">${[5,10,20,30,50,75,100].map(n=>`<button class="${r.cost===n?'on':''}" data-act="ref" data-k="cost" data-v="${n}">${n} ★</button>`).join('')}</div></div>
+    ${isAdultMe()?`<div style="margin-top:18px"><button class="btn" data-act="resave">${r.id?'Save':'Add reward'}</button></div>${r.id?`<div style="margin-top:10px"><button class="btn d" data-act="redel">Delete reward</button></div>`:''}`:''}`},
+  kidhow(){return shd('How kids sign in')+`<div class="group"><ol class="steps"><li><span>Open Knowd on their phone or tablet</span></li><li><span>Tap <b>I'm a kid</b> on the sign-in screen</span></li><li><span>Type the family code <b>${esc(H.invite_code)}</b> and tap their name</span></li><li><span>Enter their 4-number PIN</span></li></ol></div><div style="margin-top:16px"><button class="btn" data-act="close">Got it</button></div>`}
+});
+
+/* ---------- kid sign-in + kid app ---------- */
+function saveKid(){try{KID?localStorage.setItem('knowd-kid',JSON.stringify(KID)):localStorage.removeItem('knowd-kid')}catch(e){}}
+function loadKidSession(){try{return JSON.parse(localStorage.getItem('knowd-kid')||'null')}catch(e){return null}}
+async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));if(screen==='kid')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
+function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v="${to}">${ic('back',22)}Back</button>`,err=`<p class="err" style="text-align:center">${esc(KA.err)}</p>`;
+  if(KA.step==='code')return`<div class="auth kidauthw">${back('auth')}<div class="kidhead"><div class="kidmk">${ic('smile',44,2.4)}</div><h1>Hi there!</h1><p>Type your family code. A grown-up can find it in their Knowd app.</p></div>
+    <form id="kidcodef" novalidate><input class="codein" id="kc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" value="${esc(KA.code)}" aria-label="Family code">${err}<button class="kbtn" style="margin-top:18px" type="submit">Next ${ic('chev',22,3)}</button></form></div>`;
+  if(KA.step==='pick'){const f=KA.fam;return`<div class="auth kidauthw">${back('code')}<div class="kidhead"><h1>Who are you?</h1><p>${esc(f.home)}</p></div>
+    ${!f.enabled?`<div class="empty">Your family's Knowd Family plan isn't on right now. Ask a grown-up.</div>`:f.kids.length?`<div class="kpick">${f.kids.map(k=>`<button data-act="kpick" data-id="${esc(k.id)}">${kav(k,72)}${esc(k.name)}</button>`).join('')}</div>`:`<div class="empty">No kid accounts here yet. Ask a grown-up to add you in the Family tab.</div>`}</div>`}
+  const k=KA.kid;return`<div class="auth kidauthw">${back('pick')}<div class="kidhead" style="margin-bottom:0">${kav(k,72)}<h1>Hi ${esc(k.name)}!</h1><p>Type your secret PIN</p></div>
+    <div class="pind" id="pind">${[0,1,2,3].map(i=>`<i class="${KA.pin.length>i?'on':''}"></i>`).join('')}</div>${err}
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="kpin" data-v="${n}">${n}</button>`).join('')}<span></span><button data-act="kpin" data-v="0">0</button><button class="e" data-act="kpin" data-v="del" aria-label="Delete">${ic('back',24)}</button></div></div>`}
+function vKid(){if(!KD)return vLoading();const k=KD.kid;
+  if(!KD.enabled)return`<div class="kapp"><div class="kidhead">${kav(k,84)}<h1>Hi ${esc(k.name)}!</h1><p>Your family's Knowd Family plan is paused right now. Ask a grown-up to turn it back on.</p></div><button class="kbtn g" data-act="kout">Sign out</button></div>`;
+  const page={chores:kChores,rewards:kRewards,me:kMe}[KS.tab]();
+  return`<div class="kapp"><header class="khead">${kav(k,52)}<div class="g"><h1>Hi ${esc(k.name)}!</h1><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small></div><span class="stars" aria-label="${k.stars} stars">${starI(19)}${k.stars}</span></header>${page}</div>
+  <nav class="tabs k3" aria-label="Tabs"><div>${[['chores','list2','Chores'],['rewards','gift','Rewards'],['me','smile','Me']].map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${ic(t[1],26,2.3)}${t[2]}</button>`).join('')}</div></nav>`}
+function kChores(){const L2=choresToday(KD.kid.id,KD.chores.map(c=>({...c,kid_id:KD.kid.id})),KD.subs).map(c=>[c,choreState(c,KD.subs)]),done=L2.filter(x=>x[1].k==='done').length,ord={redo:0,todo:1,wait:2,done:3};L2.sort((a,b)=>ord[a[1].k]-ord[b[1].k]);
+  const msg=!L2.length?'No chores today. Enjoy!':done===L2.length?'You did everything! Amazing!':done?'Keep going, you\'re doing great!':'Let\'s get started!',lab={todo:'Start',wait:'Checking…',done:'Done!',redo:'Try again'};
+  return`<section class="kprog"><b>${done} of ${L2.length} done</b><span>${msg}</span><div class="kbar"><i style="width:${L2.length?done/L2.length*100:0}%"></i></div></section>
+  ${L2.map(([c,s])=>`<button class="kc ${s.k==='done'?'done':''}" data-act="kchore" data-id="${esc(c.id)}">${ktile(c.icon,c.color,'',24)}<div class="g"><b>${esc(c.name)}</b><small>${starI(14)} ${c.stars} · ${ic('camera',14)} ${c.proof==='ba'?'before + after':'after photo'}</small></div><span class="kst ${s.k}">${lab[s.k]}</span></button>`).join('')||'<div class="empty">Nothing here yet. A grown-up can add chores for you.</div>'}`}
+function kRewards(){const k=KD.kid;return`<div class="rw" style="justify-content:center;flex-direction:column;padding:22px"><div class="kbig">${starI(46)}${k.stars}</div><span style="font-weight:800;color:var(--mute)">stars to spend</span></div>
+  <div class="ksec">Rewards</div>${KD.rewards.map(r=>{const p=KD.reqs.find(x=>x.reward_id===r.id&&x.status==='pending'),can=k.stars>=r.cost;return`<div class="rw">${ktile(r.icon,'#ff9500','',22)}<div class="g"><b>${esc(r.name)}</b><span class="starp">${starI(13)}${r.cost}</span>${!can&&!p?`<div class="meter" style="--a:#ffa94d;margin-top:8px"><i style="width:${Math.min(100,k.stars/r.cost*100)}%"></i></div>`:''}</div>${p?'<span class="kst wait">Asked!</span>':can?`<button class="sb p" data-act="kask" data-id="${esc(r.id)}">Ask for it</button>`:`<span class="kst" style="background:var(--fill2);color:var(--mute)">${r.cost-k.stars} more</span>`}</div>`}).join('')||'<div class="empty">No rewards yet. Ask a grown-up to add some!</div>'}`}
+function kMe(){const k=KD.kid,wk=KD.subs.filter(s=>s.status==='approved'&&Date.parse(s.reviewed_at||s.created_at)>=sow()).length,ch=id=>KD.chores.find(c=>c.id===id);
+  return`<div class="rw" style="flex-direction:column;text-align:center;padding:22px">${kav(k,84)}<b style="font-size:24px">${esc(k.name)}</b><span style="color:var(--mute);font-weight:700">${esc(KD.home)}</span></div>
+  <div class="row2"><div class="rw" style="flex-direction:column;margin:0"><div class="kbig" style="font-size:36px">${wk}</div><span style="font-weight:800;color:var(--mute)">done this week</span></div><div class="rw" style="flex-direction:column;margin:0"><div class="kbig" style="font-size:36px">${starI(28)}${k.stars}</div><span style="font-weight:800;color:var(--mute)">stars</span></div></div>
+  <div class="ksec">Recent</div>${KD.subs.slice(0,10).map(s=>{const c=ch(s.chore_id);if(!c)return'';return`<div class="rw">${ktile(c.icon,c.color,'s',17)}<div class="g"><b style="font-size:16px">${esc(c.name)}</b><small style="color:var(--mute);font-weight:700">${s.status==='returned'&&s.note?'“'+esc(s.note)+'”':dayName(Date.parse(s.created_at))}</small></div><span class="kst ${s.status==='approved'?'done':s.status==='pending'?'wait':'redo'}">${s.status==='approved'?'+'+s.stars+' ★':s.status==='pending'?'Checking':'Try again'}</span></div>`}).join('')||'<div class="empty">Your finished chores show up here.</div>'}
+  <button class="kbtn g" style="margin-top:22px" data-act="kout">Sign out</button>`}
+SH.kchore=function(id){const c=KD.chores.find(x=>x.id===id);if(!c)return'';const st=choreState(c,KD.subs),dr=KDRAFT[id]||{};
+  const top=`<div class="shd"><div style="display:flex;align-items:center;gap:12px">${ktile(c.icon,c.color,'',22)}<div><h3>${esc(c.name)}</h3><p style="font-weight:700">${starI(13)} ${plural(c.stars,'star')}</p></div></div><button class="x" data-act="close" aria-label="Close">${ic('x',16,2.6)}</button></div>`;
+  if(st.k==='wait')return top+`<div class="center"><span class="ti l" style="--c:#ff9500">${ic('clock',28)}</span><h3 style="margin-top:8px">Sent to your grown-ups!</h3><p>They'll check your photos soon. Then you get your stars.</p></div><button class="kbtn g" data-act="close">OK</button>`;
+  if(st.k==='done')return top+`<div class="center"><span class="ti l" style="--c:#34c759">${ic('trophy',28)}</span><h3 style="margin-top:8px">You did it!</h3><p>${esc(st.s.by||'A grown-up')} approved this and you got ${plural(st.s.stars,'star')}.</p></div><button class="kbtn" data-act="close">Yay!</button>`;
+  const needB=c.proof==='ba',hasB=!!dr.before,hasA=!!dr.after,steps=needB?3:2,cur=needB?(!hasB?1:!hasA?2:3):(!hasA?1:2);
+  const shot=(src,l,act)=>`<figure class="kshot"><img src="${esc(src)}" alt="${l} photo"><figcaption>${l}</figcaption><button data-act="kshot" data-v="${act}">${ic('camera',14)}Retake</button></figure>`;
+  const slot=v=>`<button class="slot" data-act="kshot" data-v="${v}"><span class="cam">${ic('camera',34)}</span>Take ${v} photo</button>`;
+  let body='';
+  if(needB&&!hasB)body=`<p class="kt">Step 1: Before photo</p><p class="kpp">Take a picture before you start, so your grown-ups can see the difference.</p>${slot('before')}`;
+  else if(!hasA)body=`${hasB?shot(dr.before,'Before','before'):''}<p class="kt" style="margin-top:16px">${needB?'Step 2':'Step 1'}: Do it!</p><p class="kpp">${esc(c.name)}. When you're done, take an after photo.</p>${slot('after')}`;
+  else body=`<p class="kt">${needB?'Step 3':'Step 2'}: Send it!</p><p class="kpp">Looks great! Send it to your grown-ups to check.</p><div class="ba ${needB?'':'one'}">${needB?`<figure class="pho"><img src="${esc(dr.before)}" alt="Before"><figcaption>Before</figcaption></figure>`:''}<figure class="pho"><img src="${esc(dr.after)}" alt="After"><figcaption>After</figcaption></figure></div><button class="klink" data-act="kshot" data-v="after">Retake after photo</button><button class="kbtn y" style="margin-top:12px" data-act="ksend" ${KF.sending?'disabled':''}>${ic('send',20)}${KF.sending?'Sending…':'Send to my grown-ups'}</button>`;
+  return top+(st.k==='redo'?`<div class="note r" style="margin:0 0 14px">${ic('undo',18)}<span>${esc(st.s.by||'A grown-up')} says: “${esc(st.s.note||'Let\'s try that one again.')}”</span></div>`:'')+`<div class="ksteps">${[...Array(steps)].map((_,i)=>`<i class="${i<cur?'on':''}"></i>`).join('')}</div>${body}<p class="ls" style="text-align:center;font-size:13px;margin-top:14px">Only a grown-up can check this off after seeing your photos.</p>`};
+
+/* ---------- actions ---------- */
+const KACT={
+  kidstart(){KA={step:'code',code:'',fam:null,kid:null,pin:'',err:''};screen='kidauth';render()},
+  kback(b,id,v){if(v==='auth'){screen='auth';render();return}KA.step=v;KA.err='';KA.pin='';render()},
+  async kpick(b,id){KA.kid=KA.fam.kids.find(k=>k.id===id);KA.step='pin';KA.pin='';KA.err='';render()},
+  async kpin(b,id,v){if(KA.busy)return;if(v==='del')KA.pin=KA.pin.slice(0,-1);else if(KA.pin.length<4)KA.pin+=v;KA.err='';render();
+    if(KA.pin.length===4){KA.busy=true;try{const r=await q(sb.rpc('kid_login',{p_kid:KA.kid.id,p_pin:KA.pin}));KA.busy=false;
+      if(r&&r.ok){KID={token:r.token,kid:r.kid};saveKid();KS.tab='chores';screen='kid';KD=null;render();loadKidState()}
+      else{KA.pin='';KA.err='Oops, that\'s not it. Try again!';render();const d=$('pind');d&&d.classList.add('shake')}}
+      catch(e){KA.busy=false;KA.pin='';KA.err=e.message;render()}}},
+  ktab(b,id,v){KS.tab=v;render();scrollTo(0,0)},
+  kchore(b,id){KF.cid=id;openSheet('kchore',id)},
+  kshot(b,id,v){KF.slot=v;const c=$('kcam');c.value='';c.click()},
+  async ksend(){const c=KD.chores.find(x=>x.id===KF.cid),d=KDRAFT[KF.cid];if(!c||!d||!d.after||KF.sending)return;KF.sending=true;renderSheet();
+    try{await q(sb.rpc('kid_submit',{p_token:KID.token,p_chore:c.id,p_before:d.before||null,p_before_at:d.beforet?new Date(d.beforet).toISOString():null,p_after:d.after,p_after_at:new Date(d.aftert||Date.now()).toISOString()}));
+      delete KDRAFT[KF.cid];KF.sending=false;closeSheet();await loadKidState();kidHud('Sent!','Your grown-ups will check your photos soon. Then you get your stars!')}
+    catch(e){KF.sending=false;renderSheet();toast('Could not send: '+esc(e.message))}},
+  async kask(b,id){b.disabled=true;try{await q(sb.rpc('kid_ask',{p_token:KID.token,p_reward:id}));await loadKidState();const r=KD.rewards.find(x=>x.id===id);kidHud('Asked!',`We told your grown-ups you want ${r?r.name:'this'}.`)}catch(e){b.disabled=false;toast(esc(e.message))}},
+  async kout(){try{if(KID)await sb.rpc('kid_logout',{p_token:KID.token})}catch(e){}const n=KD&&KD.kid?KD.kid.name:'';KID=null;KD=null;KDRAFT={};saveKid();closeSheet();screen='auth';authMode='signin';render();if(n)toast('See you later, '+esc(n)+'!')},
+  // parent
+  approvals(){openSheet('approvals')},
+  async review(b,id){openSheet('review',id);if(!PH[id]){try{const r=await q(sb.from('chore_subs').select('id,before_photo,after_photo').eq('id',id).single());PH[id]={b:r.before_photo,a:r.after_photo};if(sheetKind==='review'&&sheetArg===id)renderSheet()}catch(e){toast('Could not load photos')}}},
+  async approve(b,id){b.disabled=true;const s=SUBS.find(x=>x.id===id),k=s&&kidOf(s.kid_id),c=s&&choreOf(s.chore_id);
+    try{await q(sb.rpc('review_chore',{p_sub:id,p_ok:true,p_note:null}));s.status='approved';if(k)k.stars+=s.stars;closeSheet();refresh();toast(`${starI(16)}<span>${esc(k?k.name:'')} earned ${plural(s.stars,'star')} for ${esc(c?c.name:'that')}</span>`);await loadKids(H.id);refresh();if(pendingCount())setTimeout(()=>openSheet('approvals'),900)}
+    catch(e){b.disabled=false;toast('Could not approve: '+esc(e.message))}},
+  ret(b,id){openSheet('ret',id)},
+  retchip(b,id,v){$('ret-n').value=v},
+  async retsend(b,id){const n=$('ret-n').value.trim();b.disabled=true;try{await q(sb.rpc('review_chore',{p_sub:id,p_ok:false,p_note:n||null}));const s=SUBS.find(x=>x.id===id);if(s)s.status='returned';await loadKids(H.id);refresh();toast(`${ic('undo',16)}Sent back with your note`);openSheet('approvals')}catch(e){b.disabled=false;toast(esc(e.message))}},
+  async reqok(b,id){b.disabled=true;try{await q(sb.rpc('decide_reward',{p_req:id,p_ok:true}));await loadKids(H.id);refresh();toast(`${ic('gift',16)}Reward approved`);renderSheet()}catch(e){b.disabled=false;toast(esc(e.message))}},
+  async reqno(b,id){b.disabled=true;try{await q(sb.rpc('decide_reward',{p_req:id,p_ok:false}));await loadKids(H.id);refresh();renderSheet()}catch(e){b.disabled=false;toast(esc(e.message))}},
+  kid(b,id){openSheet('kid',id)},
+  kidhow(){openSheet('kidhow')},
+  addkid(){if(!kidsOn()){upsell('family');return}AK={name:'',pin:'',age:8,color:KCOLORS[KIDS.length%KCOLORS.length],ch:[0,1],ok:false,err:''};openSheet('addkid')},
+  akage(b,id,v){akRead();AK.age=+v;renderSheet()},akcolor(b,id,v){akRead();AK.color=v;renderSheet()},
+  akch(b,id,v){akRead();v=+v;const i=AK.ch.indexOf(v);i>=0?AK.ch.splice(i,1):AK.ch.push(v);renderSheet()},
+  async aksave(b){akRead();const err=!AK.name.trim()?'Enter their first name.':!/^\d{4}$/.test(AK.pin)?'Pick a 4-number PIN.':!AK.ok?'Please confirm you\'re their parent or guardian.':'';if(err){AK.err=err;renderSheet();return}
+    b.disabled=true;b.textContent='Creating…';
+    try{const kid=await q(sb.rpc('add_kid',{p_household:H.id,p_name:AK.name.trim(),p_age:AK.age,p_color:AK.color,p_pin:AK.pin,p_consent:true}));
+      const rows=AK.ch.map(i=>{const c=STARTER_CHORES[i];return{household_id:H.id,kid_id:kid,name:c[0],icon:c[1],color:AK.color,stars:c[2],proof:c[3],repeat:c[0]==='Homework'?'weekdays':c[0]==='Clean your room'?'weekly':'daily'}});
+      if(rows.length)await q(sb.from('chores').insert(rows));AK.shownPin=AK.pin;await loadKids(H.id);refresh();openSheet('kidadded',kid)}
+    catch(e){AK.err=e.message;renderSheet()}},
+  pinchg(b,id){openSheet('pin',id)},
+  async pinsave(b,id){const p=($('np').value||'').replace(/\D/g,'');if(p.length!==4){toast('Use 4 numbers');return}b.disabled=true;try{await q(sb.rpc('update_kid',{p_kid:id,p_name:null,p_age:null,p_color:null,p_pin:p}));openSheet('kid',id);toast(`${ic('ccheck',16)}PIN updated`)}catch(e){b.disabled=false;toast(esc(e.message))}},
+  kiddel(b,id){const k=kidOf(id);if(!k)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`Tap again to remove ${k.name} and their photos`;return}
+    (async()=>{try{await q(sb.rpc('remove_kid',{p_kid:id}));closeSheet();await loadKids(H.id);refresh();toast(esc(k.name)+' was removed')}catch(e){toast(esc(e.message))}})()},
+  choreedit(b,id){const c=choreOf(id);if(!c)return;CE={...c};openSheet('chore')},
+  chorenew(b,id){const k=kidOf(id);CE={id:null,kid_id:id,name:'',icon:'bed',color:k?k.color:'#af52de',stars:2,proof:'ba',repeat:'daily'};openSheet('chore')},
+  cef(b,id,v){CE.name=$('ce-n').value;const k=b.dataset.k;CE[k]=k==='stars'?+v:v;renderSheet()},
+  async cesave(b){const n=$('ce-n').value.trim();if(!n){toast('Name the chore');return}CE.name=n;b.disabled=true;
+    const row={name:CE.name,icon:CE.icon,color:CE.color,stars:CE.stars,proof:CE.proof,repeat:CE.repeat};
+    try{if(CE.id)await q(sb.from('chores').update(row).eq('id',CE.id));else await q(sb.from('chores').insert({...row,household_id:H.id,kid_id:CE.kid_id}));await loadKids(H.id);refresh();openSheet('kid',CE.kid_id);toast('Saved')}catch(e){b.disabled=false;toast(esc(e.message))}},
+  async cedel(b){b.disabled=true;try{await q(sb.from('chores').delete().eq('id',CE.id));await loadKids(H.id);refresh();openSheet('kid',CE.kid_id);toast('Chore deleted')}catch(e){b.disabled=false;toast(esc(e.message))}},
+  rwedit(b,id){if(!kidsOn()){upsell('family');return}const r=id&&RW.find(x=>x.id===id);RE=r?{...r}:{id:null,name:'',cost:20,icon:'gift'};openSheet('reward')},
+  ref(b,id,v){RE.name=$('re-n').value;const k=b.dataset.k;RE[k]=k==='cost'?+v:v;renderSheet()},
+  async resave(b){const n=$('re-n').value.trim();if(!n){toast('Name the reward');return}b.disabled=true;const row={name:n,cost:RE.cost,icon:RE.icon};
+    try{if(RE.id)await q(sb.from('rewards').update(row).eq('id',RE.id));else await q(sb.from('rewards').insert({...row,household_id:H.id}));await loadKids(H.id);closeSheet();refresh();toast('Saved')}catch(e){b.disabled=false;toast(esc(e.message))}},
+  async redel(b){b.disabled=true;try{await q(sb.from('rewards').delete().eq('id',RE.id));await loadKids(H.id);closeSheet();refresh()}catch(e){b.disabled=false;toast(esc(e.message))}}
+};
+function akRead(){const n=$('ak-n'),p=$('ak-p'),o=$('ak-ok');if(n)AK.name=n.value;if(p)AK.pin=p.value.replace(/\D/g,'').slice(0,4);if(o)AK.ok=o.checked;AK.err=''}
+function kidHud(title,sub){toast(`${starI(18)}${esc(title)} ${esc(sub)}`)}
+document.addEventListener('submit',async ev=>{if(ev.target.id!=='kidcodef')return;ev.preventDefault();const c=$('kc').value.trim().toUpperCase();KA.code=c;if(!c){KA.err='Type your family code';render();return}
+  try{KA.fam=await q(sb.rpc('kid_family',{p_code:c}));KA.step='pick';KA.err='';render()}catch(e){KA.err='Hmm, that code doesn\'t match a family. Check with a grown-up!';render()}});
+document.addEventListener('change',async ev=>{if(ev.target.id!=='kcam')return;const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  try{const d=await readPhoto(f);const dr=KDRAFT[KF.cid]=KDRAFT[KF.cid]||{};dr[KF.slot]=d;dr[KF.slot+'t']=Date.now();renderSheet()}catch(e){toast('Couldn\'t read that photo. Try again.')}});
+
 /* ================= boot ================= */
 (async()=>{
   const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');checkoutBack=p.get('checkout')==='success';
@@ -770,13 +1105,15 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('ok').classL
   render();
   let booted=false;
   const start=async session=>{
-    if(!session){U=null;screen='auth';return render()}
+    if(!session){U=null;KID=loadKidSession();if(KID){screen='kid';render();loadKidState();return}screen='auth';return render()}
     if(booted&&U&&U.id===session.user.id)return;booted=true;U=session.user;screen='loading';render();
     try{await loadHousehold()}catch(e){screen='auth';authErr=e.message;render()}
   };
   const {data:{session}}=await sb.auth.getSession();await start(session);
   sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN')start(s);if(ev==='SIGNED_OUT'){booted=false}});
   setInterval(()=>{if(screen==='app'){checkLate();refresh()}},30000);
+  setInterval(()=>{if(screen==='kid'&&!document.hidden&&!sheetKind)loadKidState()},20000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='kid')loadKidState()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='app'&&H){const pend=takePending();loadAll(H.id).then(()=>{if(pend)doTap(pend,'nfc')}).catch(()=>{})}});
 })();
 }
