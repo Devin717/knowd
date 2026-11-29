@@ -270,7 +270,7 @@ body{padding-top:env(safe-area-inset-top)}
   <button class="btn" data-act="okclose">Done</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="supabase.js?v=2115"></script>
 <script>
 {
@@ -312,7 +312,7 @@ const ago=t=>{const m=(Date.now()-t)/MIN;if(m<1)return'Just now';if(m<60)return 
 const dayName=t=>{const dd=dayDiff(Date.now(),t);if(dd===0)return'Today';if(dd===1)return'Yesterday';return new Date(t).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})};
 
 /* ================= state ================= */
-let U=null,H=null,M=[],T=[],L=[],notes=[],noted={},TH=[],TM={},isAdmin=false,htype='Question',sending=false;
+let BILL=null,checkoutBack=false,U=null,H=null,M=[],T=[],L=[],notes=[],noted={},TH=[],TM={},isAdmin=false,htype='Question',sending=false;
 let screen='loading',view='home',room='All',hq='',hm='all',ht='all';
 let sheetKind=null,sheetArg=null,draft=null,delAsk=false,toastFn=null,busy=false,authMode='signup',authMsg='',authErr='',chan=null,onb={step:'choose',err:''};
 const me=()=>U&&U.id;
@@ -367,9 +367,11 @@ async function loadAll(hid){
   H=hh;M=mm;T=tt;L=ll.map(toTap);
   try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){TH=[]}
   try{isAdmin=!!(await q(sb.rpc('is_admin')))}catch(e){isAdmin=false}
+  await loadBilling(hid);
   try{localStorage.setItem('knowd-hh',hid)}catch(e){}
   screen='app';$('tabbar').hidden=false;render();subscribe();checkLate();
   const pend=takePending();if(pend)setTimeout(()=>doTap(pend,'nfc'),250);
+  if(checkoutBack){checkoutBack=false;waitForPlan()}
 }
 function subscribe(){
   if(chan||!sb.channel)return;
@@ -380,6 +382,7 @@ function subscribe(){
       refresh()})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'taps'},p=>{const id=p.old&&p.old.id;if(id&&L.some(x=>x.id===id)){L=L.filter(x=>x.id!==id);refresh()}})
    .on('postgres_changes',{event:'*',schema:'public',table:'tags',filter:f},async()=>{T=await q(sb.from('tags').select('*').eq('household_id',H.id).order('created_at'));refresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'billing',filter:f},p=>{const was=planOf();BILL=p.new&&p.new.household_id?p.new:null;if(was==='free'&&planOf()!=='free')toast(`${ic('star',18,2.2)}Knowd Family is on. Welcome!`);refresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'members',filter:f},async()=>{M=await q(sb.from('members').select('*').eq('household_id',H.id).order('created_at'));refresh()})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`owner_id=eq.${me()}`},async p=>{const m=p.new;if(TM[m.thread_id]&&!TM[m.thread_id].some(x=>x.id===m.id))TM[m.thread_id].push(m);
       try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){}
@@ -390,6 +393,22 @@ function subscribe(){
 }
 function refresh(){if(screen!=='app')return;const a=document.activeElement;const typing=a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.closest('#sheet');if(sheetKind&&!typing)renderSheet();if(!(a&&a.tagName==='INPUT'&&a.closest('#root')))render()}
 async function updTag(id,patch){const t=tagOf(id);if(!t)return;Object.assign(t,patch);refresh();try{await q(sb.from('tags').update(patch).eq('id',id))}catch(e){toast('Could not save: '+esc(e.message))}}
+/* ---------- billing (Stripe) ---------- */
+const STRIPE=(window.KNOWD_CONFIG&&window.KNOWD_CONFIG.stripe)||{};
+async function loadBilling(hid){try{BILL=await q(sb.from('billing').select('*').eq('household_id',hid).maybeSingle())}catch(e){BILL=null}}
+const planOf=()=>BILL&&['family','comp'].includes(BILL.plan)?BILL.plan:'free';
+const isOwnerMe=()=>{const m=mem(me());return!!m&&m.role==='owner'};
+const fmtDay=iso=>iso?new Date(iso).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'}):'';
+function planLine(){const p=planOf();if(p==='comp')return['Knowd Family','Complimentary · never billed'];if(p==='free')return['Free plan','Try Knowd Family free for 7 days'];
+  if(BILL.cancel_at_period_end)return['Knowd Family','Ends '+fmtDay(BILL.current_period_end)];
+  if(BILL.status==='trialing')return['Knowd Family','Free trial · ends '+fmtDay(BILL.trial_ends_at)];
+  if(BILL.status==='past_due')return['Knowd Family','Payment problem · update your card'];
+  return['Knowd Family',(BILL.cycle==='y'?'$49.99/year':'$5.99/month')+(BILL.current_period_end?' · renews '+fmtDay(BILL.current_period_end):'')]}
+function checkoutURL(cycle){const base=STRIPE[cycle==='y'?'yearly':'monthly'];if(!base||!H)return null;const u=new URL(base);u.searchParams.set('client_reference_id',H.id);if(U&&U.email)u.searchParams.set('prefilled_email',U.email);return u.toString()}
+function portalURL(){if(!STRIPE.portal)return null;const u=new URL(STRIPE.portal);if(U&&U.email)u.searchParams.set('prefilled_email',U.email);return u.toString()}
+let planCycle='y';
+async function waitForPlan(){toast(`${ic('ccheck',18,2.2)}Payment received. Turning on Knowd Family…`);for(let i=0;i<10&&planOf()==='free';i++){await new Promise(r=>setTimeout(r,2000));if(H)await loadBilling(H.id)}
+  refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}Knowd Family is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Knowd if it doesn\'t.')}
 function takePending(){let v=null;try{const raw=localStorage.getItem('knowd-pending');if(raw){const o=JSON.parse(raw);if(Date.now()-o.at<10*MIN)v=o.id;localStorage.removeItem('knowd-pending')}}catch(e){}return v}
 
 /* ================= tap ================= */
@@ -573,12 +592,22 @@ const SH={
     return shd('Settings')+`<div class="dh">${av(me(),56)}<div class="g"><h3 style="margin:0">${esc(m.name)}</h3><p class="ls" style="font-size:14px">${esc(U.email||'')}</p></div></div>
     <div class="group"><label class="fr"><span>Your name</span><input class="fi" id="s-name" value="${esc(m.name)}" maxlength="24"></label>
     <label class="fr"><span>Household</span><input class="fi" id="s-home" value="${esc(H.name)}" maxlength="40"></label></div>
+    <p class="sl">Plan</p><div class="group"><button class="r" data-act="plan"><span class="ti s" style="--c:#7c3aed">${ic('star',16)}</span><div class="g"><b>${planLine()[0]}</b><small>${esc(planLine()[1])}</small></div>${ic('chev',18)}</button></div>
     <p class="sl">Help</p><div class="group"><button class="r" data-act="help"><span class="ti s" style="--c:${COL.blue}">${ic('send',16)}</span><div class="g"><b>Message the Knowd team</b><small>Questions, feedback, problems or ideas</small></div>${unread()?`<span class="pill due" style="background:var(--brand-t);color:var(--brand)">${unread()} new</span>`:''}${ic('chev',18)}</button>
     ${isAdmin?`<a class="r" href="admin.html" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.indigo}">${ic('shield',16)}</span><div class="g"><b>Admin dashboard</b><small>Only you can see this</small></div>${ic('chev',18)}</a>`:''}</div>
     <p class="sl">Invite code</p><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>
     <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Knowd in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Knowd and log the tap.</div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
     <p class="foot">Knowd · early version</p>`},
+  plan(){const p=planOf(),own=isOwnerMe(),owner=M.find(m=>m.role==='owner');
+    const feats=['Kids accounts with their own app','Before and after photo approvals','Stars and rewards','Unlimited stickers','Up to 8 people','Full history and insights'];
+    if(p==='comp')return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">Knowd Family</h3><p>Complimentary access. Every Family feature is on and this home is never billed.</p></div>`;
+    if(p==='family'){const [t,sub]=planLine();return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">${t}</h3><p>${esc(sub)}</p></div>
+      ${BILL.status==='past_due'?`<p class="err" style="text-align:center">Your last payment didn't go through. Update your card to keep Family.</p>`:''}
+      ${own?`<button class="btn" data-act="portal">Manage billing</button><p class="scap" style="margin-top:10px">Change plans, update your card, see receipts or cancel. You'll sign in with a code Stripe emails to ${esc(U.email||'you')}.</p>`:`<p class="scap">${esc(owner?mname(owner.user_id):'The owner')} manages billing for this home.</p>`}`}
+    return shd('Knowd Family','Everything your family needs')+`<div class="group fpad"><div class="opts">${[['y','Yearly · $49.99'],['m','Monthly · $5.99']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+      <ul style="margin:14px 0 4px;padding-left:20px;font-size:15px;line-height:1.7">${feats.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      ${own?`<div style="margin-top:14px"><button class="btn" data-act="checkout">Start 7-day free trial</button></div><p class="scap" style="margin-top:10px">Free for 7 days, then ${planCycle==='y'?'$49.99/year':'$5.99/month'}. Cancel anytime. Secure checkout by Stripe.</p>`:`<p class="scap" style="margin-top:14px">Only ${esc(owner?mname(owner.user_id):'the owner')} can upgrade this home.</p>`}`},
   help(){const cs=TH;
     return shd('Message Knowd','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
     <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Knowd better?'}[htype]}"></textarea></div>
@@ -632,6 +661,10 @@ document.addEventListener('click',async ev=>{
         if(rows.length)await q(sb.from('tags').insert(rows));await loadAll(onb.hid)}catch(e){onb.err=e.message;render()}break}
     case'signout':signout();break;
     case'help':openSheet('help');break;
+    case'plan':openSheet('plan');break;
+    case'pcycle':planCycle=v;renderSheet();break;
+    case'checkout':{const u=checkoutURL(planCycle);if(!u){toast('Payments aren\'t set up yet');break}b.disabled=true;b.textContent='Opening checkout…';location.href=u;break}
+    case'portal':{const u=portalURL();if(!u){toast('Billing isn\'t set up yet');break}location.href=u;break}
     case'htype':{const el=$('h-msg'),keep=el?el.value:'';htype=v;renderSheet();const n=$('h-msg');if(n)n.value=keep;break}
     case'hsend':{const el=$('h-msg'),txt=el?el.value.trim():'';if(!txt){el&&el.focus();toast('Write a message first');break}if(sending)break;sending=true;renderSheet();$('h-msg').value=txt;
       try{const tid=await q(sb.rpc('support_new',{p_type:htype,p_body:txt}));TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}));sending=false;toast(`${ic('ccheck',18,2.2)}Sent to the Knowd team`);await openConvo(tid)}
@@ -698,10 +731,10 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('ok').classL
 
 /* ================= boot ================= */
 (async()=>{
-  const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');
+  const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');checkoutBack=p.get('checkout')==='success';
   try{if(tagParam&&/^[0-9a-f-]{36}$/i.test(tagParam))localStorage.setItem('knowd-pending',JSON.stringify({id:tagParam,at:Date.now()}));
     if(joinParam)localStorage.setItem('knowd-join',joinParam.slice(0,6).toUpperCase())}catch(e){}
-  if(tagParam||joinParam)history.replaceState(null,'',BASE);
+  if(tagParam||joinParam||checkoutBack)history.replaceState(null,'',BASE);
   if(!sb){screen='config';return render()}
   render();
   let booted=false;
