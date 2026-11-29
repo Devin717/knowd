@@ -145,7 +145,7 @@ h3{font-size:22px;font-weight:700;letter-spacing:-.025em;margin:0}
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:light-dark(rgba(249,249,251,.82),rgba(22,22,24,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 6px calc(4px + env(safe-area-inset-bottom))}
 .tabs>div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tab{min-height:50px;font-size:10.5px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;letter-spacing:0}
+.tab{position:relative;min-height:50px;font-size:10.5px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;letter-spacing:0}
 .tab.on{color:var(--brand)}
 .scanb{width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#5577ff,#1f44e0);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,68,224,.35)}
 /* sheet */
@@ -270,7 +270,7 @@ body{padding-top:env(safe-area-inset-top)}
   <button class="btn" data-act="okclose">Done</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="supabase.js?v=2115"></script>
 <script>
 {
@@ -382,7 +382,7 @@ function subscribe(){
       refresh()})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'taps'},p=>{const id=p.old&&p.old.id;if(id&&L.some(x=>x.id===id)){L=L.filter(x=>x.id!==id);refresh()}})
    .on('postgres_changes',{event:'*',schema:'public',table:'tags',filter:f},async()=>{T=await q(sb.from('tags').select('*').eq('household_id',H.id).order('created_at'));refresh()})
-   .on('postgres_changes',{event:'*',schema:'public',table:'billing',filter:f},p=>{const was=planOf();BILL=p.new&&p.new.household_id?p.new:null;if(was==='free'&&planOf()!=='free')toast(`${ic('star',18,2.2)}Knowd Family is on. Welcome!`);refresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'billing',filter:f},p=>{const was=planOf();BILL=p.new&&p.new.household_id?p.new:null;if(was==='free'&&planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);refresh()})
    .on('postgres_changes',{event:'*',schema:'public',table:'members',filter:f},async()=>{M=await q(sb.from('members').select('*').eq('household_id',H.id).order('created_at'));refresh()})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`owner_id=eq.${me()}`},async p=>{const m=p.new;if(TM[m.thread_id]&&!TM[m.thread_id].some(x=>x.id===m.id))TM[m.thread_id].push(m);
       try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){}
@@ -396,19 +396,33 @@ async function updTag(id,patch){const t=tagOf(id);if(!t)return;Object.assign(t,p
 /* ---------- billing (Stripe) ---------- */
 const STRIPE=(window.KNOWD_CONFIG&&window.KNOWD_CONFIG.stripe)||{};
 async function loadBilling(hid){try{BILL=await q(sb.from('billing').select('*').eq('household_id',hid).maybeSingle())}catch(e){BILL=null}}
-const planOf=()=>BILL&&['family','comp'].includes(BILL.plan)?BILL.plan:'free';
+const PLANS={
+  family:{name:'Knowd Family',color:'#7c3aed',icon:'fam',m:'$5.99',y:'$49.99',ym:'$4.17',tag:'For parents and kids',feats:['Kids accounts with their own kid-friendly app','Photo proof: before and after pictures you approve','Points and rewards you set (50 points = pick Friday dinner)','Unlimited stickers, up to 8 people','Insights and who-does-what']},
+  caregiver:{name:'Knowd Caregiver',color:'#ff2d55',icon:'heart',m:'$7.99',y:'$69.99',ym:'$5.83',tag:'For a loved one with memory loss or extra needs',feats:['Reminder on their phone the moment a task like meds is due','If it\'s still not tapped 10 minutes later, caregivers and family get alerted','You choose which stickers are critical and who gets alerts','Unlimited stickers, up to 8 people','Insights and missed-task history']}};
+const planOf=()=>BILL&&['family','caregiver','comp'].includes(BILL.plan)?BILL.plan:'free';
 const isOwnerMe=()=>{const m=mem(me());return!!m&&m.role==='owner'};
 const fmtDay=iso=>iso?new Date(iso).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'}):'';
-function planLine(){const p=planOf();if(p==='comp')return['Knowd Family','Complimentary · never billed'];if(p==='free')return['Free plan','Try Knowd Family free for 7 days'];
-  if(BILL.cancel_at_period_end)return['Knowd Family','Ends '+fmtDay(BILL.current_period_end)];
-  if(BILL.status==='trialing')return['Knowd Family','Free trial · ends '+fmtDay(BILL.trial_ends_at)];
-  if(BILL.status==='past_due')return['Knowd Family','Payment problem · update your card'];
-  return['Knowd Family',(BILL.cycle==='y'?'$49.99/year':'$5.99/month')+(BILL.current_period_end?' · renews '+fmtDay(BILL.current_period_end):'')]}
-function checkoutURL(cycle){const base=STRIPE[cycle==='y'?'yearly':'monthly'];if(!base||!H)return null;const u=new URL(base);u.searchParams.set('client_reference_id',H.id);if(U&&U.email)u.searchParams.set('prefilled_email',U.email);return u.toString()}
+function planLine(){const p=planOf();if(p==='comp')return['All plans','Complimentary · never billed'];if(p==='free')return['Free plan',`${T.length} of ${FREE_TAGS} stickers · see paid plans`];
+  const P=PLANS[p];
+  if(BILL.cancel_at_period_end)return[P.name,'Ends '+fmtDay(BILL.current_period_end)];
+  if(BILL.status==='trialing')return[P.name,'Free trial · ends '+fmtDay(BILL.trial_ends_at)];
+  if(BILL.status==='past_due')return[P.name,'Payment problem · update your card'];
+  return[P.name,(BILL.cycle==='y'?P.y+'/year':P.m+'/month')+(BILL.current_period_end?' · renews '+fmtDay(BILL.current_period_end):'')]}
+function checkoutURL(plan,cycle){const L=STRIPE[plan];const base=L&&L[cycle==='y'?'yearly':'monthly'];if(!base||!H)return null;const u=new URL(base);u.searchParams.set('client_reference_id',H.id);if(U&&U.email)u.searchParams.set('prefilled_email',U.email);return u.toString()}
 function portalURL(){if(!STRIPE.portal)return null;const u=new URL(STRIPE.portal);if(U&&U.email)u.searchParams.set('prefilled_email',U.email);return u.toString()}
-let planCycle='y';
-async function waitForPlan(){toast(`${ic('ccheck',18,2.2)}Payment received. Turning on Knowd Family…`);for(let i=0;i<10&&planOf()==='free';i++){await new Promise(r=>setTimeout(r,2000));if(H)await loadBilling(H.id)}
-  refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}Knowd Family is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Knowd if it doesn\'t.')}
+let planCycle='y',planReason='';
+const isFam=()=>planOf()!=='free';
+const FREE_TAGS=6,FREE_PEOPLE=2;
+const REASONS={family:'Share your home with family, assign tasks and see who did what. Pick a plan to unlock it.',insights:'Insights, streaks and who-does-what come with a paid plan.',stickers:`The Free plan includes ${6} stickers. Paid plans are unlimited.`,people:`The Free plan includes ${2} people. Paid plans include up to 8.`};
+function upsell(reason){planReason=reason;openSheet('plan')}
+function lockView(reason){const own=isOwnerMe(),owner=M.find(m=>m.role==='owner');
+  return`<div style="margin-top:16px;border-radius:24px;padding:24px 20px;color:#fff;text-align:center;background:linear-gradient(160deg,#7c3aed,#2f5bff);box-shadow:0 12px 30px rgba(80,60,230,.28)">
+  <div style="width:60px;height:60px;border-radius:17px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 12px">${ic('lock',28,2.2)}</div>
+  <h2 style="color:#fff;font-size:24px">Unlock with a plan</h2><p style="margin:6px 0 16px;opacity:.92">${esc(REASONS[reason]||'')}</p>
+  ${own?`<button class="btn" style="background:#fff;color:#4b2fd6" data-act="upsell" data-v="${reason}">See plans · 7 days free</button>`:`<p style="margin:0;font-size:14px;opacity:.9">Ask ${esc(owner?mname(owner.user_id):'the owner')} to choose a plan for this home.</p>`}</div>
+  <p class="sl">Plans</p><div class="group">${Object.entries(PLANS).map(([k,P])=>`<button class="r" data-act="upsell" data-v="${reason}"><span class="ti s" style="--c:${P.color}">${ic(P.icon,16)}</span><div class="g"><b>${P.name.replace('Knowd ','')}</b><small>${esc(P.tag)} · from ${P.ym}/mo</small></div>${ic('chev',18)}</button>`).join('')}<button class="r" data-act="waitlist"><span class="ti s" style="--c:#8e8e93">${ic('building',16)}</span><div class="g"><b>Business</b><small>Coming soon · join the waitlist</small></div>${ic('chev',18)}</button></div>`}
+async function waitForPlan(){toast(`${ic('ccheck',18,2.2)}Payment received. Turning on your plan…`);for(let i=0;i<10&&planOf()==='free';i++){await new Promise(r=>setTimeout(r,2000));if(H)await loadBilling(H.id)}
+  refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Knowd if it doesn\'t.')}
 function takePending(){let v=null;try{const raw=localStorage.getItem('knowd-pending');if(raw){const o=JSON.parse(raw);if(Date.now()-o.at<10*MIN)v=o.id;localStorage.removeItem('knowd-pending')}}catch(e){}return v}
 
 /* ================= tap ================= */
@@ -506,6 +520,7 @@ function hList(){
   return groups.map(g=>`<p class="sl">${esc(g.d)}</p><div class="group">${g.es.map(e=>{const t=tagOf(e.tag_id)||ghost;return`<button class="r" data-act="entry" data-id="${esc(e.id)}">${tile(t,'s',17)}<div class="g"><b>${esc(t.name)}</b><small>${esc(mname(e.user_id))} · ${e.source==='nfc'?'NFC sticker':'In app'}</small></div><span class="tm">${tm(e.t)}</span></button>`}).join('')}</div>`).join('')+`<p class="foot">Showing the last 60 days</p>`;
 }
 function vFamily(){
+  if(!isFam())return pageHead('Family')+`<p class="ls">${esc(H.name)}</p>`+lockView('family');
   const open=T.map(t=>({t,s:stat(t)})).filter(x=>x.s.k!=='done'&&x.t.sched_type!=='anytime');
   const feed=L.filter(e=>isToday(e.t));
   return pageHead('Family')+`<p class="ls">${esc(H.name)} · ${M.length} member${M.length>1?'s':''}</p>
@@ -520,6 +535,7 @@ function vFamily(){
 }
 function weekCounts(off){const out=[];for(let i=6;i>=0;i--){const d=shiftDay(Date.now(),-i-off);out.push({d,n:L.filter(e=>sod(e.t)===d).length})}return out}
 function vInsights(){
+  if(!isFam())return pageHead('Insights')+lockView('insights');
   const wk=weekCounts(0),pw=weekCounts(7),tw=wk.reduce((a,b)=>a+b.n,0),lw=pw.reduce((a,b)=>a+b.n,0),delta=lw?Math.round((tw-lw)/lw*100):0,mx=Math.max(1,...wk.map(x=>x.n));
   let hit=0,tot=0;for(const t of T.filter(x=>x.remind))for(let i=1;i<=7;i++){const d=shiftDay(Date.now(),-i);tot++;if(L.some(e=>e.tag_id===t.id&&sod(e.t)===d&&minOf(e.t)<=toMin(r5(t.remind))))hit++}
   const daily=T.filter(t=>t.sched_type==='daily').map(t=>({t,s:streak(t.id)})).sort((a,b)=>b.s-a.s),best=daily[0];
@@ -539,7 +555,7 @@ const TABS=[['home','Home','home'],['history','History','list'],null,['family','
 function render(){
   const root=$('root');
   if(screen==='app'){root.innerHTML=`<div class="app"><main>${V[view]()}</main></div>`;
-    $('tabs').innerHTML=TABS.map(x=>x?`<button class="tab ${view===x[0]?'on':''}" data-act="go" data-v="${x[0]}" ${view===x[0]?'aria-current="page"':''}>${ic(x[2],24,view===x[0]?2.3:1.9)}${x[1]}</button>`:`<button class="tab" data-act="fab" aria-label="Log a sticker"><span class="scanb">${ic('nfc',22,2.2)}</span></button>`).join('');return}
+    $('tabs').innerHTML=TABS.map(x=>x?`<button class="tab ${view===x[0]?'on':''}" data-act="go" data-v="${x[0]}" ${view===x[0]?'aria-current="page"':''}>${ic(x[2],24,view===x[0]?2.3:1.9)}${x[1]}${!isFam()&&(x[0]==='family'||x[0]==='insights')?`<span style="position:absolute;top:4px;left:calc(50% + 6px);width:17px;height:17px;border-radius:9px;background:#7c3aed;color:#fff;display:grid;place-items:center">${ic('lock',10,3)}</span>`:''}</button>`:`<button class="tab" data-act="fab" aria-label="Log a sticker"><span class="scanb">${ic('nfc',22,2.2)}</span></button>`).join('');return}
   $('tabbar').hidden=true;
   root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Knowd account is paused. Reply to the Knowd team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
 }
@@ -599,15 +615,26 @@ const SH={
     <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Knowd in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Knowd and log the tap.</div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
     <p class="foot">Knowd · early version</p>`},
-  plan(){const p=planOf(),own=isOwnerMe(),owner=M.find(m=>m.role==='owner');
-    const feats=['Kids accounts with their own app','Before and after photo approvals','Stars and rewards','Unlimited stickers','Up to 8 people','Full history and insights'];
-    if(p==='comp')return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">Knowd Family</h3><p>Complimentary access. Every Family feature is on and this home is never billed.</p></div>`;
-    if(p==='family'){const [t,sub]=planLine();return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">${t}</h3><p>${esc(sub)}</p></div>
-      ${BILL.status==='past_due'?`<p class="err" style="text-align:center">Your last payment didn't go through. Update your card to keep Family.</p>`:''}
-      ${own?`<button class="btn" data-act="portal">Manage billing</button><p class="scap" style="margin-top:10px">Change plans, update your card, see receipts or cancel. You'll sign in with a code Stripe emails to ${esc(U.email||'you')}.</p>`:`<p class="scap">${esc(owner?mname(owner.user_id):'The owner')} manages billing for this home.</p>`}`}
-    return shd('Knowd Family','Everything your family needs')+`<div class="group fpad"><div class="opts">${[['y','Yearly · $49.99'],['m','Monthly · $5.99']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
-      <ul style="margin:14px 0 4px;padding-left:20px;font-size:15px;line-height:1.7">${feats.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-      ${own?`<div style="margin-top:14px"><button class="btn" data-act="checkout">Start 7-day free trial</button></div><p class="scap" style="margin-top:10px">Free for 7 days, then ${planCycle==='y'?'$49.99/year':'$5.99/month'}. Cancel anytime. Secure checkout by Stripe.</p>`:`<p class="scap" style="margin-top:14px">Only ${esc(owner?mname(owner.user_id):'the owner')} can upgrade this home.</p>`}`},
+  plan(){const p=planOf(),own=isOwnerMe(),owner=M.find(m=>m.role==='owner'),on=owner?esc(mname(owner.user_id)):'the owner';
+    if(p==='comp')return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">Complimentary access</h3><p>Every paid feature is on and this home is never billed.</p></div>`;
+    if(p!=='free'){const P=PLANS[p],[t,sub]=planLine();return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:${P.color}">${ic(P.icon,28)}</span><h3 style="margin-top:8px">${t}</h3><p>${esc(sub)}</p></div>
+      ${BILL.status==='past_due'?`<p class="err" style="text-align:center">Your last payment didn't go through. Update your card to keep your plan.</p>`:''}
+      <div class="group fpad"><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+      ${own?`<div style="margin-top:14px"><button class="btn" data-act="portal">Manage billing</button></div><p class="scap" style="margin-top:10px">Switch between Family and Caregiver, update your card, see receipts or cancel. Stripe emails a sign-in code to ${esc(U.email||'you')}.</p>`:`<p class="scap" style="margin-top:14px">${on} manages billing for this home.</p>`}`}
+    const card=(k)=>{const P=PLANS[k];return`<div class="group" style="margin-top:12px;padding:16px;box-shadow:inset 0 0 0 1.5px ${P.color}33">
+      <div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:${P.color}">${ic(P.icon,20)}</span><div style="flex:1"><b style="font-size:18px">${P.name}</b><div class="ls" style="font-size:13.5px">${esc(P.tag)}</div></div></div>
+      <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px">${planCycle==='y'?P.y:P.m}<span class="ls" style="font-size:15px;font-weight:500"> /${planCycle==='y'?'year':'month'}</span></div>${planCycle==='y'?`<div class="ls" style="font-size:13px">That's ${P.ym}/month</div>`:''}
+      <ul style="margin:12px 0 14px;padding-left:20px;font-size:14.5px;line-height:1.55">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      ${own?`<button class="btn" style="background:${P.color}" data-act="checkout" data-v="${k}">Try ${P.name.replace('Knowd ','')} free for 7 days</button>`:''}</div>`};
+    return shd('Choose a plan',planReason?esc(REASONS[planReason]||''):'7 days free on every plan. Cancel anytime.')+`<div class="group fpad"><div class="opts">${[['y','Yearly · save 30%'],['m','Monthly']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
+      ${card('family')}${card('caregiver')}
+      <div class="group" style="margin-top:12px;padding:16px"><div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:#8e8e93">${ic('building',20)}</span><div style="flex:1"><b style="font-size:18px">Knowd Business</b><div class="ls" style="font-size:13.5px">Cleaning crews, offices, rentals and care homes</div></div><span class="pill idle">Coming soon</span></div>
+      <button class="btn t" style="margin-top:14px" data-act="waitlist">Join the waitlist</button></div>
+      ${own?`<p class="scap" style="margin-top:12px">Free for 7 days, then the price shown. Secure checkout by Stripe.</p>`:`<p class="scap" style="margin-top:12px">Only ${on} can choose a plan for this home.</p>`}
+      <div class="group fpad" style="margin-top:12px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Free, forever:</b> ${FREE_TAGS} stickers you can customize, full tap history, up to ${FREE_PEOPLE} people.</div>`},
+  waitlist(){return shd('Knowd Business','Be first in line when it launches')+`<div class="group"><label class="fr"><span>Business</span><input class="fi" id="w-co" maxlength="80" placeholder="Company name"></label></div>
+    <textarea id="w-note" class="ta" style="margin-top:12px;min-height:90px" maxlength="2000" placeholder="What would you use Knowd for? How many locations?"></textarea>
+    <div style="margin-top:12px"><button class="btn" data-act="wsend">Join the waitlist</button></div><p class="scap" style="margin-top:10px">We'll email ${esc(U.email||'you')} when Business is ready.</p>`},
   help(){const cs=TH;
     return shd('Message Knowd','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
     <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Knowd better?'}[htype]}"></textarea></div>
@@ -655,15 +682,17 @@ document.addEventListener('click',async ev=>{
         else{const code=$('o-code').value.trim();if(code.length!==6){onb.err='Invite codes are 6 characters';b.disabled=false;render();break}
           const hid=await q(sb.rpc('join_household',{p_code:code,p_member_name:name}));try{localStorage.removeItem('knowd-join')}catch(e){}await loadAll(hid)}}
       catch(e){onb.err=e.message;b.disabled=false;render()}break}
-    case'starter':onb.pick[+v]=!onb.pick[+v];render();break;
+    case'starter':if(!onb.pick[+v]&&onb.pick.filter(Boolean).length>=FREE_TAGS){toast('The Free plan includes 5 stickers. You can upgrade later.');break}onb.pick[+v]=!onb.pick[+v];render();break;
     case'starterdone':{b.disabled=true;b.textContent='Setting up…';
       try{const rows=STARTERS.filter((_,i)=>onb.pick[i]).map(s=>({household_id:onb.hid,name:s.name,icon:s.icon,color:s.color,room:s.room,sched_type:s.sched_type,sched_n:s.sched_n||null,remind:s.remind||null,critical:!!s.critical,assign:me()}));
         if(rows.length)await q(sb.from('tags').insert(rows));await loadAll(onb.hid)}catch(e){onb.err=e.message;render()}break}
     case'signout':signout();break;
     case'help':openSheet('help');break;
-    case'plan':openSheet('plan');break;
+    case'plan':planReason='';openSheet('plan');break;
     case'pcycle':planCycle=v;renderSheet();break;
-    case'checkout':{const u=checkoutURL(planCycle);if(!u){toast('Payments aren\'t set up yet');break}b.disabled=true;b.textContent='Opening checkout…';location.href=u;break}
+    case'waitlist':openSheet('waitlist');break;
+    case'wsend':{const co=$('w-co').value.trim(),note=$('w-note').value.trim();if(!co){$('w-co').focus();toast('Add your business name');break}b.disabled=true;try{await q(sb.rpc('business_waitlist',{p_company:co,p_note:note}));closeSheet();toast(`${ic('ccheck',18,2.2)}You're on the Business waitlist`)}catch(e){b.disabled=false;toast('Could not join: '+esc(e.message))}break}
+    case'checkout':{const u=checkoutURL(v,planCycle);if(!u){toast('Payments aren\'t set up yet');break}b.disabled=true;b.textContent='Opening checkout…';location.href=u;break}
     case'portal':{const u=portalURL();if(!u){toast('Billing isn\'t set up yet');break}location.href=u;break}
     case'htype':{const el=$('h-msg'),keep=el?el.value:'';htype=v;renderSheet();const n=$('h-msg');if(n)n.value=keep;break}
     case'hsend':{const el=$('h-msg'),txt=el?el.value.trim():'';if(!txt){el&&el.focus();toast('Write a message first');break}if(sending)break;sending=true;renderSheet();$('h-msg').value=txt;
@@ -678,12 +707,13 @@ document.addEventListener('click',async ev=>{
     case'fab':openSheet('pick');break;
     case'tap':doTap(id,'app');break;
     case'detail':openSheet('detail',id);break;
-    case'add':draft={step:'form',name:'',icon:'tag',color:'teal',room:'',sched:'daily'};openSheet('add');break;
+    case'upsell':upsell(v);break;
+    case'add':if(!isFam()&&T.length>=FREE_TAGS){upsell('stickers');break}draft={step:'form',name:'',icon:'tag',color:'teal',room:'',sched:'daily'};openSheet('add');break;
     case'leave':openSheet('leave');break;
     case'notes':notes.forEach(n=>n.read=true);openSheet('notes');render();break;
     case'clearnotes':notes=[];renderSheet();render();break;
     case'settings':openSheet('settings');break;
-    case'invite':openSheet('invite');break;
+    case'invite':if(!isFam()&&M.length>=FREE_PEOPLE){upsell('people');break}openSheet('invite');break;
     case'share':shareInvite();break;
     case'copylink':copy(stickerLink(id),'Sticker link copied');break;
     case'close':closeSheet();break;
