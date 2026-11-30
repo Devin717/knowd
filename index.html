@@ -378,6 +378,12 @@ body.kidauth{--bg:light-dark(#fff7e8,#14110b);font-family:ui-rounded,"SF Pro Rou
 body.kid .tabs .tab{font-size:12px;font-weight:800}
 body.kid .tabs .tab.on{color:#7c3aed}
 .sec h2 .cnt{display:none}
+.legal{font-size:15px;line-height:1.55;color:var(--ink)}.legal h1{display:none}.legal .eff{color:var(--mute);font-size:13px;margin:0 0 10px}.legal h4{font-size:15.5px;margin:18px 0 4px}.legal p,.legal ul{margin:0 0 8px}.legal ul{padding-left:20px}
+.lk{background:none;border:0;padding:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
+.legal-f{font-size:12.5px;color:var(--mute);text-align:center;margin:16px 6px 0;line-height:1.45}
+.dlist{margin:0;padding-left:20px;font-size:15px;line-height:1.55}.dlist li{margin-bottom:6px}
+.delin{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--sep);background:var(--card);color:var(--ink);text-align:center;letter-spacing:.12em;margin-top:6px}
+.btn.red{background:var(--red)}
 </style>
 </head>
 <body>
@@ -393,6 +399,7 @@ body.kid .tabs .tab.on{color:#7c3aed}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="kcam" accept="image/*" capture="environment" hidden>
 <script src="config.js?v=4"></script>
+<script src="legal.js?v=1"></script>
 <script src="supabase.js?v=2115"></script>
 <script>
 {
@@ -589,10 +596,12 @@ function vAuth(){
   <div class="group">${up?`<label class="fr"><span>Name</span><input class="fi" id="a-name" autocomplete="given-name" placeholder="Your first name" maxlength="24"></label>`:''}
   <label class="fr"><span>Email</span><input class="fi" id="a-email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com"></label>
   <label class="fr"><span>Password</span><input class="fi" id="a-pass" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'6+ characters':'Password'}"></label></div>
+  ${up?`<label class="chk2"><input type="checkbox" id="a-ok"><span>I'm 18 or older and I agree to the <button type="button" class="lk" data-act="legal" data-v="terms">Terms of Service</button> and <button type="button" class="lk" data-act="legal" data-v="privacy">Privacy Policy</button>.</span></label>`:''}
   <p class="err" id="a-err">${esc(authErr)}</p>${authMsg?`<p class="okmsg">${esc(authMsg)}</p>`:''}
   <button class="btn" type="submit" id="a-go" style="margin-top:8px">${up?'Create account':'Sign in'}</button>
   <p class="switch-link">${up?'Already have an account?':'New to Knowd?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p>
-  <button type="button" class="kidb" data-act="kidstart">${ic('smile',22,2.4)}I'm a kid</button></form>`;
+  <button type="button" class="kidb" data-act="kidstart">${ic('smile',22,2.4)}I'm a kid</button>
+  ${up?'':`<p class="legal-f"><button type="button" class="lk" data-act="legal" data-v="terms">Terms</button> · <button type="button" class="lk" data-act="legal" data-v="privacy">Privacy</button></p>`}</form>`;
 }
 function vOnboard(){
   const nm=(U&&U.user_metadata&&U.user_metadata.name)||'';let join='';try{join=localStorage.getItem('knowd-join')||''}catch(e){}
@@ -698,6 +707,16 @@ const iconGrid=(cur,c,act,id)=>`<div class="icg" style="--c:${c}">${TAG_ICONS.ma
 const writeSteps=id=>`<div class="group"><div class="linkbox" id="lnk">${esc(stickerLink(id))}</div><button class="fr" data-act="copylink" data-id="${esc(id)}" style="color:var(--brand);font-weight:600">${ic('send',18)}<span style="flex:1;text-align:left">Copy sticker link</span></button></div>
   <p class="sl">Write it to a sticker</p><div class="group"><ol class="steps"><li><span>Install the free <b>NFC Tools</b> app</span></li><li><span>Tap Write → Add a record → URL</span></li><li><span>Paste the link and tap OK</span></li><li><span>Tap Write, then hold the sticker to the top of your iPhone</span></li><li><span>Stick it where the task happens. Tap it anytime to log it.</span></li></ol></div>`;
 const SH={
+  legal(k){const L=window.KNOWD_LEGAL;return shd(k==='terms'?'Terms of Service':'Privacy Policy')+`<div class="legal">${L?L[k==='terms'?'terms':'privacy']:'<p>Couldn\'t load this page. Check your connection and try again.</p>'}</div><button class="btn g" style="margin-top:16px" data-act="close">Done</button>`},
+  delacct(){const m=mem(me()),own=m&&m.role==='owner',others=M.filter(x=>x.user_id!==U.id&&['owner','adult'].includes(x.role)).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))),p=planOf(),paid=own&&(p==='family'||p==='caregiver')&&BILL&&!['canceled','incomplete_expired'].includes(BILL.status),home=esc(H.name);
+    const items=[`Your account, name and email`,`Every sticker tap you've logged`];
+    if(own&&!others.length)items.push(`Your home “${home}” with all its stickers and history${KIDS.length?`, plus ${KIDS.length===1?'the kid profile':KIDS.length+' kid profiles'} and chore photos`:''}`);
+    if(own&&others.length)items.push(`<b>${esc(mname(others[0].user_id))}</b> becomes the owner of “${home}”, and the home stays for everyone else`);
+    if(!own)items.push(`You'll leave “${home}”. Everyone else keeps using it`);
+    if(paid)items.push(`<b>Your ${esc(PLANS[p].name)} plan is canceled right away.</b> You won't be charged again`);
+    return shd('Delete account','This can\'t be undone.')+`<div class="group fpad"><p style="margin:0 0 8px;font-weight:600">This permanently deletes:</p><ul class="dlist">${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+    <p class="sl">Type DELETE to confirm</p><input class="delin" id="del-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+    <p class="err" id="del-err"></p><button class="btn red" data-act="delgo" style="margin-top:6px">Delete my account</button><button class="btn g" data-act="close" style="margin-top:10px">Keep my account</button>`},
   pick(){return shd('Tap to check off','Checking things off only works with the real sticker')+`<div class="group"><ol class="steps"><li><span>Wake your iPhone (the screen has to be on)</span></li><li><span>Hold the top of your phone near the sticker</span></li><li><span>Tap the notification that slides down</span></li><li><span>Knowd opens and logs it with your name and the time</span></li></ol></div>
     <p class="scap" style="margin-top:10px">There's no button to check things off in the app, so when Knowd says it's done, someone was really there.</p>
     ${T.length?`<p class="sl">Your stickers</p><div class="pick">${T.map(t=>`<button data-act="detail" data-id="${esc(t.id)}">${tile(t,'',20)}${esc(t.name)}</button>`).join('')}</div>`:`<div style="margin-top:12px"><button class="btn" data-act="add">Add a sticker</button></div>`}`},
@@ -742,18 +761,20 @@ const SH={
     ${isAdmin?`<a class="r" href="admin.html" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.indigo}">${ic('shield',16)}</span><div class="g"><b>Admin dashboard</b><small>Only you can see this</small></div>${ic('chev',18)}</a>`:''}</div>
     <p class="sl">Invite code</p><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>
     <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Knowd in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Knowd and log the tap.</div>
+    <p class="sl">Privacy &amp; data</p><div class="group"><button class="r" data-act="legal" data-v="privacy"><span class="ti s" style="--c:${COL.blue}">${ic('shield',16)}</span><div class="g"><b>Privacy Policy</b></div>${ic('chev',18)}</button><button class="r" data-act="legal" data-v="terms"><span class="ti s" style="--c:${COL.gray}">${ic('file',16)}</span><div class="g"><b>Terms of Service</b></div>${ic('chev',18)}</button><button class="r" data-act="delacct"><span class="ti s" style="--c:${COL.red}">${ic('trash',16)}</span><div class="g"><b style="color:var(--red)">Delete account</b><small>Permanently erase your account and data</small></div>${ic('chev',18)}</button></div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
     <p class="foot">Knowd · early version</p>`},
   plan(){const p=planOf(),own=isOwnerMe(),owner=M.find(m=>m.role==='owner'),on=owner?esc(mname(owner.user_id)):'the owner';
     if(p==='comp')return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">Complimentary access</h3><p>Every paid feature is on and this home is never billed.</p></div>`;
     if(p!=='free'){const P=PLANS[p],[t,sub]=planLine();return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:${P.color}">${ic(P.icon,28)}</span><h3 style="margin-top:8px">${t}</h3><p>${esc(sub)}</p></div>
       ${BILL.status==='past_due'?`<p class="err" style="text-align:center">Your last payment didn't go through. Update your card to keep your plan.</p>`:''}
-      <div class="group fpad"><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+      <div class="group fpad"><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>${p==='caregiver'?`<p class="scap" style="margin-top:10px;font-size:13px">Knowd is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
       ${own?`<div style="margin-top:14px"><button class="btn" data-act="portal">Manage billing</button></div><p class="scap" style="margin-top:10px">Switch between Family and Caregiver, update your card, see receipts or cancel. Stripe emails a sign-in code to ${esc(U.email||'you')}.</p>`:`<p class="scap" style="margin-top:14px">${on} manages billing for this home.</p>`}`}
     const card=(k)=>{const P=PLANS[k];return`<div class="group" style="margin-top:12px;padding:16px;box-shadow:inset 0 0 0 1.5px ${P.color}33">
       <div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:${P.color}">${ic(P.icon,20)}</span><div style="flex:1"><b style="font-size:18px">${P.name}</b><div class="ls" style="font-size:13.5px">${esc(P.tag)}</div></div></div>
       <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px">${planCycle==='y'?P.y:P.m}<span class="ls" style="font-size:15px;font-weight:500"> /${planCycle==='y'?'year':'month'}</span></div>${planCycle==='y'?`<div class="ls" style="font-size:13px">That's ${P.ym}/month</div>`:''}
       <ul style="margin:12px 0 14px;padding-left:20px;font-size:14.5px;line-height:1.55">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      ${k==='caregiver'?`<p class="ls" style="font-size:12.5px;margin:-4px 0 12px;line-height:1.4">Knowd is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
       ${own?`<button class="btn" style="background:${P.color}" data-act="checkout" data-v="${k}">Try ${P.name.replace('Knowd ','')} free for 7 days</button>`:''}</div>`};
     return shd('Choose a plan',planReason?esc(REASONS[planReason]||''):'7 days free on every plan. Cancel anytime.')+`<div class="group fpad"><div class="opts">${[['y','Yearly · save 30%'],['m','Monthly']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
       ${card('family')}${card('caregiver')}
@@ -786,6 +807,14 @@ async function openConvo(id){openSheet('convo',id);try{TM[id]=await q(sb.from('s
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(`${ic('check',17,2.6)}${ok}`)}catch(e){const el=$('lnk');if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Press and hold the link to copy it')}}
 async function shareInvite(){const url=`${BASE}?join=${H.invite_code}`,text=`Join ${H.name} on Knowd. Code: ${H.invite_code}`;
   if(navigator.share){try{await navigator.share({title:'Knowd',text,url});return}catch(e){if(e.name==='AbortError')return}}copy(`${text} ${url}`,'Invite link copied')}
+async function deleteAccount(btn){const v=(($('del-in')||{}).value||'').trim().toUpperCase(),er=$('del-err');
+  if(v!=='DELETE'){er.textContent='Type DELETE to confirm.';return}
+  btn.disabled=true;btn.textContent='Deleting…';er.textContent='';
+  try{const {error}=await sb.functions.invoke(CFG.deleteFn||'delete-account',{body:{confirm:'DELETE'}});
+    if(error){let msg='Something went wrong. Nothing was deleted. Try again.';try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(e){}throw new Error(msg)}
+    try{if(chan)await sb.removeChannel(chan)}catch(e){}chan=null;try{await sb.auth.signOut({scope:'local'})}catch(e){}
+    U=H=null;M=T=L=[];notes=[];closeSheet();screen='auth';authMode='signin';authErr='';authMsg='Your account was deleted. Thanks for trying Knowd.';render()}
+  catch(e){btn.disabled=false;btn.textContent='Delete my account';er.textContent=e.message}}
 async function signout(){try{if(chan)await sb.removeChannel(chan)}catch(e){}chan=null;await sb.auth.signOut();U=H=null;M=T=L=[];notes=[];closeSheet();screen='auth';authMode='signin';render()}
 document.addEventListener('submit',async ev=>{
   if(ev.target.id!=='authf')return;ev.preventDefault();
@@ -794,6 +823,7 @@ document.addEventListener('submit',async ev=>{
   if(!email||!/.+@.+\..+/.test(email))return err('Enter a valid email');
   if(pass.length<6)return err('Password needs 6+ characters');
   if(authMode==='signup'&&!name)return err('Enter your name');
+  if(authMode==='signup'&&!($('a-ok')&&$('a-ok').checked))return err('Please confirm you\'re 18+ and agree to the Terms and Privacy Policy');
   const b=$('a-go');b.disabled=true;b.textContent='One moment…';authErr='';authMsg='';
   try{
     if(authMode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{name},emailRedirectTo:BASE}});if(error)throw error;
@@ -817,6 +847,9 @@ document.addEventListener('click',async ev=>{
       try{const rows=STARTERS.filter((_,i)=>onb.pick[i]).map(s=>({household_id:onb.hid,name:s.name,icon:s.icon,color:s.color,room:s.room,sched_type:s.sched_type,sched_n:s.sched_n||null,remind:s.remind||null,critical:!!s.critical,assign:me()}));
         if(rows.length)await q(sb.from('tags').insert(rows));await loadAll(onb.hid)}catch(e){onb.err=e.message;render()}break}
     case'signout':signout();break;
+    case'legal':openSheet('legal',v);break;
+    case'delacct':openSheet('delacct');break;
+    case'delgo':deleteAccount(b);break;
     case'help':openSheet('help');break;
     case'plan':planReason='';openSheet('plan');break;
     case'pcycle':planCycle=v;renderSheet();break;

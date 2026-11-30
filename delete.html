@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Delete your account · Knowd</title><link rel="icon" href="icon-192.png"><style>:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#0b0b12,#f5f5f7);--mute:light-dark(#6c6c73,#98989f);--sep:light-dark(rgba(60,60,67,.14),rgba(84,84,88,.55));--brand:light-dark(#2f5bff,#6583ff);--red:light-dark(#ff3b30,#ff453a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}.top{display:flex;align-items:center;gap:10px;margin-bottom:22px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px}
+.mk{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center}.card{background:var(--card);border-radius:18px;padding:22px 20px;margin-bottom:16px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}h4{font-size:17px;margin:22px 0 6px}.eff{color:var(--mute);font-size:14px;margin:0 0 8px}ul{padding-left:22px}a{color:var(--brand)}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:26px}.foot a{color:var(--mute)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--sep);background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:600;font-size:17px;color:#fff;background:var(--brand);margin-top:16px;cursor:pointer}.btn.red{background:var(--red)}.btn:disabled{opacity:.5}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}.ok{color:#34c759;font-weight:600}ol li{margin-bottom:6px}</style></head><body><main><a class="top" href="./"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Knowd</a><div class="card"><h1>Delete your Knowd account</h1><p class="eff">You can do this in the app, or right here.</p>
+<h4>In the app</h4><ol><li>Open Knowd and go to <b>Settings</b>.</li><li>Tap <b>Delete account</b>.</li><li>Type DELETE and tap <b>Delete my account</b>.</li></ol>
+<h4>What gets deleted</h4><ul><li>Your account, name, email and every tap you logged. This happens right away.</li><li>Any subscription you manage is canceled immediately, and you won't be charged again.</li><li>If you're the only adult in your home, the home is deleted too, with its stickers, history, kid profiles and chore photos.</li><li>If other adults share your home, the next adult becomes the owner and the home stays for them.</li><li>Backups are cleared within 30 days. We may keep limited billing records where the law requires it.</li></ul></div>
+<div class="card" id="box"><h4 style="margin-top:0">Delete it here</h4><p style="margin:0;color:var(--mute);font-size:15px">Sign in to confirm it's you.</p>
+<form id="f"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<label for="c">Type DELETE to confirm</label><input id="c" autocomplete="off" autocapitalize="characters" placeholder="DELETE" required>
+<p class="err" id="err"></p><button class="btn red" id="go">Delete my account</button></form>
+<p style="font-size:14px;color:var(--mute);margin-top:14px">Forgot your password or can't sign in? Email <a id="em" href="#"></a> from the address on your account and we'll delete it within 30 days.</p></div><p class="foot"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a> · <a href="delete.html">Delete account</a></p></main>
+<script src="config.js?v=4"></script><script src="supabase.js?v=2115"></script><script src="legal.js?v=1"></script>
+<script>
+const CO=window.KNOWD_LEGAL.CO,em=document.getElementById("em");em.textContent=CO.email;em.href="mailto:"+CO.email+"?subject=Delete%20my%20Knowd%20account";
+const C=window.KNOWD_CONFIG,sb=supabase.createClient(C.url,C.key,{auth:{persistSession:false}}),$=i=>document.getElementById(i);
+$("f").addEventListener("submit",async ev=>{ev.preventDefault();const err=$("err"),b=$("go");err.textContent="";
+  if($("c").value.trim().toUpperCase()!=="DELETE"){err.textContent="Type DELETE to confirm.";return}
+  b.disabled=true;b.textContent="Deleting…";
+  try{const {error:se}=await sb.auth.signInWithPassword({email:$("e").value.trim(),password:$("p").value});if(se)throw new Error("That email and password don't match a Knowd account.");
+    const {error}=await sb.functions.invoke(C.deleteFn||"delete-account",{body:{confirm:"DELETE"}});
+    if(error){let m="Something went wrong. Nothing was deleted. Try again.";try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
+    try{await sb.auth.signOut({scope:"local"})}catch(e){}
+    $("box").innerHTML='<h4 style="margin-top:0" class="ok">Your account was deleted.</h4><p style="margin:0">Thanks for trying Knowd. You can delete the app from your phone.</p>'}
+  catch(e){b.disabled=false;b.textContent="Delete my account";err.textContent=e.message}});
+</script></body></html>
