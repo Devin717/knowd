@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Knowd">
+<meta name="apple-mobile-web-app-title" content="Tapsolutely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Knowd</title>
+<title>Tapsolutely</title>
 <style>
 
 /* VOICE: a shipped, premium iOS app — quiet, precise, reassuring; delight saved for the check-off
    IDEA: each sticker is an app-icon tile; the day is a progress card you clear by tapping
    PICTURE: the running product — brand hero card with ring, icon-tile grid, inset grouped lists, spring check HUD
-   COLOUR/TYPE: neutral iOS greys, one Knowd blue, system green/orange/red for status only; SF system font with Inter fallback
+   COLOUR/TYPE: neutral iOS greys, one Tapsolutely blue, system green/orange/red for status only; SF system font with Inter fallback
    LAYOUT: phone column (max 520px), large titles, inset grouped sections, translucent tab bar with centre Scan */
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--fill:light-dark(#f2f2f7,#2c2c2e);--fill2:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
@@ -520,7 +520,7 @@ function subscribe(){
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`owner_id=eq.${me()}`},async p=>{const m=p.new;if(TM[m.thread_id]&&!TM[m.thread_id].some(x=>x.id===m.id))TM[m.thread_id].push(m);
       try{TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}))}catch(e){}
       if(m.from_admin){const viewing=sheetKind==='convo'&&sheetArg===m.thread_id;if(viewing){try{await sb.rpc('support_mark_read',{p_thread:m.thread_id})}catch(e){}const t=TH.find(x=>x.id===m.thread_id);if(t)t.customer_unread=false}
-        else{notes.push({t:Date.now(),tag:null,text:'The Knowd team replied to your message',read:false});toast(`${ic('send',17)}Knowd replied to your message`,'View',()=>openConvo(m.thread_id))}}
+        else{notes.push({t:Date.now(),tag:null,text:'The Tapsolutely team replied to your message',read:false});toast(`${ic('send',17)}Tapsolutely replied to your message`,'View',()=>openConvo(m.thread_id))}}
       refresh()})
    .subscribe();
 }
@@ -530,8 +530,8 @@ async function updTag(id,patch){const t=tagOf(id);if(!t)return;Object.assign(t,p
 const STRIPE=(window.KNOWD_CONFIG&&window.KNOWD_CONFIG.stripe)||{};
 async function loadBilling(hid){try{BILL=await q(sb.from('billing').select('*').eq('household_id',hid).maybeSingle())}catch(e){BILL=null}}
 const PLANS={
-  family:{name:'Knowd Family',color:'#7c3aed',icon:'fam',m:'$5.99',y:'$49.99',ym:'$4.17',tag:'For parents and kids',feats:['Kids accounts with their own kid-friendly app','Photo proof: before and after pictures you approve','Points and rewards you set (50 points = pick Friday dinner)','Unlimited stickers, up to 8 people','Insights and who-does-what']},
-  caregiver:{name:'Knowd Caregiver',color:'#ff2d55',icon:'heart',m:'$7.99',y:'$69.99',ym:'$5.83',tag:'For a loved one with memory loss or extra needs',feats:['Reminder on their phone the moment a task like meds is due','If it\'s still not tapped 10 minutes later, caregivers and family get alerted','You choose which stickers are critical and who gets alerts','Unlimited stickers, up to 8 people','Insights and missed-task history']}};
+  family:{name:'Tapsolutely Family',color:'#7c3aed',icon:'fam',m:'$5.99',y:'$49.99',ym:'$4.17',tag:'For parents and kids',feats:['Kids accounts with their own kid-friendly app','Photo proof: before and after pictures you approve','Points and rewards you set (50 points = pick Friday dinner)','Unlimited stickers, up to 8 people','Insights and who-does-what']},
+  caregiver:{name:'Tapsolutely Caregiver',color:'#ff2d55',icon:'heart',m:'$7.99',y:'$69.99',ym:'$5.83',tag:'For a loved one with memory loss or extra needs',feats:['Reminder on their phone the moment a task like meds is due','If it\'s still not tapped 10 minutes later, caregivers and family get alerted','You choose which stickers are critical and who gets alerts','Unlimited stickers, up to 8 people','Insights and missed-task history']}};
 const planOf=()=>BILL&&['family','caregiver','comp'].includes(BILL.plan)?BILL.plan:'free';
 const isOwnerMe=()=>{const m=mem(me());return!!m&&m.role==='owner'};
 const fmtDay=iso=>iso?new Date(iso).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'}):'';
@@ -553,9 +553,9 @@ function lockView(reason){const own=isOwnerMe(),owner=M.find(m=>m.role==='owner'
   <div style="width:60px;height:60px;border-radius:17px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 12px">${ic('lock',28,2.2)}</div>
   <h2 style="color:#fff;font-size:24px">Unlock with a plan</h2><p style="margin:6px 0 16px;opacity:.92">${esc(REASONS[reason]||'')}</p>
   ${own?`<button class="btn" style="background:#fff;color:#4b2fd6" data-act="upsell" data-v="${reason}">See plans · 7 days free</button>`:`<p style="margin:0;font-size:14px;opacity:.9">Ask ${esc(owner?mname(owner.user_id):'the owner')} to choose a plan for this home.</p>`}</div>
-  <p class="sl">Plans</p><div class="group">${Object.entries(PLANS).map(([k,P])=>`<button class="r" data-act="upsell" data-v="${reason}"><span class="ti s" style="--c:${P.color}">${ic(P.icon,16)}</span><div class="g"><b>${P.name.replace('Knowd ','')}</b><small>${esc(P.tag)} · from ${P.ym}/mo</small></div>${ic('chev',18)}</button>`).join('')}<button class="r" data-act="waitlist"><span class="ti s" style="--c:#8e8e93">${ic('building',16)}</span><div class="g"><b>Business</b><small>Coming soon · join the waitlist</small></div>${ic('chev',18)}</button></div>`}
+  <p class="sl">Plans</p><div class="group">${Object.entries(PLANS).map(([k,P])=>`<button class="r" data-act="upsell" data-v="${reason}"><span class="ti s" style="--c:${P.color}">${ic(P.icon,16)}</span><div class="g"><b>${P.name.replace('Tapsolutely ','')}</b><small>${esc(P.tag)} · from ${P.ym}/mo</small></div>${ic('chev',18)}</button>`).join('')}<button class="r" data-act="waitlist"><span class="ti s" style="--c:#8e8e93">${ic('building',16)}</span><div class="g"><b>Business</b><small>Coming soon · join the waitlist</small></div>${ic('chev',18)}</button></div>`}
 async function waitForPlan(){toast(`${ic('ccheck',18,2.2)}Payment received. Turning on your plan…`);for(let i=0;i<10&&planOf()==='free';i++){await new Promise(r=>setTimeout(r,2000));if(H)await loadBilling(H.id)}
-  refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Knowd if it doesn\'t.')}
+  refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Tapsolutely if it doesn\'t.')}
 function takePending(){let v=null;try{const raw=localStorage.getItem('knowd-pending');if(raw){const o=JSON.parse(raw);if(Date.now()-o.at<10*MIN)v=o.id;localStorage.removeItem('knowd-pending')}}catch(e){}return v}
 
 /* ================= tap ================= */
@@ -589,17 +589,17 @@ function checkLate(){const key=new Date().toDateString();for(const t of T)if(sta
 
 /* ================= screens: auth + onboarding ================= */
 function vLoading(){return`<div class="loading"><div class="spin" aria-label="Loading"></div></div>`}
-function vConfig(){return`<div class="auth"><div class="bigmark">${ic('check',38,3)}</div><h1>Knowd</h1><p class="tag">Almost ready</p><div class="cfgwarn">The app isn't connected to its database yet. Add your Supabase Project URL and publishable key to <code>config.js</code>.</div></div>`}
+function vConfig(){return`<div class="auth"><div class="bigmark">${ic('check',38,3)}</div><h1>Tapsolutely</h1><p class="tag">Almost ready</p><div class="cfgwarn">The app isn't connected to its database yet. Add your Supabase Project URL and publishable key to <code>config.js</code>.</div></div>`}
 function vAuth(){
   const up=authMode==='signup';
-  return`<form class="auth" id="authf" novalidate><div class="bigmark">${ic('check',38,3)}</div><h1>${up?'Welcome to Knowd':'Welcome back'}</h1><p class="tag">Tap it. Know it.</p>
+  return`<form class="auth" id="authf" novalidate><div class="bigmark">${ic('check',38,3)}</div><h1>${up?'Welcome to Tapsolutely':'Welcome back'}</h1><p class="tag">Tap it. Know it.</p>
   <div class="group">${up?`<label class="fr"><span>Name</span><input class="fi" id="a-name" autocomplete="given-name" placeholder="Your first name" maxlength="24"></label>`:''}
   <label class="fr"><span>Email</span><input class="fi" id="a-email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com"></label>
   <label class="fr"><span>Password</span><input class="fi" id="a-pass" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'6+ characters':'Password'}"></label></div>
   ${up?`<label class="chk2"><input type="checkbox" id="a-ok"><span>I'm 18 or older and I agree to the <button type="button" class="lk" data-act="legal" data-v="terms">Terms of Service</button> and <button type="button" class="lk" data-act="legal" data-v="privacy">Privacy Policy</button>.</span></label>`:''}
   <p class="err" id="a-err">${esc(authErr)}</p>${authMsg?`<p class="okmsg">${esc(authMsg)}</p>`:''}
   <button class="btn" type="submit" id="a-go" style="margin-top:8px">${up?'Create account':'Sign in'}</button>
-  <p class="switch-link">${up?'Already have an account?':'New to Knowd?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p>
+  <p class="switch-link">${up?'Already have an account?':'New to Tapsolutely?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p>
   <button type="button" class="kidb" data-act="kidstart">${ic('smile',22,2.4)}I'm a kid</button>
   ${up?'':`<p class="legal-f"><button type="button" class="lk" data-act="legal" data-v="terms">Terms</button> · <button type="button" class="lk" data-act="legal" data-v="privacy">Privacy</button></p>`}</form>`;
 }
@@ -628,7 +628,7 @@ function vHome(){
   const rooms=['All',...new Set(T.map(t=>t.room).filter(Boolean))];if(!rooms.includes(room))room='All';
   const shown=all.filter(x=>room==='All'||x.t.room===room);
   const msg=!tot?'Add your first sticker to get started':done===tot?'All clear. Nothing left to wonder about.':late.length?`${late.length} missed · ${tot-done} still to do`:`${tot-done} still to do today`;
-  return`<header class="top"><div class="brand"><span class="mark">${ic('check',17,3.2)}</span>knowd</div>${acts()}</header>
+  return`<header class="top"><div class="brand"><span class="mark">${ic('check',17,3.2)}</span>tapsolutely</div>${acts()}</header>
   <h1 class="lt">${greet}</h1><p class="ls">${esc(H.name)} · ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</p>${apprBanner()}
   <section class="hero"><div class="hero-top"><div><p class="hk">Today</p><p class="hn">${done}<span> of ${tot} done</span></p><p class="hs">${msg}</p></div>
   <div class="ring"><svg viewBox="0 0 76 76" width="76" height="76"><circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8"/><circle class="rg" cx="38" cy="38" r="31" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 38 38)"/></svg><b>${Math.round(p*100)}%</b></div></div>
@@ -693,7 +693,7 @@ function render(){
   if(screen==='app'){root.innerHTML=`<div class="app"><main>${V[view]()}</main></div>`;
     $('tabs').innerHTML=TABS.map(x=>x?`<button class="tab ${view===x[0]?'on':''}" data-act="go" data-v="${x[0]}" ${view===x[0]?'aria-current="page"':''}>${ic(x[2],24,view===x[0]?2.3:1.9)}${x[1]}${!isFam()&&(x[0]==='family'||x[0]==='insights')?`<span style="position:absolute;top:4px;left:calc(50% + 6px);width:17px;height:17px;border-radius:9px;background:#7c3aed;color:#fff;display:grid;place-items:center">${ic('lock',10,3)}</span>`:''}</button>`:`<button class="tab" data-act="fab" aria-label="How to check things off"><span class="scanb">${ic('nfc',22,2.2)}</span></button>`).join('');return}
   $('tabbar').hidden=true;
-  root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Knowd account is paused. Reply to the Knowd team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='kidauth'?vKidAuth():screen==='kid'?vKid():screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
+  root.innerHTML=screen==='suspended'?`<div class="auth"><div class="bigmark">${ic('lock',34,2.2)}</div><h1>Account paused</h1><p class="tag">Your Tapsolutely account is paused. Reply to the Tapsolutely team or email support to sort it out.</p><button class="btn g" data-act="signout">Sign out</button></div>`:screen==='kidauth'?vKidAuth():screen==='kid'?vKid():screen==='auth'?vAuth():screen==='onboard'?vOnboard():screen==='config'?vConfig():vLoading();
 }
 
 /* ================= sheets ================= */
@@ -717,8 +717,8 @@ const SH={
     return shd('Delete account','This can\'t be undone.')+`<div class="group fpad"><p style="margin:0 0 8px;font-weight:600">This permanently deletes:</p><ul class="dlist">${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>
     <p class="sl">Type DELETE to confirm</p><input class="delin" id="del-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
     <p class="err" id="del-err"></p><button class="btn red" data-act="delgo" style="margin-top:6px">Delete my account</button><button class="btn g" data-act="close" style="margin-top:10px">Keep my account</button>`},
-  pick(){return shd('Tap to check off','Checking things off only works with the real sticker')+`<div class="group"><ol class="steps"><li><span>Wake your iPhone (the screen has to be on)</span></li><li><span>Hold the top of your phone near the sticker</span></li><li><span>Tap the notification that slides down</span></li><li><span>Knowd opens and logs it with your name and the time</span></li></ol></div>
-    <p class="scap" style="margin-top:10px">There's no button to check things off in the app, so when Knowd says it's done, someone was really there.</p>
+  pick(){return shd('Tap to check off','Checking things off only works with the real sticker')+`<div class="group"><ol class="steps"><li><span>Wake your iPhone (the screen has to be on)</span></li><li><span>Hold the top of your phone near the sticker</span></li><li><span>Tap the notification that slides down</span></li><li><span>Tapsolutely opens and logs it with your name and the time</span></li></ol></div>
+    <p class="scap" style="margin-top:10px">There's no button to check things off in the app, so when Tapsolutely says it's done, someone was really there.</p>
     ${T.length?`<p class="sl">Your stickers</p><div class="pick">${T.map(t=>`<button data-act="detail" data-id="${esc(t.id)}">${tile(t,'',20)}${esc(t.name)}</button>`).join('')}</div>`:`<div style="margin-top:12px"><button class="btn" data-act="add">Add a sticker</button></div>`}`},
   detail(id){const t=tagOf(id);if(!t){closeSheet();return''}
     const s=stat(t),es=L.filter(e=>e.tag_id===id),wk=es.filter(e=>e.t>=shiftDay(Date.now(),-6)).length,c=col(t.color),rem=r5(t.remind);
@@ -757,41 +757,41 @@ const SH={
     <div class="group"><label class="fr"><span>Your name</span><input class="fi" id="s-name" value="${esc(m.name)}" maxlength="24"></label>
     <label class="fr"><span>Household</span><input class="fi" id="s-home" value="${esc(H.name)}" maxlength="40"></label></div>
     <p class="sl">Plan</p><div class="group"><button class="r" data-act="plan"><span class="ti s" style="--c:#7c3aed">${ic('star',16)}</span><div class="g"><b>${planLine()[0]}</b><small>${esc(planLine()[1])}</small></div>${ic('chev',18)}</button></div>
-    <p class="sl">Help</p><div class="group"><button class="r" data-act="help"><span class="ti s" style="--c:${COL.blue}">${ic('send',16)}</span><div class="g"><b>Message the Knowd team</b><small>Questions, feedback, problems or ideas</small></div>${unread()?`<span class="pill due" style="background:var(--brand-t);color:var(--brand)">${unread()} new</span>`:''}${ic('chev',18)}</button>
+    <p class="sl">Help</p><div class="group"><button class="r" data-act="help"><span class="ti s" style="--c:${COL.blue}">${ic('send',16)}</span><div class="g"><b>Message the Tapsolutely team</b><small>Questions, feedback, problems or ideas</small></div>${unread()?`<span class="pill due" style="background:var(--brand-t);color:var(--brand)">${unread()} new</span>`:''}${ic('chev',18)}</button>
     ${isAdmin?`<a class="r" href="admin.html" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.indigo}">${ic('shield',16)}</span><div class="g"><b>Admin dashboard</b><small>Only you can see this</small></div>${ic('chev',18)}</a>`:''}</div>
     <p class="sl">Invite code</p><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>
-    <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Knowd in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Knowd and log the tap.</div>
+    <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Tapsolutely in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Tapsolutely and log the tap.</div>
     <p class="sl">Privacy &amp; data</p><div class="group"><button class="r" data-act="legal" data-v="privacy"><span class="ti s" style="--c:${COL.blue}">${ic('shield',16)}</span><div class="g"><b>Privacy Policy</b></div>${ic('chev',18)}</button><button class="r" data-act="legal" data-v="terms"><span class="ti s" style="--c:${COL.gray}">${ic('file',16)}</span><div class="g"><b>Terms of Service</b></div>${ic('chev',18)}</button><button class="r" data-act="delacct"><span class="ti s" style="--c:${COL.red}">${ic('trash',16)}</span><div class="g"><b style="color:var(--red)">Delete account</b><small>Permanently erase your account and data</small></div>${ic('chev',18)}</button></div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
-    <p class="foot">Knowd · early version</p>`},
+    <p class="foot">Tapsolutely · early version</p>`},
   plan(){const p=planOf(),own=isOwnerMe(),owner=M.find(m=>m.role==='owner'),on=owner?esc(mname(owner.user_id)):'the owner';
     if(p==='comp')return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:#7c3aed">${ic('star',28)}</span><h3 style="margin-top:8px">Complimentary access</h3><p>Every paid feature is on and this home is never billed.</p></div>`;
     if(p!=='free'){const P=PLANS[p],[t,sub]=planLine();return shd('Your plan')+`<div class="center"><span class="ti l" style="--c:${P.color}">${ic(P.icon,28)}</span><h3 style="margin-top:8px">${t}</h3><p>${esc(sub)}</p></div>
       ${BILL.status==='past_due'?`<p class="err" style="text-align:center">Your last payment didn't go through. Update your card to keep your plan.</p>`:''}
-      <div class="group fpad"><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>${p==='caregiver'?`<p class="scap" style="margin-top:10px;font-size:13px">Knowd is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
+      <div class="group fpad"><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.6">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>${p==='caregiver'?`<p class="scap" style="margin-top:10px;font-size:13px">Tapsolutely is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
       ${own?`<div style="margin-top:14px"><button class="btn" data-act="portal">Manage billing</button></div><p class="scap" style="margin-top:10px">Switch between Family and Caregiver, update your card, see receipts or cancel. Stripe emails a sign-in code to ${esc(U.email||'you')}.</p>`:`<p class="scap" style="margin-top:14px">${on} manages billing for this home.</p>`}`}
     const card=(k)=>{const P=PLANS[k];return`<div class="group" style="margin-top:12px;padding:16px;box-shadow:inset 0 0 0 1.5px ${P.color}33">
       <div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:${P.color}">${ic(P.icon,20)}</span><div style="flex:1"><b style="font-size:18px">${P.name}</b><div class="ls" style="font-size:13.5px">${esc(P.tag)}</div></div></div>
       <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px">${planCycle==='y'?P.y:P.m}<span class="ls" style="font-size:15px;font-weight:500"> /${planCycle==='y'?'year':'month'}</span></div>${planCycle==='y'?`<div class="ls" style="font-size:13px">That's ${P.ym}/month</div>`:''}
       <ul style="margin:12px 0 14px;padding-left:20px;font-size:14.5px;line-height:1.55">${P.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-      ${k==='caregiver'?`<p class="ls" style="font-size:12.5px;margin:-4px 0 12px;line-height:1.4">Knowd is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
-      ${own?`<button class="btn" style="background:${P.color}" data-act="checkout" data-v="${k}">Try ${P.name.replace('Knowd ','')} free for 7 days</button>`:''}</div>`};
+      ${k==='caregiver'?`<p class="ls" style="font-size:12.5px;margin:-4px 0 12px;line-height:1.4">Tapsolutely is a reminder and log, not a medical device. Alerts can be delayed or missed, so don't rely on it alone for medication or emergencies.</p>`:''}
+      ${own?`<button class="btn" style="background:${P.color}" data-act="checkout" data-v="${k}">Try ${P.name.replace('Tapsolutely ','')} free for 7 days</button>`:''}</div>`};
     return shd('Choose a plan',planReason?esc(REASONS[planReason]||''):'7 days free on every plan. Cancel anytime.')+`<div class="group fpad"><div class="opts">${[['y','Yearly · save 30%'],['m','Monthly']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
       ${card('family')}${card('caregiver')}
-      <div class="group" style="margin-top:12px;padding:16px"><div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:#8e8e93">${ic('building',20)}</span><div style="flex:1"><b style="font-size:18px">Knowd Business</b><div class="ls" style="font-size:13.5px">Cleaning crews, offices, rentals and care homes</div></div><span class="pill idle">Coming soon</span></div>
+      <div class="group" style="margin-top:12px;padding:16px"><div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:#8e8e93">${ic('building',20)}</span><div style="flex:1"><b style="font-size:18px">Tapsolutely Business</b><div class="ls" style="font-size:13.5px">Cleaning crews, offices, rentals and care homes</div></div><span class="pill idle">Coming soon</span></div>
       <button class="btn t" style="margin-top:14px" data-act="waitlist">Join the waitlist</button></div>
       ${own?`<p class="scap" style="margin-top:12px">Free for 7 days, then the price shown. Secure checkout by Stripe.</p>`:`<p class="scap" style="margin-top:12px">Only ${on} can choose a plan for this home.</p>`}
       <div class="group fpad" style="margin-top:12px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Free, forever:</b> ${FREE_TAGS} stickers you can customize, full tap history, up to ${FREE_PEOPLE} people.</div>`},
-  waitlist(){return shd('Knowd Business','Be first in line when it launches')+`<div class="group"><label class="fr"><span>Business</span><input class="fi" id="w-co" maxlength="80" placeholder="Company name"></label></div>
-    <textarea id="w-note" class="ta" style="margin-top:12px;min-height:90px" maxlength="2000" placeholder="What would you use Knowd for? How many locations?"></textarea>
+  waitlist(){return shd('Tapsolutely Business','Be first in line when it launches')+`<div class="group"><label class="fr"><span>Business</span><input class="fi" id="w-co" maxlength="80" placeholder="Company name"></label></div>
+    <textarea id="w-note" class="ta" style="margin-top:12px;min-height:90px" maxlength="2000" placeholder="What would you use Tapsolutely for? How many locations?"></textarea>
     <div style="margin-top:12px"><button class="btn" data-act="wsend">Join the waitlist</button></div><p class="scap" style="margin-top:10px">We'll email ${esc(U.email||'you')} when Business is ready.</p>`},
   help(){const cs=TH;
-    return shd('Message Knowd','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
-    <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Knowd better?'}[htype]}"></textarea></div>
-    <div style="margin-top:12px"><button class="btn" data-act="hsend" ${sending?'disabled':''}>${ic('send',18)}${sending?'Sending…':'Send to Knowd'}</button></div>
+    return shd('Message Tapsolutely','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
+    <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Tapsolutely better?'}[htype]}"></textarea></div>
+    <div style="margin-top:12px"><button class="btn" data-act="hsend" ${sending?'disabled':''}>${ic('send',18)}${sending?'Sending…':'Send to Tapsolutely'}</button></div>
     ${cs.length?`<p class="sl">Your conversations</p><div class="group">${cs.map(c=>`<button class="r" data-act="convo" data-id="${esc(c.id)}"><span class="ti s" style="--c:${{Question:COL.blue,Feedback:COL.green,Problem:COL.red,Idea:COL.indigo}[c.type]||COL.blue}">${ic({Question:'send',Feedback:'heart',Problem:'warn',Idea:'star'}[c.type]||'send',16)}</span><div class="g"><b>${esc(c.subject)}</b><small>${c.status==='resolved'?'Resolved':c.customer_unread?'New reply':'Sent'} · ${ago(Date.parse(c.updated_at))}</small></div>${c.customer_unread?'<span class="pill due" style="background:var(--brand-t);color:var(--brand)">New</span>':''}${ic('chev',18)}</button>`).join('')}</div>`:''}`},
   convo(id){const c=TH.find(x=>x.id===id),ms=TM[id];if(!c){closeSheet();return''}
-    return shd(esc(c.type),c.started_by_admin?'Message from the Knowd team':'Conversation with the Knowd team')+(ms?`<div>${ms.map(m=>`<div class="bub ${m.from_admin?'k':'me'}">${esc(m.body)}<small>${m.from_admin?'Knowd team':'You'} · ${tm(Date.parse(m.created_at))}, ${esc(dayName(Date.parse(m.created_at)).toLowerCase())}</small></div>`).join('')}</div>
+    return shd(esc(c.type),c.started_by_admin?'Message from the Tapsolutely team':'Conversation with the Tapsolutely team')+(ms?`<div>${ms.map(m=>`<div class="bub ${m.from_admin?'k':'me'}">${esc(m.body)}<small>${m.from_admin?'Tapsolutely team':'You'} · ${tm(Date.parse(m.created_at))}, ${esc(dayName(Date.parse(m.created_at)).toLowerCase())}</small></div>`).join('')}</div>
     ${ms.length&&!ms[ms.length-1].from_admin?'<p class="scap" style="margin-top:10px">Sent. You\'ll see our reply here.</p>':''}`:'<div class="loading" style="min-height:120px"><div class="spin"></div></div>')+
     `<textarea id="c-reply" class="ta" style="min-height:70px" maxlength="4000" placeholder="Write a reply…"></textarea><div style="margin-top:10px"><button class="btn t" data-act="creply" data-id="${esc(c.id)}" ${sending?'disabled':''}>${ic('send',18)}${sending?'Sending…':'Send'}</button></div>`},
   invite(){return shd('Invite to '+esc(H.name))+`<div class="center"><span class="ti l" style="--c:${COL.teal}">${ic('userplus',28)}</span><p>They create an account and enter this code, or open your invite link.</p></div><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>`},
@@ -805,15 +805,15 @@ const unread=()=>TH.filter(t=>t.customer_unread).length;
 async function openConvo(id){openSheet('convo',id);try{TM[id]=await q(sb.from('support_messages').select('*').eq('thread_id',id).order('created_at'));const t=TH.find(x=>x.id===id);if(t&&t.customer_unread){t.customer_unread=false;await sb.rpc('support_mark_read',{p_thread:id})}}catch(e){toast('Could not load messages')}if(sheetKind==='convo'&&sheetArg===id)renderSheet();render()}
 /* ================= actions ================= */
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(`${ic('check',17,2.6)}${ok}`)}catch(e){const el=$('lnk');if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Press and hold the link to copy it')}}
-async function shareInvite(){const url=`${BASE}?join=${H.invite_code}`,text=`Join ${H.name} on Knowd. Code: ${H.invite_code}`;
-  if(navigator.share){try{await navigator.share({title:'Knowd',text,url});return}catch(e){if(e.name==='AbortError')return}}copy(`${text} ${url}`,'Invite link copied')}
+async function shareInvite(){const url=`${BASE}?join=${H.invite_code}`,text=`Join ${H.name} on Tapsolutely. Code: ${H.invite_code}`;
+  if(navigator.share){try{await navigator.share({title:'Tapsolutely',text,url});return}catch(e){if(e.name==='AbortError')return}}copy(`${text} ${url}`,'Invite link copied')}
 async function deleteAccount(btn){const v=(($('del-in')||{}).value||'').trim().toUpperCase(),er=$('del-err');
   if(v!=='DELETE'){er.textContent='Type DELETE to confirm.';return}
   btn.disabled=true;btn.textContent='Deleting…';er.textContent='';
   try{const {error}=await sb.functions.invoke(CFG.deleteFn||'delete-account',{body:{confirm:'DELETE'}});
     if(error){let msg='Something went wrong. Nothing was deleted. Try again.';try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(e){}throw new Error(msg)}
     try{if(chan)await sb.removeChannel(chan)}catch(e){}chan=null;try{await sb.auth.signOut({scope:'local'})}catch(e){}
-    U=H=null;M=T=L=[];notes=[];closeSheet();screen='auth';authMode='signin';authErr='';authMsg='Your account was deleted. Thanks for trying Knowd.';render()}
+    U=H=null;M=T=L=[];notes=[];closeSheet();screen='auth';authMode='signin';authErr='';authMsg='Your account was deleted. Thanks for trying Tapsolutely.';render()}
   catch(e){btn.disabled=false;btn.textContent='Delete my account';er.textContent=e.message}}
 async function signout(){try{if(chan)await sb.removeChannel(chan)}catch(e){}chan=null;await sb.auth.signOut();U=H=null;M=T=L=[];notes=[];closeSheet();screen='auth';authMode='signin';render()}
 document.addEventListener('submit',async ev=>{
@@ -859,7 +859,7 @@ document.addEventListener('click',async ev=>{
     case'portal':{const u=portalURL();if(!u){toast('Billing isn\'t set up yet');break}location.href=u;break}
     case'htype':{const el=$('h-msg'),keep=el?el.value:'';htype=v;renderSheet();const n=$('h-msg');if(n)n.value=keep;break}
     case'hsend':{const el=$('h-msg'),txt=el?el.value.trim():'';if(!txt){el&&el.focus();toast('Write a message first');break}if(sending)break;sending=true;renderSheet();$('h-msg').value=txt;
-      try{const tid=await q(sb.rpc('support_new',{p_type:htype,p_body:txt}));TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}));sending=false;toast(`${ic('ccheck',18,2.2)}Sent to the Knowd team`);await openConvo(tid)}
+      try{const tid=await q(sb.rpc('support_new',{p_type:htype,p_body:txt}));TH=await q(sb.from('support_threads').select('*').eq('user_id',me()).order('updated_at',{ascending:false}));sending=false;toast(`${ic('ccheck',18,2.2)}Sent to the Tapsolutely team`);await openConvo(tid)}
       catch(e){sending=false;renderSheet();const n=$('h-msg');if(n)n.value=txt;toast('Could not send: '+esc(e.message))}break}
     case'convo':openConvo(id);break;
     case'creply':{const el=$('c-reply'),txt=el?el.value.trim():'';if(!txt||sending)break;sending=true;
@@ -970,7 +970,7 @@ async function kidsChanged(p){if(!H)return;const isNew=p&&p.eventType==='INSERT'
 function apprBanner(){const n=pendingCount();if(!n||!isAdultMe())return'';const ps=SUBS.filter(s=>s.status==='pending'),pr=REQS.filter(r=>r.status==='pending');
   return`<button class="appr" data-act="approvals"><div class="thumbs">${ps.slice(0,2).map(s=>PH[s.id]&&PH[s.id].a?`<img src="${esc(PH[s.id].a)}" alt="">`:`<span>${ic('camera',20)}</span>`).join('')}${pr.length&&ps.length<2?`<span>${ic('gift',20)}</span>`:''}</div><div class="g"><b>${n} waiting for you</b><small>${[ps.length?plural(ps.length,'chore')+' to check':'',pr.length?plural(pr.length,'reward request'):''].filter(Boolean).join(' · ')}</small></div>${ic('chev',18)}</button>`}
 function kidsSection(){
-  if(!kidsOn())return`<p class="sl">Kids</p><div class="group"><button class="r" data-act="upsell" data-v="family">${ktile('baby','#af52de','s',17)}<div class="g"><b>Kids accounts</b><small>Come with Knowd Family: photo proof, stars and rewards</small></div>${ic('chev',18)}</button></div>`;
+  if(!kidsOn())return`<p class="sl">Kids</p><div class="group"><button class="r" data-act="upsell" data-v="family">${ktile('baby','#af52de','s',17)}<div class="g"><b>Kids accounts</b><small>Come with Tapsolutely Family: photo proof, stars and rewards</small></div>${ic('chev',18)}</button></div>`;
   const adult=isAdultMe();
   return`${apprBanner()}<div class="sec"><h2>Kids</h2>${adult?`<button class="link" data-act="addkid">${ic('plus',17)}Add a kid</button>`:''}</div>
   ${KIDS.length?KIDS.map(k=>{const cs=choresToday(k.id,CH,SUBS).map(c=>[c,choreState(c,SUBS)]),dn=cs.filter(x=>x[1].k==='done').length;return`<button class="kcard" data-act="kid" data-id="${esc(k.id)}"><div class="top2">${kav(k,44)}<div class="g"><b>${esc(k.name)}</b><small>${dn} of ${cs.length} chores done today</small></div><span class="starp">${starI(14)}${k.stars}</span>${ic('chev',16)}</div><div class="meter" style="--a:${esc(k.color)}"><i style="width:${cs.length?dn/cs.length*100:0}%"></i></div><div class="chips">${cs.map(([c,s])=>`<span class="${s.k}">${s.k==='done'?ic('check',12,3):s.k==='wait'?ic('clock',12):s.k==='redo'?ic('undo',12):''}${esc(c.name)}</span>`).join('')||'<span>No chores yet</span>'}</div></button>`}).join(''):`<div class="group"><div class="r">${ktile('baby','#af52de','',20)}<div class="g"><b>Add your first kid</b><small>They get their own kid-friendly app. You approve their chores with before and after photos.</small></div></div></div>`}
@@ -1004,9 +1004,9 @@ Object.assign(SH,{
     <p class="sl">Age</p><div class="group fpad"><div class="opts">${[4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(x=>`<button class="${a.age===x?'on':''}" data-act="akage" data-v="${x}">${x}</button>`).join('')}</div></div>
     <p class="sl">Color</p><div class="group fpad"><div class="sws">${KCOLORS.map(c=>`<button class="swc ${a.color===c?'on':''}" style="--c:${c}" data-act="akcolor" data-v="${c}" aria-label="Color"></button>`).join('')}</div></div>
     <p class="sl">Starter chores</p><div class="group fpad"><div class="opts">${STARTER_CHORES.map((c,i)=>`<button class="${a.ch.includes(i)?'on':''}" data-act="akch" data-v="${i}">${esc(c[0])}</button>`).join('')}</div><p class="ls" style="margin:10px 0 0;font-size:13px">You can change stars, photos and schedule after.</p></div>
-    <label class="chk2"><input type="checkbox" id="ak-ok" ${a.ok?'checked':''}><span>I'm this child's parent or legal guardian, and I agree to Knowd collecting their first name, chores and chore photos as described in the Privacy Policy.</span></label><p class="err" id="ak-err">${esc(a.err||'')}</p>
+    <label class="chk2"><input type="checkbox" id="ak-ok" ${a.ok?'checked':''}><span>I'm this child's parent or legal guardian, and I agree to Tapsolutely collecting their first name, chores and chore photos as described in the Privacy Policy.</span></label><p class="err" id="ak-err">${esc(a.err||'')}</p>
     <button class="btn" data-act="aksave">Create kid account</button>`},
-  kidadded(id){const k=kidOf(id);return shd(esc(k?k.name:'')+' is all set')+`<div class="center"><span class="ti l" style="--c:#34c759">${ic('party',28)}</span><h3 style="margin-top:8px">Here's how ${esc(k?k.name:'they')} sign${k?'s':''} in</h3><p>On their phone or tablet, open Knowd and tap <b>I'm a kid</b>.</p></div>
+  kidadded(id){const k=kidOf(id);return shd(esc(k?k.name:'')+' is all set')+`<div class="center"><span class="ti l" style="--c:#34c759">${ic('party',28)}</span><h3 style="margin-top:8px">Here's how ${esc(k?k.name:'they')} sign${k?'s':''} in</h3><p>On their phone or tablet, open Tapsolutely and tap <b>I'm a kid</b>.</p></div>
     <div class="group"><div class="r"><div class="g"><b>Family code</b></div><span class="tm" style="color:var(--ink);font-weight:700">${esc(H.invite_code)}</span></div><div class="r"><div class="g"><b>${esc(k?k.name:'')}'s PIN</b></div><span class="tm" style="color:var(--ink);font-weight:700">${esc(AK&&AK.shownPin||'')}</span></div></div>
     <div class="note b">${ic('camera',18)}<span>When ${esc(k?k.name:'they')} finish a chore, they take before and after photos. You approve them here, and they earn stars.</span></div><div style="margin-top:16px"><button class="btn" data-act="close">Done</button></div>`},
   chore(){const c=CE,k=kidOf(c.kid_id),adult=isAdultMe();return shd(c.id?'Edit chore':'New chore','For '+esc(k?k.name:''))+`<div class="group"><label class="fr"><span>Chore</span><input class="fi" id="ce-n" placeholder="e.g. Make your bed" value="${esc(c.name)}" maxlength="40"></label></div>
@@ -1019,7 +1019,7 @@ Object.assign(SH,{
     <p class="sl">Icon</p><div class="group fpad"><div class="icg" style="--c:#ff9500">${RICONS.map(i=>`<button class="${r.icon===i?'on':''}" data-act="ref" data-k="icon" data-v="${i}" aria-label="${i}">${ic(i,20)}</button>`).join('')}</div></div>
     <p class="sl">Costs</p><div class="group fpad"><div class="opts">${[5,10,20,30,50,75,100].map(n=>`<button class="${r.cost===n?'on':''}" data-act="ref" data-k="cost" data-v="${n}">${n} ★</button>`).join('')}</div></div>
     ${isAdultMe()?`<div style="margin-top:18px"><button class="btn" data-act="resave">${r.id?'Save':'Add reward'}</button></div>${r.id?`<div style="margin-top:10px"><button class="btn d" data-act="redel">Delete reward</button></div>`:''}`:''}`},
-  kidhow(){return shd('How kids sign in')+`<div class="group"><ol class="steps"><li><span>Open Knowd on their phone or tablet</span></li><li><span>Tap <b>I'm a kid</b> on the sign-in screen</span></li><li><span>Type the family code <b>${esc(H.invite_code)}</b> and tap their name</span></li><li><span>Enter their 4-number PIN</span></li></ol></div><div style="margin-top:16px"><button class="btn" data-act="close">Got it</button></div>`}
+  kidhow(){return shd('How kids sign in')+`<div class="group"><ol class="steps"><li><span>Open Tapsolutely on their phone or tablet</span></li><li><span>Tap <b>I'm a kid</b> on the sign-in screen</span></li><li><span>Type the family code <b>${esc(H.invite_code)}</b> and tap their name</span></li><li><span>Enter their 4-number PIN</span></li></ol></div><div style="margin-top:16px"><button class="btn" data-act="close">Got it</button></div>`}
 });
 
 /* ---------- kid sign-in + kid app ---------- */
@@ -1027,15 +1027,15 @@ function saveKid(){try{KID?localStorage.setItem('knowd-kid',JSON.stringify(KID))
 function loadKidSession(){try{return JSON.parse(localStorage.getItem('knowd-kid')||'null')}catch(e){return null}}
 async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));if(screen==='kid')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
 function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v="${to}">${ic('back',22)}Back</button>`,err=`<p class="err" style="text-align:center">${esc(KA.err)}</p>`;
-  if(KA.step==='code')return`<div class="auth kidauthw">${back('auth')}<div class="kidhead"><div class="kidmk">${ic('smile',44,2.4)}</div><h1>Hi there!</h1><p>Type your family code. A grown-up can find it in their Knowd app.</p></div>
+  if(KA.step==='code')return`<div class="auth kidauthw">${back('auth')}<div class="kidhead"><div class="kidmk">${ic('smile',44,2.4)}</div><h1>Hi there!</h1><p>Type your family code. A grown-up can find it in their Tapsolutely app.</p></div>
     <form id="kidcodef" novalidate><input class="codein" id="kc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" value="${esc(KA.code)}" aria-label="Family code">${err}<button class="kbtn" style="margin-top:18px" type="submit">Next ${ic('chev',22,3)}</button></form></div>`;
   if(KA.step==='pick'){const f=KA.fam;return`<div class="auth kidauthw">${back('code')}<div class="kidhead"><h1>Who are you?</h1><p>${esc(f.home)}</p></div>
-    ${!f.enabled?`<div class="empty">Your family's Knowd Family plan isn't on right now. Ask a grown-up.</div>`:f.kids.length?`<div class="kpick">${f.kids.map(k=>`<button data-act="kpick" data-id="${esc(k.id)}">${kav(k,72)}${esc(k.name)}</button>`).join('')}</div>`:`<div class="empty">No kid accounts here yet. Ask a grown-up to add you in the Family tab.</div>`}</div>`}
+    ${!f.enabled?`<div class="empty">Your family's Tapsolutely Family plan isn't on right now. Ask a grown-up.</div>`:f.kids.length?`<div class="kpick">${f.kids.map(k=>`<button data-act="kpick" data-id="${esc(k.id)}">${kav(k,72)}${esc(k.name)}</button>`).join('')}</div>`:`<div class="empty">No kid accounts here yet. Ask a grown-up to add you in the Family tab.</div>`}</div>`}
   const k=KA.kid;return`<div class="auth kidauthw">${back('pick')}<div class="kidhead" style="margin-bottom:0">${kav(k,72)}<h1>Hi ${esc(k.name)}!</h1><p>Type your secret PIN</p></div>
     <div class="pind" id="pind">${[0,1,2,3].map(i=>`<i class="${KA.pin.length>i?'on':''}"></i>`).join('')}</div>${err}
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="kpin" data-v="${n}">${n}</button>`).join('')}<span></span><button data-act="kpin" data-v="0">0</button><button class="e" data-act="kpin" data-v="del" aria-label="Delete">${ic('back',24)}</button></div></div>`}
 function vKid(){if(!KD)return vLoading();const k=KD.kid;
-  if(!KD.enabled)return`<div class="kapp"><div class="kidhead">${kav(k,84)}<h1>Hi ${esc(k.name)}!</h1><p>Your family's Knowd Family plan is paused right now. Ask a grown-up to turn it back on.</p></div><button class="kbtn g" data-act="kout">Sign out</button></div>`;
+  if(!KD.enabled)return`<div class="kapp"><div class="kidhead">${kav(k,84)}<h1>Hi ${esc(k.name)}!</h1><p>Your family's Tapsolutely Family plan is paused right now. Ask a grown-up to turn it back on.</p></div><button class="kbtn g" data-act="kout">Sign out</button></div>`;
   const page={chores:kChores,rewards:kRewards,me:kMe}[KS.tab]();
   return`<div class="kapp"><header class="khead">${kav(k,52)}<div class="g"><h1>Hi ${esc(k.name)}!</h1><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small></div><span class="stars" aria-label="${k.stars} stars">${starI(19)}${k.stars}</span></header>${page}</div>
   <nav class="tabs k3" aria-label="Tabs"><div>${[['chores','list2','Chores'],['rewards','gift','Rewards'],['me','smile','Me']].map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${ic(t[1],26,2.3)}${t[2]}</button>`).join('')}</div></nav>`}
