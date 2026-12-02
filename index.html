@@ -291,6 +291,12 @@ body{padding-top:env(safe-area-inset-top)}
 .starp{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14px;color:light-dark(#9a6400,#ffd60a);background:light-dark(rgba(255,204,0,.18),rgba(255,214,10,.16));border-radius:12px;padding:3px 9px;white-space:nowrap}
 .starp svg{fill:currentColor}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bizg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 12px 14px}
+.bizg button{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:var(--fill2);text-align:left;font-size:13.5px;font-weight:600;min-height:48px;color:var(--ink);line-height:1.2}
+.bizg .ti.s{width:28px;height:28px;border-radius:8px}
+.bizh{display:flex;gap:12px;align-items:center;padding:14px 14px 2px}
+.bizh b{display:block;font-size:16px;font-weight:600}.bizh small{display:block;color:var(--mute);font-size:13px;margin-top:1px;line-height:1.35}
+.bfl{list-style:none;margin:0;padding:6px 16px}.bfl li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.4}.bfl li+li{border-top:.5px solid var(--sep)}.bfl li svg{flex:none;margin-top:2px;color:var(--green)}
 .chips span{font-size:12.5px;font-weight:600;border-radius:10px;padding:3px 8px;background:var(--fill2);color:var(--mute);display:inline-flex;gap:4px;align-items:center}
 .chips span.done{background:var(--green-t);color:var(--green)}
 .chips span.wait{background:var(--orange-t);color:var(--orange)}
@@ -384,6 +390,8 @@ body.kid .tabs .tab.on{color:#7c3aed}
 .dlist{margin:0;padding-left:20px;font-size:15px;line-height:1.55}.dlist li{margin-bottom:6px}
 .delin{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--sep);background:var(--card);color:var(--ink);text-align:center;letter-spacing:.12em;margin-top:6px}
 .btn.red{background:var(--red)}
+.packcta{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--sep)}
+.packcta>svg:first-child{color:var(--brand);flex:none}.packcta span{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.packcta b{font-size:16px}.packcta small{font-size:13px;color:var(--mute)}.packcta>svg:last-child{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -398,7 +406,7 @@ body.kid .tabs .tab.on{color:#7c3aed}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="kcam" accept="image/*" capture="environment" hidden>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="legal.js?v=1"></script>
 <script src="supabase.js?v=2115"></script>
 <script>
@@ -422,6 +430,7 @@ const STARTERS=[
   {name:'Watered plants',icon:'leaf',color:'green',room:'Living room',sched_type:'every',sched_n:3}];
 
 const CFG=window.KNOWD_CONFIG||{};
+const stickersURL=()=>(CFG.stripe&&CFG.stripe.stickers)||'';let orderBack=false;
 const configured=!!(CFG.url&&CFG.key&&!/PASTE_/.test(CFG.url+CFG.key));
 const sb=window.KNOWD_MOCK||(configured?window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null);
 const BASE=location.origin+location.pathname;
@@ -532,6 +541,17 @@ async function loadBilling(hid){try{BILL=await q(sb.from('billing').select('*').
 const PLANS={
   family:{name:'Tapsolutely Family',color:'#7c3aed',icon:'fam',m:'$5.99',y:'$49.99',ym:'$4.17',tag:'For parents and kids',feats:['Kids accounts with their own kid-friendly app','Photo proof: before and after pictures you approve','Points and rewards you set (50 points = pick Friday dinner)','Unlimited stickers, up to 8 people','Insights and who-does-what']},
   caregiver:{name:'Tapsolutely Caregiver',color:'#ff2d55',icon:'heart',m:'$7.99',y:'$69.99',ym:'$5.83',tag:'For a loved one with memory loss or extra needs',feats:['Reminder on their phone the moment a task like meds is due','If it\'s still not tapped 10 minutes later, caregivers and family get alerted','You choose which stickers are critical and who gets alerts','Unlimited stickers, up to 8 people','Insights and missed-task history']}};
+const BIZ=[
+ {k:'rentals',n:'Airbnb &amp; rental hosts',s:'Rental hosts',i:'key',c:'#e0457b',t:'Every turnover proven before the next check-in',f:['Cleaners tap each room, with photo proof','Calendar sync turns every checkout into a cleaning job','Running-late alerts before guests arrive','Proof reports for owners and damage claims'],w:[['Host','Live turnovers, alerts and reports'],['Cleaners','Room-by-room checklist on their phone'],['Guests','A "cleaned and checked" card at check-in']]},
+ {k:'cleaning',n:'Cleaning companies',s:'Cleaning crews',i:'sparkle',c:'#0ea5e9',t:'Proof for every client, every visit',f:['Crews tap in at the client\'s door and room by room','A visit report with photos goes to the client automatically','Re-clean requests with a photo, sent back to a crew','Payroll and invoices built from taps'],w:[['Owner','Every crew and job, live'],['Crews','Route, access codes and checklists'],['Clients','A report after every visit']]},
+ {k:'restaurants',n:'Restaurants &amp; bars',s:'Restaurants',i:'bowl',c:'#ea580c',t:'Food safety logs that are always inspection-ready',f:['Tap the fridge sticker and log the temperature','Cooling and use-by tracking','Opening and closing checklists','A 30-day report ready for the inspector'],w:[['Owner','Every location in one view'],['Staff','Tap, enter, done'],['Customers','Restroom "last cleaned" with photo reports']]},
+ {k:'gyms',n:'Gyms &amp; fitness studios',s:'Gyms',i:'dumbbell',c:'#16a34a',d:'demo/gyms.html',t:'A cleaner gym members can see',f:['Wipe-down rounds by zone, more often at peak hours','Members report broken machines with a photo','Pool and spa test logs','Coach check-ins and safety checks'],w:[['Owner','Live floor map and clean score'],['Staff','Rounds sent to their phone'],['Members','"Wiped 2 min ago" and a fixed-it text']]},
+ {k:'retail',n:'Retail stores',s:'Retail',i:'gift',c:'#7c3aed',t:'Stocked shelves and stores that run the same way',f:['Aisle checks with low and empty stock taps','Promo setup with a photo of every display','Deliveries counted, damage photographed','Customers tap for help in any aisle'],w:[['Owner','Every store compared'],['Staff','Help pings, restocks and closing'],['Customers','Help, stock checks and back-in-stock texts']]},
+ {k:'hoa',n:'HOAs &amp; apartment communities',s:'HOAs &amp; apartments',i:'building',c:'#2f5bff',t:'Show homeowners where their dues go',f:['Pay vendors only for visits proven by a tap','Work orders ranked by how many neighbors reported them','Reserves, votes and a board packet each month','A community feed for safety, outages and lost pets'],w:[['Board','Vendors, budget, reserves and votes'],['Manager &amp; vendors','Rounds, work orders and verified visits'],['Homeowners','Dues breakdown, reports and the community feed']]},
+ {k:'security',n:'Security companies',s:'Security',i:'shield',c:'#334155',t:'Patrols that can\'t be faked, with proof clients can see',f:['Checkpoint routes that change every night','Random photo checks and tamper-proof stickers','Voice-to-report incidents in English or Spanish','"Are you OK?" alerts for guards working alone'],w:[['Owner','Live sites, hotspots and contracts'],['Guards','Route, reports and panic button'],['Clients &amp; tenants','Nightly proof and "patrolled 12 min ago"']]}];
+let wInd='';
+function bizCard(){return`<div class="group"><div class="bizh"><span class="ti s" style="--c:#2f5bff">${ic('building',16)}</span><div style="flex:1;min-width:0"><b>Tapsolutely Business</b><small>Proof every job got done, for owners, staff and customers</small></div><span class="pill b">In development</span></div>
+ <div class="bizg">${BIZ.map(b=>`<button data-act="biz" data-v="${b.k}"><span class="ti s" style="--c:${b.c}">${ic(b.i,14)}</span><span>${b.s}</span></button>`).join('')}<button data-act="biz" data-v=""><span class="ti s" style="--c:#8e8e93">${ic('dots',14)}</span><span>See all</span></button></div></div>`}
 const planOf=()=>BILL&&['family','caregiver','comp'].includes(BILL.plan)?BILL.plan:'free';
 const isOwnerMe=()=>{const m=mem(me());return!!m&&m.role==='owner'};
 const fmtDay=iso=>iso?new Date(iso).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'}):'';
@@ -553,7 +573,8 @@ function lockView(reason){const own=isOwnerMe(),owner=M.find(m=>m.role==='owner'
   <div style="width:60px;height:60px;border-radius:17px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 12px">${ic('lock',28,2.2)}</div>
   <h2 style="color:#fff;font-size:24px">Unlock with a plan</h2><p style="margin:6px 0 16px;opacity:.92">${esc(REASONS[reason]||'')}</p>
   ${own?`<button class="btn" style="background:#fff;color:#4b2fd6" data-act="upsell" data-v="${reason}">See plans · 7 days free</button>`:`<p style="margin:0;font-size:14px;opacity:.9">Ask ${esc(owner?mname(owner.user_id):'the owner')} to choose a plan for this home.</p>`}</div>
-  <p class="sl">Plans</p><div class="group">${Object.entries(PLANS).map(([k,P])=>`<button class="r" data-act="upsell" data-v="${reason}"><span class="ti s" style="--c:${P.color}">${ic(P.icon,16)}</span><div class="g"><b>${P.name.replace('Tapsolutely ','')}</b><small>${esc(P.tag)} · from ${P.ym}/mo</small></div>${ic('chev',18)}</button>`).join('')}<button class="r" data-act="waitlist"><span class="ti s" style="--c:#8e8e93">${ic('building',16)}</span><div class="g"><b>Business</b><small>Coming soon · join the waitlist</small></div>${ic('chev',18)}</button></div>`}
+  <p class="sl">For your home</p><div class="group">${Object.entries(PLANS).map(([k,P])=>`<button class="r" data-act="upsell" data-v="${reason}"><span class="ti s" style="--c:${P.color}">${ic(P.icon,16)}</span><div class="g"><b>${P.name.replace('Tapsolutely ','')}</b><small>${esc(P.tag)} · from ${P.ym}/mo</small></div>${ic('chev',18)}</button>`).join('')}</div>
+  <p class="sl">For your business</p>${bizCard()}`}
 async function waitForPlan(){toast(`${ic('ccheck',18,2.2)}Payment received. Turning on your plan…`);for(let i=0;i<10&&planOf()==='free';i++){await new Promise(r=>setTimeout(r,2000));if(H)await loadBilling(H.id)}
   refresh();if(planOf()!=='free')toast(`${ic('star',18,2.2)}${(PLANS[planOf()]||{name:'Your plan'}).name} is on. Welcome!`);else toast('Your payment went through. Your plan will update in a minute — reopen Tapsolutely if it doesn\'t.')}
 function takePending(){let v=null;try{const raw=localStorage.getItem('knowd-pending');if(raw){const o=JSON.parse(raw);if(Date.now()-o.at<10*MIN)v=o.id;localStorage.removeItem('knowd-pending')}}catch(e){}return v}
@@ -601,6 +622,7 @@ function vAuth(){
   <button class="btn" type="submit" id="a-go" style="margin-top:8px">${up?'Create account':'Sign in'}</button>
   <p class="switch-link">${up?'Already have an account?':'New to Tapsolutely?'}<button type="button" data-act="authmode">${up?'Sign in':'Create account'}</button></p>
   <button type="button" class="kidb" data-act="kidstart">${ic('smile',22,2.4)}I'm a kid</button>
+  ${stickersURL()?`<a class="packcta" href="${esc(stickersURL())}">${ic('tag',22,2.2)}<span><b>Need stickers?</b><small>6-sticker starter pack · $24.99 · free US shipping</small></span>${ic('chev',18)}</a>`:''}
   ${up?'':`<p class="legal-f"><button type="button" class="lk" data-act="legal" data-v="terms">Terms</button> · <button type="button" class="lk" data-act="legal" data-v="privacy">Privacy</button></p>`}</form>`;
 }
 function vOnboard(){
@@ -761,6 +783,7 @@ const SH={
     ${isAdmin?`<a class="r" href="admin.html" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.indigo}">${ic('shield',16)}</span><div class="g"><b>Admin dashboard</b><small>Only you can see this</small></div>${ic('chev',18)}</a>`:''}</div>
     <p class="sl">Invite code</p><div class="group"><div class="code">${esc(H.invite_code)}</div><button class="fr" data-act="share" style="color:var(--brand);font-weight:600;justify-content:center">${ic('send',18)}Share invite link</button></div>
     <p class="sl">Tips</p><div class="group fpad" style="font-size:15px;color:var(--mute)">Use Tapsolutely in <b style="color:var(--ink)">Safari</b> and stay signed in. When you tap a sticker, your iPhone shows a notification. Tap it to open Tapsolutely and log the tap.</div>
+    ${stickersURL()?`<p class="sl">Stickers</p><div class="group"><a class="r" href="${esc(stickersURL())}" style="text-decoration:none;color:inherit"><span class="ti s" style="--c:${COL.blue}">${ic('tag',16)}</span><div class="g"><b>Get more stickers</b><small>Starter pack of 6 · $24.99 · free US shipping</small></div>${ic('chev',18)}</a></div>`:''}
     <p class="sl">Privacy &amp; data</p><div class="group"><button class="r" data-act="legal" data-v="privacy"><span class="ti s" style="--c:${COL.blue}">${ic('shield',16)}</span><div class="g"><b>Privacy Policy</b></div>${ic('chev',18)}</button><button class="r" data-act="legal" data-v="terms"><span class="ti s" style="--c:${COL.gray}">${ic('file',16)}</span><div class="g"><b>Terms of Service</b></div>${ic('chev',18)}</button><button class="r" data-act="delacct"><span class="ti s" style="--c:${COL.red}">${ic('trash',16)}</span><div class="g"><b style="color:var(--red)">Delete account</b><small>Permanently erase your account and data</small></div>${ic('chev',18)}</button></div>
     <div class="group" style="margin-top:22px"><button class="fr" data-act="signout" style="color:var(--red);justify-content:center;font-weight:500">Sign out</button></div>
     <p class="foot">Tapsolutely · early version</p>`},
@@ -778,13 +801,23 @@ const SH={
       ${own?`<button class="btn" style="background:${P.color}" data-act="checkout" data-v="${k}">Try ${P.name.replace('Tapsolutely ','')} free for 7 days</button>`:''}</div>`};
     return shd('Choose a plan',planReason?esc(REASONS[planReason]||''):'7 days free on every plan. Cancel anytime.')+`<div class="group fpad"><div class="opts">${[['y','Yearly · save 30%'],['m','Monthly']].map(o=>`<button class="${planCycle===o[0]?'on':''}" data-act="pcycle" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
       ${card('family')}${card('caregiver')}
-      <div class="group" style="margin-top:12px;padding:16px"><div style="display:flex;gap:12px;align-items:center"><span class="ti" style="--c:#8e8e93">${ic('building',20)}</span><div style="flex:1"><b style="font-size:18px">Tapsolutely Business</b><div class="ls" style="font-size:13.5px">Cleaning crews, offices, rentals and care homes</div></div><span class="pill idle">Coming soon</span></div>
-      <button class="btn t" style="margin-top:14px" data-act="waitlist">Join the waitlist</button></div>
+      <p class="sl">For your business</p>${bizCard()}
       ${own?`<p class="scap" style="margin-top:12px">Free for 7 days, then the price shown. Secure checkout by Stripe.</p>`:`<p class="scap" style="margin-top:12px">Only ${on} can choose a plan for this home.</p>`}
       <div class="group fpad" style="margin-top:12px;font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Free, forever:</b> ${FREE_TAGS} stickers you can customize, full tap history, up to ${FREE_PEOPLE} people.</div>`},
-  waitlist(){return shd('Tapsolutely Business','Be first in line when it launches')+`<div class="group"><label class="fr"><span>Business</span><input class="fi" id="w-co" maxlength="80" placeholder="Company name"></label></div>
-    <textarea id="w-note" class="ta" style="margin-top:12px;min-height:90px" maxlength="2000" placeholder="What would you use Tapsolutely for? How many locations?"></textarea>
-    <div style="margin-top:12px"><button class="btn" data-act="wsend">Join the waitlist</button></div><p class="scap" style="margin-top:10px">We'll email ${esc(U.email||'you')} when Business is ready.</p>`},
+  biz(k){const b=BIZ.find(x=>x.k===k);
+    if(!b)return shd('Tapsolutely Business','Pick your industry to see how it works')+`<div class="group">${BIZ.map(x=>`<button class="r" data-act="biz" data-v="${x.k}"><span class="ti s" style="--c:${x.c}">${ic(x.i,16)}</span><div class="g"><b>${x.n}</b><small style="white-space:normal">${x.t}</small></div>${ic('chev',18)}</button>`).join('')}</div>
+      <p class="scap" style="margin-top:12px">Business is in development. Join early access and we'll reach out as each industry opens.</p><div style="margin-top:12px"><button class="btn" data-act="waitlist">Join early access</button></div>`;
+    return shd('Tapsolutely Business')+`<button class="lk" data-act="biz" data-v="" style="display:flex;align-items:center;gap:2px;font-weight:600;margin:-4px 0 10px"><span style="display:flex;transform:rotate(180deg)">${ic('chev',16)}</span>All industries</button>
+      <div class="center"><span class="ti l" style="--c:${b.c}">${ic(b.i,28)}</span><h3 style="margin-top:8px">${b.n}</h3><p>${b.t}</p><span class="pill b" style="margin-top:8px">In development</span></div>
+      <p class="sl">What you get</p><div class="group"><ul class="bfl">${b.f.map(f=>`<li>${ic('check',16,2.6)}<span>${f}</span></li>`).join('')}</ul></div>
+      <p class="sl">Who uses it</p><div class="group">${b.w.map(([who,what],i)=>`<div class="r" style="min-height:52px"><span class="ti s" style="--c:${['#2f5bff','#16a34a','#ea580c'][i]}">${ic(['user','fam','smile'][i],16)}</span><div class="g"><b>${who}</b><small style="white-space:normal">${what}</small></div></div>`).join('')}</div>
+      ${b.d?`<a class="btn t" style="margin-top:16px;display:flex;align-items:center;justify-content:center;text-decoration:none" href="${b.d}" target="_blank" rel="noopener">See the demo</a>`:''}
+      <div style="margin-top:${b.d?10:16}px"><button class="btn" style="background:${b.c}" data-act="waitlist" data-v="${b.k}">Join early access</button></div>
+      <p class="scap" style="margin-top:10px">We'll reach out when pilots open for your industry. No payment needed.</p>`},
+  waitlist(k){if(k!==undefined&&k!==null)wInd=k||wInd;return shd('Join early access','Tapsolutely Business is in development')+`<p class="sl" style="margin-top:4px">Your industry</p><div class="group fpad"><div class="opts">${BIZ.map(b=>`<button class="${wInd===b.k?'on':''}" data-act="wind" data-v="${b.k}">${b.s}</button>`).join('')}<button class="${wInd==='other'?'on':''}" data-act="wind" data-v="other">Other</button></div></div>
+    <div class="group" style="margin-top:12px"><label class="fr"><span>Business</span><input class="fi" id="w-co" maxlength="80" placeholder="Company name"></label><label class="fr"><span>Locations</span><input class="fi" id="w-loc" maxlength="20" inputmode="numeric" placeholder="How many?"></label></div>
+    <textarea id="w-note" class="ta" style="margin-top:12px;min-height:90px" maxlength="1800" placeholder="What would you want Tapsolutely to track or prove?"></textarea>
+    <div style="margin-top:12px"><button class="btn" data-act="wsend">Join early access</button></div><p class="scap" style="margin-top:10px">We'll email ${esc(U.email||'you')} when your industry opens.</p>`},
   help(){const cs=TH;
     return shd('Message Tapsolutely','We usually reply within a day')+`<div class="group fpad"><div class="opts">${['Question','Feedback','Problem','Idea'].map(k=>`<button class="${htype===k?'on':''}" data-act="htype" data-v="${k}">${k}</button>`).join('')}</div>
     <textarea id="h-msg" class="ta" maxlength="4000" placeholder="${{Question:'What can we help with?',Feedback:'Tell us what you think…',Problem:'What happened? Which sticker or screen?',Idea:'What would make Tapsolutely better?'}[htype]}"></textarea></div>
@@ -853,8 +886,10 @@ document.addEventListener('click',async ev=>{
     case'help':openSheet('help');break;
     case'plan':planReason='';openSheet('plan');break;
     case'pcycle':planCycle=v;renderSheet();break;
-    case'waitlist':openSheet('waitlist');break;
-    case'wsend':{const co=$('w-co').value.trim(),note=$('w-note').value.trim();if(!co){$('w-co').focus();toast('Add your business name');break}b.disabled=true;try{await q(sb.rpc('business_waitlist',{p_company:co,p_note:note}));closeSheet();toast(`${ic('ccheck',18,2.2)}You're on the Business waitlist`)}catch(e){b.disabled=false;toast('Could not join: '+esc(e.message))}break}
+    case'waitlist':openSheet('waitlist',v||'');break;
+    case'biz':openSheet('biz',v);break;
+    case'wind':wInd=v;document.querySelectorAll('[data-act=wind]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));break;
+    case'wsend':{const co=$('w-co').value.trim(),bi=BIZ.find(x=>x.k===wInd),loc=$('w-loc').value.trim(),note=[bi?'Industry: '+bi.s.replace('&amp;','&'):(wInd==='other'?'Industry: Other':''),loc?'Locations: '+loc:'',$('w-note').value.trim()].filter(Boolean).join('\n');if(!co){$('w-co').focus();toast('Add your business name');break}b.disabled=true;try{await q(sb.rpc('business_waitlist',{p_company:co,p_note:note}));closeSheet();toast(`${ic('ccheck',18,2.2)}You're on the early access list`)}catch(e){b.disabled=false;toast('Could not join: '+esc(e.message))}break}
     case'checkout':{const u=checkoutURL(v,planCycle);if(!u){toast('Payments aren\'t set up yet');break}b.disabled=true;b.textContent='Opening checkout…';location.href=u;break}
     case'portal':{const u=portalURL();if(!u){toast('Billing isn\'t set up yet');break}location.href=u;break}
     case'htype':{const el=$('h-msg'),keep=el?el.value:'';htype=v;renderSheet();const n=$('h-msg');if(n)n.value=keep;break}
@@ -1130,10 +1165,11 @@ document.addEventListener('change',async ev=>{if(ev.target.id!=='kcam')return;co
 
 /* ================= boot ================= */
 (async()=>{
-  const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');checkoutBack=p.get('checkout')==='success';
+  const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');checkoutBack=p.get('checkout')==='success';orderBack=p.get('order')==='success';
   try{if(tagParam&&/^[0-9a-f-]{36}$/i.test(tagParam))localStorage.setItem('knowd-pending',JSON.stringify({id:tagParam,at:Date.now()}));
     if(joinParam)localStorage.setItem('knowd-join',joinParam.slice(0,6).toUpperCase())}catch(e){}
-  if(tagParam||joinParam||checkoutBack)history.replaceState(null,'',BASE);
+  if(tagParam||joinParam||checkoutBack||orderBack)history.replaceState(null,'',BASE);
+  if(orderBack)setTimeout(()=>toast('Order placed! Check your email for your receipt.'),900);
   if(!sb){screen='config';return render()}
   render();
   let booted=false;

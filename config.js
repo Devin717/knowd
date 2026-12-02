@@ -13,6 +13,8 @@ window.KNOWD_CONFIG = {
       monthly: "https://buy.stripe.com/test_aFacN7ct64xg3cwej604802",
       yearly: "https://buy.stripe.com/test_dRmfZjdxa3tc8wQ0sg04803"
     },
-    portal: "https://billing.stripe.com/p/login/test_dRm00l50E7JsaEYb6U04800"
+    portal: "https://billing.stripe.com/p/login/test_dRm00l50E7JsaEYb6U04800",
+    // 6-sticker starter pack, $24.99, free US shipping
+    stickers: "https://buy.stripe.com/test_fZu9AV2SwfbUbJ2a2Q04804"
   }
 };
