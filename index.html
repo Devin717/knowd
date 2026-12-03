@@ -397,6 +397,7 @@ body.kid .tabs .tab.on{color:#7c3aed}
 .packcta>svg:first-child{color:var(--brand);flex:none}.packcta span{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.packcta b{font-size:16px}.packcta small{font-size:13px;color:var(--mute)}.packcta>svg:last-child{color:var(--mute)}
 
 /* ===== homepage (signed-out) ===== */
+
 #lp{--ink:#0b0b12;--mute:#5d5d6b;--brand:#2f5bff;--brand2:#6d5dfc;--line:rgba(11,11,18,.1);--card:#fff;--soft:#eef0ff;--soft2:#f6f6fb;
 --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
 #lp *{box-sizing:border-box;margin:0;padding:0}
@@ -591,7 +592,7 @@ body.kid .tabs .tab.on{color:#7c3aed}
 #lp .l-dev{display:inline-flex;font-size:12px;font-weight:700;color:#9db0ff;background:rgba(101,131,255,.16);border-radius:999px;padding:5px 12px;margin-bottom:16px}
 #lp .l-ind{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0}
 @media(min-width:820px){#lp .l-ind{grid-template-columns:repeat(4,1fr)}}
-#lp .l-ind div{background:#1b1b26;border-radius:18px;padding:16px;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:12px}
+#lp .l-ind>*{background:#1b1b26;border-radius:18px;padding:16px;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:12px}
 #lp .l-ind .l-ti{width:38px;height:38px}
 #lp .l-roles{display:grid;gap:10px;margin-bottom:28px}
 @media(min-width:820px){#lp .l-roles{grid-template-columns:repeat(3,1fr)}}
@@ -630,6 +631,12 @@ body.lpon{background:#fff}
 #lp button.l-pill{font-family:inherit;cursor:pointer}
 #lp button.l-kidlink{width:100%}
 .lpback{display:inline-flex;align-items:center;gap:2px;color:var(--brand);font-weight:600;font-size:16px;margin:0 0 6px -4px;align-self:flex-start;min-height:40px}
+
+#lp .l-indb{transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+#lp .l-indb:hover{background:#252534}
+#lp .l-indb:active{transform:scale(.97)}
+#lp .l-go.l-cs{color:#8a8a9c}
+#lp .l-go{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#9db0ff;margin-top:-4px}
 
 </style>
 </head>
@@ -829,15 +836,15 @@ body.lpon{background:#fff}
   <div class="l-biz l-rv">
     <span class="l-dev">In development</span>
     <h2>Tapsolutely for business</h2>
-    <p class="l-lead" style="margin-top:12px">The same tap, built for teams. Prove the work got done, on time, at every location.</p>
+    <p class="l-lead" style="margin-top:12px">The same tap, built for teams. Prove the work got done, on time, at every location. Tap an industry to see its demo. More demos are on the way.</p>
     <div class="l-ind">
-      <div><span class="l-ti" style="background:#ea580c"><i data-i="bowl" data-s="19"></i></span>Restaurants &amp; bars</div>
-      <div><span class="l-ti" style="background:#0ea5e9"><i data-i="sparkle" data-s="19"></i></span>Cleaning companies</div>
-      <div><span class="l-ti" style="background:#16a34a"><i data-i="dumbbell" data-s="19"></i></span>Gyms &amp; fitness</div>
-      <div><span class="l-ti" style="background:#7c3aed"><i data-i="gift" data-s="19"></i></span>Retail stores</div>
-      <div><span class="l-ti" style="background:#2f5bff"><i data-i="building" data-s="19"></i></span>HOAs &amp; apartments</div>
-      <div><span class="l-ti" style="background:#475569"><i data-i="shield" data-s="19"></i></span>Security companies</div>
-      <div><span class="l-ti" style="background:#e0457b"><i data-i="key" data-s="19"></i></span>Airbnb &amp; rental hosts</div>
+      <div class="l-indsoon"><span class="l-ti" style="background:#ea580c"><i data-i="bowl" data-s="19"></i></span>Restaurants &amp; bars<span class="l-go l-cs">Coming soon</span></div>
+      <a class="l-indb" href="demo/cleaning.html"><span class="l-ti" style="background:#0ea5e9"><i data-i="sparkle" data-s="19"></i></span>Cleaning companies<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
+      <a class="l-indb" href="demo/gyms.html"><span class="l-ti" style="background:#16a34a"><i data-i="dumbbell" data-s="19"></i></span>Gyms &amp; fitness<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
+      <div class="l-indsoon"><span class="l-ti" style="background:#7c3aed"><i data-i="gift" data-s="19"></i></span>Retail stores<span class="l-go l-cs">Coming soon</span></div>
+      <div class="l-indsoon"><span class="l-ti" style="background:#2f5bff"><i data-i="building" data-s="19"></i></span>HOAs &amp; apartments<span class="l-go l-cs">Coming soon</span></div>
+      <div class="l-indsoon"><span class="l-ti" style="background:#475569"><i data-i="shield" data-s="19"></i></span>Security companies<span class="l-go l-cs">Coming soon</span></div>
+      <a class="l-indb" href="demo/airbnb.html"><span class="l-ti" style="background:#e0457b"><i data-i="key" data-s="19"></i></span>Airbnb &amp; rental hosts<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
       <div style="background:transparent;border:1px dashed #3a3a4a;color:#a6a6b8"><span class="l-ti" style="background:#2a2a38"><i data-i="plus" data-s="19"></i></span>More coming</div>
     </div>
     <div class="l-roles">
@@ -846,7 +853,6 @@ body.lpon{background:#fff}
       <div><b>Staff</b><small>Sign in with a team code. Only their own tasks, nothing else.</small></div>
     </div>
     <div class="l-ctas" style="justify-content:flex-start">
-      <a class="l-pill l-white l-big" href="demo/gyms.html">See the gym demo</a>
       <button type="button" class="l-pill l-big" style="border-color:#fff;color:#fff" data-act="lpsignup">Join early access</button>
     </div>
   </div>
