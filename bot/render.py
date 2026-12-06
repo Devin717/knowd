@@ -153,7 +153,8 @@ def slide_html(sl, pg, h):
     else:
         raise ValueError(f"unknown layout {lay}")
     zoom = 1.3 if tall and lay in ("versus", "phone", "grid", "steps") else 1
-    return f'<div class="s {theme}" style="height:{h}px">{brand(theme, pg)}<div class="body"><div style="zoom:{zoom}">{body}</div></div>{foot}</div>'
+    safe = ";padding-bottom:230px" if tall else ""  # keep story text clear of IG's reply bar
+    return f'<div class="s {theme}" style="height:{h}px{safe}">{brand(theme, pg)}<div class="body"><div style="zoom:{zoom}">{body}</div></div>{foot}</div>'
 
 
 async def shoot(htmls, w, h, outdir, prefix):

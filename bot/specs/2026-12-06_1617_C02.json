@@ -1,0 +1,41 @@
+{
+  "format": "story",
+  "slug": "2026-12-06_1617_C02",
+  "slides": [
+    {
+      "layout": "phone",
+      "theme": "light",
+      "eyebrow": "Family mode",
+      "title": "Chores that earn\n*movie night.*",
+      "size": 88,
+      "phone": {
+        "head": "Hi, Leo 👋",
+        "sub": "Rewards Mom & Dad picked",
+        "points": 120,
+        "progress": 80,
+        "goal": "30 more points to 🍿 Movie night",
+        "rows": [
+          {
+            "t": "Fed Biscuit",
+            "s": "Tapped 7:41 AM",
+            "state": "done",
+            "pts": "+10"
+          },
+          {
+            "t": "Made my bed",
+            "s": "Tapped 7:52 AM",
+            "state": "done",
+            "pts": "+5"
+          },
+          {
+            "t": "Cleaned my room",
+            "s": "Photo sent to Mom",
+            "state": "photo",
+            "pts": "+20"
+          }
+        ]
+      },
+      "footer": "You set the rewards. Try Family at *tapsolutely.com*"
+    }
+  ]
+}
