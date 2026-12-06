@@ -87,12 +87,44 @@ def chime(n=int(0.9 * SR)):
     return 0.5 * s + 0.3 * click
 
 
-def make_track(seconds, hits=(), seed="tap", path="music.wav"):
+def pop(n=int(0.12 * SR)):
+    t = np.arange(n) / SR
+    f = 900 + 1400 * np.exp(-t * 60)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 40) * 0.8
+
+
+def tapclick(n=int(0.08 * SR)):
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(7)
+    return (hp(rng.standard_normal(n), 2500) * np.exp(-t * 120) * 0.7 + np.sin(2 * np.pi * 220 * t) * np.exp(-t * 60))
+
+
+def whoosh(n=int(0.35 * SR)):
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(3)
+    x = rng.standard_normal(n)
+    out = np.zeros(n)
+    for k, c in enumerate(np.linspace(600, 6000, 8)):  # rising filtered noise sweep
+        seg = slice(k * n // 8, (k + 1) * n // 8)
+        out[seg] = lp(hp(x, c * 0.5), c)[seg]
+    return out * np.sin(np.pi * t / t[-1]) * 0.9
+
+
+def thump(n=int(0.4 * SR)):
+    t = np.arange(n) / SR
+    f = 45 + 120 * np.exp(-t * 25)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7) * 1.1
+
+
+SFX = {"pop": pop, "chime": chime, "tap": tapclick, "whoosh": whoosh, "thump": thump}
+
+
+def make_track(seconds, hits=(), seed="tap", path="music.wav", bpm=None, sfx=None, drop_at=0.0):
     h = int(hashlib.md5(seed.encode()).hexdigest(), 16)
     rng = np.random.default_rng(h % 2**32)
     key = list(KEYS.values())[h % len(KEYS)]
     prog = PROGS[(h // 7) % len(PROGS)]
-    bpm = [104, 110, 116, 120][(h // 13) % 4]
+    bpm = bpm or [104, 110, 116, 120][(h // 13) % 4]
     beat = 60 / bpm
     n = int((seconds + 1.5) * SR)
     drums, bass, pad, pluck, fx = (np.zeros(n) for _ in range(5))
@@ -103,15 +135,16 @@ def make_track(seconds, hits=(), seed="tap", path="music.wav"):
         minor = prog[bar % 4] in MINOR
         triad = [root, root + (3 if minor else 4), root + 7]
         t0 = bar * 4 * beat
-        # drums: four-on-the-floor-ish pop groove
-        for b in range(4):
+        full = t0 >= drop_at - 1e-6
+        # drums: four-on-the-floor-ish pop groove (only after the drop)
+        for b in range(4 if full else 0):
             add(drums, t0 + b * beat, kick() * (1.0 if b in (0, 2) else 0.75))
             if b in (1, 3):
                 add(drums, t0 + b * beat, snare(rng) * 0.32)
             for e in (0, 0.5):
                 add(drums, t0 + (b + e) * beat, hat(rng) * (0.22 if e else 0.14))
         # bass: root eighths with an octave bounce
-        for k in range(8):
+        for k in range(8 if full else 0):
             m = root - 24 + (12 if k in (3, 7) else 0)
             ln = int(beat * 0.45 * SR)
             add(bass, t0 + k * beat / 2, lp(saw(hz(m), ln, 0.002), 900) * env(ln, 0.003, 0.3, 0.5, 0.03))
@@ -128,7 +161,10 @@ def make_track(seconds, hits=(), seed="tap", path="music.wav"):
 
     for t in hits:
         add(fx, t, chime())
-    add(fx, 0.05, chime() * 0.8)
+    if sfx is None:
+        add(fx, 0.05, chime() * 0.8)
+    for t, kind in (sfx or []):
+        add(fx, max(0, t - (0.06 if kind == "whoosh" else 0)), SFX[kind]() * (0.7 if kind == "chime" else 1.0))
 
     def echo(x, d=0.18, fb=0.35, mix=0.25):
         y = x.copy()

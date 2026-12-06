@@ -1,0 +1,19 @@
+{"slug":"2026-12-06_dog-debate","bpm":112,"drop_at_scene":2,"cover_at":4.6,
+"scenes":[
+{"type":"chat","beats":10,"title":"Family 🏠","caption":"7:58 AM","hook":"POV: you have a dog\nand a *family group chat*","msgs":[
+ {"from":"Mom","me":true,"text":"Did anyone feed Biscuit??"},
+ {"from":"Leo","text":"not me"},
+ {"from":"Maya","text":"I think dad did"},
+ {"from":"Dad","text":"I did NOT"},
+ {"from":"Leo","text":"wait did he eat twice yesterday 💀"}],
+ "overlay":"Every. Single.\n*Morning.*"},
+{"type":"slam","beats":4,"theme":"dark","words":["So we gave","the dog bowl","a *sticker.*"],"emoji":"🐶"},
+{"type":"tap","beats":6,"emoji":"🐶","label":"Biscuit's bowl","caption":"Fed him? *Tap.*","notif":"Leo fed Biscuit · 7:42 AM"},
+{"type":"checklist","beats":8,"caption":"Now the whole\nhouse *knows.*","head":"Home","sub":"","rows":[
+ {"t":"Fed Biscuit","s":"Leo · 7:42 AM","pts":"+10"},
+ {"t":"Vitamins","s":"Mom · 8:05 AM"},
+ {"t":"Trash out","s":"Maya · 6:30 PM","pts":"+10"},
+ {"t":"Front door locked","s":"Dad · 10:12 PM"}]},
+{"type":"points","beats":6,"caption":"And the kids\n*earn* it.","name":"Maya","start":90,"end":150,"goal":"150 = movie night 🍿"},
+{"type":"cta","beats":6}
+]}
