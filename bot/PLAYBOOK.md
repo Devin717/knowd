@@ -56,9 +56,26 @@ A. Mental load relief · B. Sticker hack / how it works · C. Family mode (kids,
 - Hashtag bank: #Tapsolutely #TapItKnowIt #ChoreChart #ChoresForKids #KidsChores #FamilyOrganization #MentalLoad #MomHacks #ParentingHacks #ParentingTips #HomeOrganization #FamilyLife #NFC #NFCTags #SmartHome #DefaultParent #ChoreApp #MomLife #DadLife #CaregiverLife
 - Alt text on every carousel item and image post.
 
+## Reel creative direction (the bar is top-tier, not templates)
+Reels are made with the motion engine: `python3 bot/motion.py spec.json OUTDIR` (scene types in its header).
+Every Reel must have: a frame-1 hook (text on screen within 0.1s), a story with a turn (problem → sticker → payoff), 15-25 s length,
+beat-synced original music with a "drop" when the sticker gets tapped (`drop_at_scene`), SFX on every action, and the CTA end card.
+Vary bpm (100-124), emoji objects, names, chores and scene order so no two Reels feel the same. Change the hook style every time.
+Recipes (mix and remix; invent new ones in the same spirit):
+1. **Group-chat skit**: chat (hook + 4-6 messages arguing + punchline overlay) → slam → tap → checklist → cta.
+2. **POV slam**: slam ("POV:" hook) → tap → points → cta.
+3. **Old way vs. a tap**: versus → tap → checklist → cta.
+4. **Speed-run routine**: slam ("Morning routine, but every chore checks itself off") → tap (dog) → tap (pills) → tap (door) → checklist → cta.
+5. **Kid motivation**: chat (kid asks for MORE chores) → points → slam → cta.
+6. **Caregiver peace of mind** (max 1 in 7): chat (adult kids checking on Dad's pills) → tap (💊) → slam ("Know without calling.") → cta.
+7. **Myth-busting**: slam ("No batteries. No hub. No app download.") → tap → cta.
+Characters are clearly fictional skits (Mom, Dad, Leo, Maya, Biscuit the dog...). The blue sticker mascot with eyes is the brand character.
+Never present a skit as a real customer, a review or a testimonial.
+Captions for Reels: open with the joke/hook, add a comment prompt ("Tag the person who always says 'not me'"), then the offer.
+
 ## Renderer
 `python3 bot/render.py spec.json OUTDIR` (see the header of bot/render.py for layouts). Layouts: hook, statement, steps, grid (4 tiles), versus, phone, bullets_phone, cta.
 - Carousel: first slide hook or statement (add "Swipe →" in sub or footer), last slide cta.
-- Reel: 4-5 slides, first = hook, last = cta. Story: 1 slide.
+- Reels: use bot/motion.py (not render.py). Story: 1 slide via render.py.
 - Look at every rendered image before posting; fix overflow or cramped text.
 - **Every video must have audio.** render.py adds original synthesized music (bot/music.py, seeded by the slug so each Reel sounds different) plus a tap chime on each slide change, and refuses to output a silent Reel. Never post a video without an audio track.
