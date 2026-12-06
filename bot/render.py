@@ -6,7 +6,7 @@ spec.json:
   "format": "carousel" | "image" | "story" | "reel",
   "slides": [ {"layout": "...", ...}, ... ]
 }
-Feed (carousel/image) = 1080x1350 JPEG. Story = 1080x1920 JPEG. Reel = 1080x1920 MP4.
+Feed (carousel/image) = 1080x1350 JPEG. Story = 1080x1920 JPEG. Reel = 1080x1920 MP4 with original music + tap chimes (bot/music.py); audio is mandatory.
 Text: "\n" = line break, *word* = blue highlight.
 Layouts: hook, steps, phone, bullets_phone, grid, versus, statement, cta
 """
@@ -204,10 +204,20 @@ def main(spec_path, outdir):
     total = dur * len(jpgs) - fade * (len(jpgs) - 1)
     fc = ";".join(filters + chain)
     mp4 = os.path.join(outdir, f"{prefix}.mp4")
-    cmd = ["ffmpeg", "-y", *inputs, "-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo",
+    # Audio is required on every Reel: original synthesized music + a tap chime at each slide change
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from music import make_track
+    hits = [i * (dur - fade) for i in range(1, len(jpgs))]
+    wav = make_track(total, hits, seed=prefix, path=os.path.join(outdir, f"{prefix}.wav"))
+    cmd = ["ffmpeg", "-y", *inputs, "-i", wav,
            "-filter_complex", fc, "-map", f"[{last}]", "-map", f"{len(jpgs)}:a", "-c:v", "libx264", "-preset", "veryfast",
-           "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", mp4]
+           "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4]
     subprocess.run(cmd, check=True, capture_output=True)
+    os.remove(wav)
+    vol = subprocess.run(["ffmpeg", "-i", mp4, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", vol)
+    if not m or float(m.group(1)) < -40:
+        raise SystemExit(f"Reel audio check failed (mean volume {m.group(1) if m else 'none'} dB): every Reel must have audible audio")
     print(json.dumps({"video": mp4, "frames": jpgs}))
 
 

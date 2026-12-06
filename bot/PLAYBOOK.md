@@ -61,3 +61,4 @@ A. Mental load relief · B. Sticker hack / how it works · C. Family mode (kids,
 - Carousel: first slide hook or statement (add "Swipe →" in sub or footer), last slide cta.
 - Reel: 4-5 slides, first = hook, last = cta. Story: 1 slide.
 - Look at every rendered image before posting; fix overflow or cramped text.
+- **Every video must have audio.** render.py adds original synthesized music (bot/music.py, seeded by the slug so each Reel sounds different) plus a tap chime on each slide change, and refuses to output a silent Reel. Never post a video without an audio track.

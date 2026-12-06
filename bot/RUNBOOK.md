@@ -9,8 +9,8 @@
    If the bank is running low, add new ideas to ideas.json in the same style (facts from the PLAYBOOK only).
 5. Write `bot/specs/YYYY-MM-DD_HHMM_<idea>.json` (slug = same name) and render:
    `python3 bot/render.py bot/specs/<file>.json ig/YYYY-MM`
-   (pip install playwright pillow --break-system-packages and `python3 -m playwright install chromium` if missing; ffmpeg needed for reels.)
-6. Look at every rendered JPEG (for a reel, the frames). Fix anything cramped, cut off or off-brand and re-render.
+   (pip install playwright pillow numpy scipy --break-system-packages and `python3 -m playwright install chromium` if missing; ffmpeg needed for reels.)
+6. Look at every rendered JPEG (for a reel, the frames, and confirm with ffprobe that the MP4 has an audio stream; never post a silent video). Fix anything cramped, cut off or off-brand and re-render.
 7. Commit specs + media + log and push to `social-assets` (author "Claude", noreply@anthropic.com; end the message with the Co-Authored-By line).
    Use `git -c push.negotiate=true push`. Public URL pattern:
    `https://raw.githubusercontent.com/Devin717/knowd/social-assets/<path>`; check it returns 200 before posting.
