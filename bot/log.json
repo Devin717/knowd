@@ -1,4 +1,27 @@
 [
-{"date":"2026-12-06","time":"13:23","format":"carousel","idea_id":"launch","media_id":"17878946517593456","note":"Launch carousel: Tap it. Know it. (5 slides)"},
-{"date":"2026-12-06","time":"13:23","format":"image","idea_id":"A06","media_id":"18105722504406375","note":"No more 'I already did it.'"}
+ {
+  "date": "2026-12-06",
+  "time": "13:23",
+  "format": "carousel",
+  "idea_id": "launch",
+  "media_id": "17878946517593456",
+  "note": "Launch carousel: Tap it. Know it. (5 slides)"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "13:23",
+  "format": "image",
+  "idea_id": "A06",
+  "media_id": "18105722504406375",
+  "note": "No more 'I already did it.'"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "13:36",
+  "format": "reel",
+  "idea_id": "A05",
+  "pillar": "A",
+  "media_id": "18061961684574788",
+  "note": "POV: three people say 'me' (dog bowl) - file ig/test/t_reel.mp4"
+ }
 ]
