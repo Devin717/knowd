@@ -1,0 +1,106 @@
+{
+  "format": "carousel",
+  "slug": "2026-12-07_1317_C01",
+  "slides": [
+    {
+      "layout": "hook",
+      "eyebrow": "Family mode",
+      "big": "Chores kids\n*actually*\nwant to do.",
+      "size": 170,
+      "sub": "Yes, really. Here's the setup.",
+      "footer": "Swipe →"
+    },
+    {
+      "layout": "phone",
+      "eyebrow": "Step 1",
+      "title": "Their own app.\nJust a *code*.",
+      "size": 84,
+      "phone": {
+        "head": "Hi, Leo 👋",
+        "sub": "Your chores today",
+        "points": 120,
+        "progress": 80,
+        "goal": "150 pts → pick Friday's movie",
+        "rows": [
+          {
+            "t": "Feed Biscuit",
+            "s": "Tapped 7:41 AM",
+            "state": "done",
+            "pts": "+10"
+          },
+          {
+            "t": "Make bed",
+            "s": "Tapped 7:55 AM",
+            "state": "done",
+            "pts": "+5"
+          },
+          {
+            "t": "Clean room",
+            "s": "Photo sent · waiting for Mom",
+            "state": "photo",
+            "pts": "+20"
+          }
+        ]
+      }
+    },
+    {
+      "layout": "steps",
+      "eyebrow": "Step 2",
+      "title": "Tap. Earn.\n*Cash in.*",
+      "items": [
+        {
+          "title": "Tap the sticker",
+          "body": "The chore logs who did it and when."
+        },
+        {
+          "title": "Earn points",
+          "body": "Every chore adds to their total."
+        },
+        {
+          "title": "Cash in",
+          "body": "On rewards you set, like a movie pick."
+        }
+      ]
+    },
+    {
+      "layout": "statement",
+      "theme": "light",
+      "eyebrow": "Step 3",
+      "text": "\"I cleaned my room.\"\nNow it comes with\n*photo proof*.",
+      "size": 96,
+      "sub": "For bigger chores, kids snap a photo.\nA parent approves it. No debate."
+    },
+    {
+      "layout": "grid",
+      "eyebrow": "What Family mode includes",
+      "title": "Less nagging.\nMore *tapping*.",
+      "tiles": [
+        {
+          "emoji": "🧒",
+          "title": "Kid accounts",
+          "body": "Their own app. A code, no email."
+        },
+        {
+          "emoji": "⭐",
+          "title": "Points",
+          "body": "Toward rewards you choose.",
+          "accent": true
+        },
+        {
+          "emoji": "📷",
+          "title": "Photo proof",
+          "body": "Approved by a parent."
+        },
+        {
+          "emoji": "📊",
+          "title": "Insights",
+          "body": "See who does what."
+        }
+      ]
+    },
+    {
+      "layout": "cta",
+      "eyebrow": "Start with the Starter Pack"
+    }
+  ]
+}
