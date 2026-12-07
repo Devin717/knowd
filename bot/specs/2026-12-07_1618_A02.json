@@ -1,0 +1,21 @@
+{
+  "format": "story",
+  "slug": "2026-12-07_1618_A02",
+  "slides": [
+    {
+      "layout": "versus",
+      "theme": "light",
+      "eyebrow": "This or that?",
+      "title": "Stop asking.\n*Start knowing.*",
+      "left": {
+        "label": "Asking 🙄",
+        "items": ["Did you feed the dog?", "Did you take the trash out?", "Did you lock the door?"]
+      },
+      "right": {
+        "label": "Tapping ✨",
+        "items": ["Dog fed\nLeo · 7:41 AM", "Trash out\nDad · 6:15 PM", "Door locked\nMom · 9:48 PM"]
+      },
+      "footer": "Tap it. Know it. · *tapsolutely.com*"
+    }
+  ]
+}
