@@ -1,90 +1,99 @@
 [
-  {
-    "date": "2026-12-06",
-    "time": "13:23",
-    "format": "carousel",
-    "idea_id": "launch",
-    "media_id": "17878946517593456",
-    "note": "Launch carousel: Tap it. Know it. (5 slides)"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "13:23",
-    "format": "image",
-    "idea_id": "A06",
-    "media_id": "18105722504406375",
-    "note": "No more 'I already did it.'"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "13:36",
-    "format": "reel",
-    "idea_id": "A05",
-    "pillar": "A",
-    "media_id": "18061961684574788",
-    "note": "POV: three people say 'me' (dog bowl) - file ig/test/t_reel.mp4"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "14:52",
-    "format": "reel",
-    "idea_id": "A05-motion",
-    "pillar": "A",
-    "media_id": "18223116547356384",
-    "note": "Motion Reel: family group chat dog debate -> tap -> log -> points -> CTA (ig/2026-12/2026-12-06_dog-debate.mp4)"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "16:17",
-    "format": "story",
-    "idea_id": "C02",
-    "pillar": "C",
-    "media_id": "18130089941473767",
-    "note": "Family mode story: 'Chores that earn movie night.' phone mock with points + photo proof (ig/2026-12/2026-12-06_1617_C02_1.jpg)"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "19:17",
-    "format": "story",
-    "idea_id": "B02",
-    "pillar": "B",
-    "media_id": "18125294032983370",
-    "note": "Reel slot, but 2 reels already today -> story. 'No batteries. No charging. Just tap.' (ig/2026-12/2026-12-06_1917_B02_1.jpg)"
-  },
-  {
-    "date": "2026-12-06",
-    "time": "21:18",
-    "format": "story",
-    "idea_id": "F01",
-    "pillar": "F",
-    "media_id": "18115560647186757",
-    "note": "Offer story: '6 stickers. 6 chores. $24.99.' + Try Family free for 7 days (ig/2026-12/2026-12-06_2118_F01_1.jpg)"
-  },
-  {
-    "date": "2026-12-07",
-    "time": "08:17",
-    "format": "story",
-    "idea_id": "D02",
-    "pillar": "D",
-    "media_id": "18188469844437879",
-    "note": "Sticker idea of the day: plant shelf 'Watered? Tap.' (ig/2026-12/2026-12-07_0817_D02_1.jpg)"
-  },
-  {
-    "date": "2026-12-07",
-    "time": "13:17",
-    "format": "carousel",
-    "idea_id": "C01",
-    "pillar": "C",
-    "media_id": "18139607491675111",
-    "note": "Family mode carousel: Chores kids actually want to do (6 slides: hook, kid app, tap/earn/cash in, photo proof, Family features, starter pack CTA)"
-  },
-  {
-    "date": "2026-12-07",
-    "time": "16:18",
-    "format": "story",
-    "idea_id": "A02",
-    "pillar": "A",
-    "media_id": "18381040477214322",
-    "note": "Versus story: 'Stop asking. Start knowing.' did-you questions vs. tap log (ig/2026-12/2026-12-07_1618_A02_1.jpg)"
-  }
+ {
+  "date": "2026-12-06",
+  "time": "13:23",
+  "format": "carousel",
+  "idea_id": "launch",
+  "media_id": "17878946517593456",
+  "note": "Launch carousel: Tap it. Know it. (5 slides)"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "13:23",
+  "format": "image",
+  "idea_id": "A06",
+  "media_id": "18105722504406375",
+  "note": "No more 'I already did it.'"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "13:36",
+  "format": "reel",
+  "idea_id": "A05",
+  "pillar": "A",
+  "media_id": "18061961684574788",
+  "note": "POV: three people say 'me' (dog bowl) - file ig/test/t_reel.mp4"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "14:52",
+  "format": "reel",
+  "idea_id": "A05-motion",
+  "pillar": "A",
+  "media_id": "18223116547356384",
+  "note": "Motion Reel: family group chat dog debate -> tap -> log -> points -> CTA (ig/2026-12/2026-12-06_dog-debate.mp4)"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "16:17",
+  "format": "story",
+  "idea_id": "C02",
+  "pillar": "C",
+  "media_id": "18130089941473767",
+  "note": "Family mode story: 'Chores that earn movie night.' phone mock with points + photo proof (ig/2026-12/2026-12-06_1617_C02_1.jpg)"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "19:17",
+  "format": "story",
+  "idea_id": "B02",
+  "pillar": "B",
+  "media_id": "18125294032983370",
+  "note": "Reel slot, but 2 reels already today -> story. 'No batteries. No charging. Just tap.' (ig/2026-12/2026-12-06_1917_B02_1.jpg)"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "21:18",
+  "format": "story",
+  "idea_id": "F01",
+  "pillar": "F",
+  "media_id": "18115560647186757",
+  "note": "Offer story: '6 stickers. 6 chores. $24.99.' + Try Family free for 7 days (ig/2026-12/2026-12-06_2118_F01_1.jpg)"
+ },
+ {
+  "date": "2026-12-07",
+  "time": "08:17",
+  "format": "story",
+  "idea_id": "D02",
+  "pillar": "D",
+  "media_id": "18188469844437879",
+  "note": "Sticker idea of the day: plant shelf 'Watered? Tap.' (ig/2026-12/2026-12-07_0817_D02_1.jpg)"
+ },
+ {
+  "date": "2026-12-07",
+  "time": "13:17",
+  "format": "carousel",
+  "idea_id": "C01",
+  "pillar": "C",
+  "media_id": "18139607491675111",
+  "note": "Family mode carousel: Chores kids actually want to do (6 slides: hook, kid app, tap/earn/cash in, photo proof, Family features, starter pack CTA)"
+ },
+ {
+  "date": "2026-12-07",
+  "time": "16:18",
+  "format": "story",
+  "idea_id": "A02",
+  "pillar": "A",
+  "media_id": "18381040477214322",
+  "note": "Versus story: 'Stop asking. Start knowing.' did-you questions vs. tap log (ig/2026-12/2026-12-07_1618_A02_1.jpg)"
+ },
+ {
+  "date": "2026-12-07",
+  "time": "19:17",
+  "format": "reel",
+  "idea_id": "B07",
+  "pillar": "B",
+  "media_id": "18134898352765491",
+  "note": "Motion Reel: 'Your fridge chore chart is lying to you.' slam -> fridge chart vs. a tap -> trash tap -> checklist -> CTA, 104 bpm (ig/2026-12/2026-12-07_1917_B07.mp4)"
+ }
 ]
