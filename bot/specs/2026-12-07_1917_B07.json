@@ -1,0 +1,84 @@
+{
+ "slug": "2026-12-07_1917_B07",
+ "bpm": 104,
+ "drop_at_scene": 2,
+ "cover_at": 3.0,
+ "scenes": [
+  {
+   "type": "slam",
+   "beats": 6,
+   "theme": "dark",
+   "words": [
+    "Your fridge",
+    "chore chart",
+    "is *lying*",
+    "to you."
+   ],
+   "emoji": "📋"
+  },
+  {
+   "type": "versus",
+   "beats": 12,
+   "title": "Fridge chart\nvs. *a tap*",
+   "left": {
+    "label": "Chart",
+    "items": [
+     "Marker's missing",
+     "Checked… by who?",
+     "Fell behind the fridge",
+     "Can't see it from work",
+     "Smudged by Tuesday"
+    ]
+   },
+   "right": {
+    "label": "Tap",
+    "items": [
+     "Logs who + when",
+     "No batteries",
+     "Whole house sees it",
+     "Kids earn points",
+     "Updates itself"
+    ]
+   }
+  },
+  {
+   "type": "tap",
+   "beats": 6,
+   "emoji": "🗑️",
+   "label": "Kitchen trash",
+   "caption": "Took it out? *Tap.*",
+   "notif": "Maya took out the trash · 6:41 PM"
+  },
+  {
+   "type": "checklist",
+   "beats": 8,
+   "caption": "No marker.\nNo *arguing.*",
+   "head": "Home",
+   "sub": "",
+   "rows": [
+    {
+     "t": "Trash out",
+     "s": "Maya · 6:41 PM",
+     "pts": "+10"
+    },
+    {
+     "t": "Dishwasher emptied",
+     "s": "Leo · 7:05 PM",
+     "pts": "+10"
+    },
+    {
+     "t": "Plants watered",
+     "s": "Dad · 7:20 PM"
+    },
+    {
+     "t": "Front door locked",
+     "s": "Mom · 10:08 PM"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "beats": 7
+  }
+ ]
+}
