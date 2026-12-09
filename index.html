@@ -798,6 +798,145 @@ body.tp-lock{overflow:hidden}
 .tp-stats>div{padding:10px 6px;gap:6px}
 .tp-stats small{white-space:nowrap;font-size:11px}
 .tp-stats svg{flex:none}
+/* ---- Tappy v2: dances, closet, home ---- */
+.tp-pet .tp-bud{transform-origin:50% 92%}
+.tp-pet{overflow:visible}
+.tb-eye{transform-box:fill-box;transform-origin:center;animation:tpblink 5s infinite}
+.tb-al,.tb-ar,.tb-ft{transform-box:fill-box}
+.tb-al{transform-origin:85% 85%}.tb-ar{transform-origin:15% 85%}
+.tp-pet.dance .tb-al{animation:tpflapL .3s ease-in-out infinite alternate}
+.tp-pet.dance .tb-ar{animation:tpflapR .3s ease-in-out infinite alternate}
+.tp-pet.d-spin .tp-bud,.tp-pet.d-flip .tp-bud,.tp-pet.d-twirl .tp-bud,.tp-pet.d-tornado .tp-bud,.tp-pet.d-break .tp-bud,.tp-pet.d-party .tp-bud{transform-origin:50% 55%}
+.tp-pet.d-jump .tp-bud{animation:tpjump .65s cubic-bezier(.3,1.6,.5,1)}
+.tp-pet.d-wiggle .tp-bud{animation:tpd-wiggle .9s ease-in-out}
+.tp-pet.d-spin .tp-bud{animation:tpd-spin .8s cubic-bezier(.5,0,.3,1)}
+.tp-pet.d-squish .tp-bud{animation:tpd-squish .8s ease-in-out}
+.tp-pet.d-wave .tp-bud{animation:tpd-lean 1s ease-in-out}
+.tp-pet.d-wave .tb-ar{animation:tpwave .25s ease-in-out 4 alternate}
+.tp-pet.d-wave .tb-al{animation:none}
+.tp-pet.d-shimmy .tp-bud{animation:tpd-shimmy 1s linear}
+.tp-pet.d-moon .tp-bud{animation:tpd-moon 1.4s ease-in-out}
+.tp-pet.d-moon .tb-ft{animation:tpstep .35s steps(2) 4}
+.tp-pet.d-flip .tp-bud{animation:tpd-flip .9s ease-in-out}
+.tp-pet.d-roof .tp-bud{animation:tpd-roof 1.1s ease-in-out}
+.tp-pet.d-roof .tb-al,.tp-pet.d-roof .tb-ar{animation:tproof .27s ease-in-out 4 alternate}
+.tp-pet.d-robot .tp-bud{animation:tpd-robot 1.3s steps(1,end)}
+.tp-pet.d-robot .tb-al{animation:tprob .32s steps(1,end) 4}.tp-pet.d-robot .tb-ar{animation:tprob .32s steps(1,end) .16s 4 reverse}
+.tp-pet.d-twirl .tp-bud{animation:tpd-twirl 1.1s ease-in-out}
+.tp-pet.d-disco .tp-bud{animation:tpd-disco .7s ease-in-out 2,tphue 1.4s linear}
+.tp-pet.d-disco .tb-ar{animation:tppoint .35s ease-in-out 4 alternate}
+.tp-pet.d-tornado .tp-bud{animation:tpd-tornado 1.2s ease-in-out}
+.tp-pet.d-rock .tp-bud{animation:tpd-rock 1.1s linear}
+.tp-pet.d-worm .tp-bud{animation:tpd-worm 1.3s ease-in-out}
+.tp-pet.d-break .tp-bud{animation:tpd-break 1.5s ease-in-out}
+.tp-pet.d-party .tp-bud{animation:tpd-party 2s ease-in-out,tphue 1s linear 2}
+.tp-spark{position:absolute;left:50%;top:45%;width:9px;height:9px;border-radius:2px;pointer-events:none;animation:tpburst 1.1s ease-out both}
+@keyframes tpblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes tpflapL{to{transform:rotate(-25deg)}}@keyframes tpflapR{to{transform:rotate(25deg)}}
+@keyframes tpd-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}}
+@keyframes tpd-spin{to{transform:rotate(360deg)}}
+@keyframes tpd-squish{0%,100%{transform:scale(1)}25%{transform:scale(1.25,.72)}50%{transform:translateY(-16px) scale(.85,1.2)}75%{transform:scale(1.1,.9)}}
+@keyframes tpd-lean{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes tpwave{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes tpd-shimmy{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-9px) rotate(-4deg)}20%,40%,60%,80%{transform:translateX(9px) rotate(4deg)}}
+@keyframes tpd-moon{0%,100%{transform:translateX(0)}20%{transform:translate(-14px,-3px)}40%{transform:translateX(-28px)}60%{transform:translate(-8px,-3px)}80%{transform:translateX(14px)}}
+@keyframes tpstep{50%{transform:translateY(-4px)}}
+@keyframes tpd-flip{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-36px) rotate(-180deg)}60%{transform:translateY(-36px) rotate(-360deg)}100%{transform:translateY(0) rotate(-360deg)}}
+@keyframes tpd-roof{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-8px)}50%{transform:translateY(2px) scale(1.04,.96)}}
+@keyframes tproof{to{transform:translateY(-14px)}}
+@keyframes tpd-robot{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:translateX(6px) rotate(12deg)}60%{transform:translateY(-8px)}80%{transform:translateX(-6px) rotate(-8deg)}100%{transform:rotate(0)}}
+@keyframes tprob{50%{transform:rotate(45deg)}}
+@keyframes tpd-twirl{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(360deg) scale(.95,1.08)}100%{transform:translateY(0) rotate(720deg)}}
+@keyframes tpd-disco{0%,100%{transform:rotate(0)}25%{transform:translateX(-6px) rotate(-10deg)}50%{transform:translateY(-6px)}75%{transform:translateX(6px) rotate(10deg)}}
+@keyframes tphue{to{filter:hue-rotate(360deg)}}
+@keyframes tppoint{to{transform:translateY(-6px) rotate(-40deg)}}
+@keyframes tpd-tornado{0%{transform:rotate(0)}50%{transform:translateY(-12px) rotate(540deg) scale(.8,1.15)}100%{transform:rotate(1080deg)}}
+@keyframes tpd-rock{0%,100%{transform:rotate(0)}12%,37%,62%,87%{transform:translateY(4px) rotate(-9deg)}25%,50%,75%{transform:translateY(-3px) rotate(7deg)}}
+@keyframes tpd-worm{0%,100%{transform:skewX(0) scaleY(1)}20%{transform:skewX(15deg) scaleY(.85)}40%{transform:skewX(-15deg) scaleY(1.1)}60%{transform:skewX(12deg) scaleY(.88)}80%{transform:skewX(-10deg) scaleY(1.05)}}
+@keyframes tpd-break{0%{transform:rotate(0)}25%{transform:translateY(-24px) rotate(180deg)}50%{transform:translateY(-24px) rotate(180deg) scaleX(-1)}75%{transform:translateY(-24px) rotate(180deg) scaleX(1)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes tpd-party{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-26px) rotate(180deg)}50%{transform:translateY(0) rotate(360deg) scale(1.1,.9)}75%{transform:translateY(-26px) rotate(540deg)}100%{transform:translateY(0) rotate(720deg)}}
+@keyframes tpburst{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(360deg) scale(1);opacity:0}}
+.tp-next{display:flex;align-items:center;gap:10px;text-align:left;background:light-dark(#fff7d6,#2e2710);border-radius:18px;padding:10px 12px;margin-top:12px}
+.tp-next b{display:block;font-size:14px;font-weight:800;line-height:1.25}.tp-next small{font-size:12px}
+.tp-next i{display:block;height:8px;border-radius:5px;background:var(--fill2);margin-top:6px;overflow:hidden}.tp-next i b{height:100%;background:#FFD84D;border-radius:5px}
+.tp-sub{display:flex;justify-content:space-between;margin:14px 4px -4px;font-size:13px;font-weight:800;color:var(--mute)}
+.tp-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tp-moves button{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card);border-radius:18px;padding:10px 6px;text-align:center;font-size:13px;font-weight:800;line-height:1.2;box-shadow:0 3px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-moves button span{display:block;font-size:24px;margin-bottom:2px}
+.tp-moves button[disabled]{opacity:.45;cursor:default}
+.tp-moves small{display:block;font-size:11px;color:var(--mute);font-weight:700;margin-top:2px}
+.tp-closet button{width:78px}.tp-closet button span{display:block;line-height:1.15;min-height:2.3em}
+.tab .kdot{position:absolute;top:5px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:#FF5A47;box-shadow:0 0 0 2px light-dark(#f9f9fb,#161618)}
+.tc-needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tc-need{background:var(--card);border-radius:16px;padding:8px 8px 9px;box-shadow:0 3px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tc-need div{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.tc-need div span{font-size:14px}
+.tc-need i{display:block;height:9px;border-radius:6px;background:var(--fill2);overflow:hidden;margin-top:6px}
+.tc-need i b{display:block;height:100%;border-radius:6px;transition:width .4s}
+.tc-need.low{animation:tcpulse 1.2s ease-in-out infinite}
+@keyframes tcpulse{50%{box-shadow:0 0 0 3px #FF5A47}}
+.tc-room{position:relative;height:min(50vh,370px);min-height:300px;margin-top:12px;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;box-shadow:0 5px 0 rgba(0,0,0,.2);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tc-room.r-play{background:linear-gradient(180deg,#bfe3ff 0 68%,#e3b77e 68%)}
+.tc-room.r-kitchen{background:linear-gradient(180deg,#fff1b8 0 62%,#fafafa 62% 66%,#c98b52 66%)}
+.tc-room.r-bath{background-color:#a8e6ea;background-image:linear-gradient(rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px);background-size:34px 34px;padding-bottom:58px;touch-action:none}
+.tc-room.r-bed{background:linear-gradient(180deg,#c8b8ff 0 66%,#8f6fd8 66%)}
+.tc-room.r-talk{background:linear-gradient(180deg,#ffd6e5 0 68%,#e7a6c2 68%)}
+.tc-room::after{content:'';position:absolute;inset:0;background:rgba(8,10,40,.74);pointer-events:none;z-index:2;opacity:0;transition:opacity .7s}
+.tc-room.dark::after{opacity:1}
+.tc-pet{position:relative;z-index:1}
+.tc-pet .tp-bud{width:180px;height:204px;display:block}
+.tc-pet.no .tp-bud{animation:tcno .5s ease-in-out}
+@keyframes tcno{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tc-bub{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;z-index:4;border-radius:18px;padding:9px 14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.tc-fx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tc-fx>*{position:absolute}
+.tc-win{position:absolute;left:9%;top:16%;width:30%;height:28%;border-radius:12px;border:5px solid #fff;background:linear-gradient(180deg,#7cc4ff,#d9efff);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.tc-win.night{background:linear-gradient(180deg,#1b1f5e,#4a3fa0);display:grid;place-items:center;font-size:30px}
+.tc-rug{position:absolute;left:50%;bottom:6%;width:62%;height:12%;transform:translateX(-50%);border-radius:50%;background:#ff8fb1;opacity:.7}
+.tc-dec{position:absolute;font-size:34px;line-height:1;pointer-events:none}
+.tc-note{animation:tpbob 2s ease-in-out infinite}
+.tc-shower{position:absolute;right:10%;top:6%;font-size:42px;transform:scaleX(-1);pointer-events:none}
+.tc-tub{position:absolute;left:6%;right:6%;bottom:0;height:30%;background:#fff;border-radius:30px 30px 0 0;z-index:2;box-shadow:inset 0 -10px 0 #e3e8f0,0 -3px 0 #d6dde8;pointer-events:none}
+.tc-duck{all:unset;cursor:pointer;position:absolute;left:12%;bottom:18%;z-index:3;font-size:36px;pointer-events:auto;animation:tcfloat 2.4s ease-in-out infinite}
+.tc-duck.hop{animation:tchop .5s ease-out}
+@keyframes tcfloat{50%{transform:translateY(-4px) rotate(-6deg)}}
+@keyframes tchop{40%{transform:translateY(-30px) rotate(-20deg)}}
+.tc-bed{position:absolute;left:50%;bottom:8%;width:80%;height:22%;transform:translateX(-50%);border-radius:18px;background:#fff;box-shadow:inset 0 -14px 0 #ffb6cc}
+.tc-sud{width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.6) 40%,rgba(190,230,255,.35));border:1.5px solid rgba(255,255,255,.95);animation:tppop .2s}
+.tc-sud.pop{transition:transform .3s,opacity .3s;transform:scale(1.6);opacity:0}
+.tc-drop{width:4px;height:18px;border-radius:3px;background:#5ac8fa;animation:tcrain .5s linear 4}
+@keyframes tcrain{to{transform:translateY(420px)}}
+.tc-crumb{width:7px;height:7px;border-radius:2px;animation:tccrumb .7s ease-in forwards}
+@keyframes tccrumb{to{transform:translate(var(--dx),60px) rotate(200deg);opacity:0}}
+.tc-sparkle{font-size:24px;animation:tppop .3s cubic-bezier(.3,1.6,.5,1),tcfade 1s .4s forwards}
+@keyframes tcfade{to{opacity:0}}
+.tc-z{font-weight:900;color:#fff;animation:tcz 2.2s ease-out forwards}
+@keyframes tcz{from{transform:translate(0,0);opacity:0}20%{opacity:1}to{transform:translate(30px,-90px);opacity:0}}
+.tc-brush{font-size:44px;transform:rotate(-30deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.tc-ball{left:0;top:0;font-size:38px}
+.tc-mnote{font-size:28px;animation:tcz 2s ease-out forwards}
+.tc-pop{width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;cursor:pointer;background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.25) 30%,rgba(180,140,255,.18) 70%,rgba(120,220,255,.35));border:2px solid rgba(255,255,255,.9);animation:tcrise 5s linear both}
+.tc-pop.popped{animation:none;transition:transform .2s,opacity .2s;transform:scale(1.5);opacity:0}
+@keyframes tcrise{0%{transform:translate(0,0)}25%{transform:translate(14px,-110px)}50%{transform:translate(-10px,-220px)}75%{transform:translate(12px,-330px)}100%{transform:translate(0,-440px)}}
+.tc-ghost{position:fixed;left:0;top:0;z-index:300;width:56px;height:56px;display:grid;place-items:center;font-size:46px;pointer-events:none}
+.tc-tray{margin-top:12px;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tc-tray p{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--mute);text-align:center}
+.tc-foods{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.tc-food{all:unset;cursor:grab;box-sizing:border-box;aspect-ratio:1;border-radius:14px;background:var(--fill2);display:grid;place-items:center;font-size:24px;touch-action:none;position:relative;-webkit-user-select:none;user-select:none}
+.tc-food[disabled]{cursor:default}.tc-food[disabled]{color:transparent;text-shadow:0 0 0 rgba(128,128,128,.45)}
+.tc-food small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:var(--mute);text-shadow:none}
+.tc-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tc-tool{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:84px;padding:9px 8px;border-radius:16px;background:var(--fill2);font-size:12px;font-weight:800}
+.tc-tool span{font-size:28px;line-height:1}
+.tc-tool[aria-pressed=true]{background:#2f6bff;color:#fff}
+.tc-big{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:16px;border-radius:999px;background:#FFD84D;color:#16181d;font-size:19px;font-weight:800;box-shadow:0 4px 0 #c99a00;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.tc-big.on{background:#FF5A47;color:#fff;box-shadow:0 4px 0 #c23a2a;transform:scale(.97)}
+.tc-rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.tc-rooms button{all:unset;cursor:pointer;box-sizing:border-box;position:relative;text-align:center;padding:8px 2px;border-radius:18px;background:var(--card);font-size:12px;font-weight:800;box-shadow:0 3px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tc-rooms span{display:block;font-size:26px;line-height:1.15}
+.tc-rooms button[aria-pressed=true]{background:#7c3aed;color:#fff;box-shadow:0 3px 0 #5b21b6}
+.tc-rooms i{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#FF5A47;box-shadow:0 0 0 2px var(--card)}
+@media (prefers-reduced-motion:reduce){.tp-pet.dance .tp-bud,.tp-pet.dance g,.tb-eye,.tc-pop,.tc-note,.tc-duck{animation:none!important}}
 </style>
 </head>
 <body>
@@ -889,9 +1028,9 @@ body.tp-lock{overflow:hidden}
  <div class="n-wrap n-mgrid">
   <div>
    <div class="n-mhead"><svg class="n-tappy" viewBox="0 -6 120 136" aria-hidden="true"><ellipse cx="60" cy="126" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><ellipse cx="46" cy="118" rx="11" ry="7" fill="#0046b8"/><ellipse cx="74" cy="118" rx="11" ry="7" fill="#0046b8"/><ellipse cx="13" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(-30 13 46)"/><ellipse cx="107" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(30 107 46)"/><circle cx="60" cy="68" r="49" fill="#fff"/><circle cx="60" cy="68" r="44" fill="#1f74ff"/><path d="M60 24a44 44 0 0 1 44 44H16a44 44 0 0 1 44-44z" fill="#3a8bff" opacity=".55"/><path d="M28 50 Q36 30 58 27" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/><ellipse cx="45" cy="58" rx="10" ry="12.5" fill="#fff"/><ellipse cx="75" cy="58" rx="10" ry="12.5" fill="#fff"/><circle cx="47" cy="61" r="6" fill="#16181d"/><circle cx="77" cy="61" r="6" fill="#16181d"/><circle cx="49" cy="58" r="2.2" fill="#fff"/><circle cx="79" cy="58" r="2.2" fill="#fff"/><ellipse cx="34" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/><ellipse cx="86" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/><path d="M50 79q10 14 20 0z" fill="#16181d"/><path d="M54 85q6 5 12 0" fill="#ff6b8a"/><path d="M52 98 l5 5 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="M60 0 L44 26 L76 26Z" fill="#FFD84D"/><path d="M52 13 L68 13 L72 20 L48 20Z" fill="#FF5A47"/><circle cx="60" cy="1" r="5" fill="#FF5A47"/></svg><h2>Meet <span class="n-pill n-y">Tappy.</span></h2></div>
-   <p class="n-sub">Every kid gets Tappy, a chore buddy who cheers them on. The more chores they finish, the more Tappy grows. Kids tap Tappy and it jumps, giggles and talks back.</p>
+   <p class="n-sub">Every kid gets Tappy, a chore buddy who cheers them on. The more chores they finish, the more Tappy grows. Kids tap Tappy and it busts out a new dance move every time. They can feed it, give it a bath, brush its teeth and tuck it in for a nap.</p>
    <div class="n-mcards">
-    <div><b>Levels and outfits</b><span>Every approved chore gives XP. Tappy levels up and unlocks a party hat, shades, a cape and a crown.</span></div>
+    <div><b>30 levels to unlock</b><span>Every approved chore gives XP. Tappy levels up and unlocks 22 outfits, 9 colors, 17 dance moves and new snacks.</span></div>
     <div><b>Stars for every chore</b><span>Kids earn stars when you approve, then spend them on rewards you choose.</span></div>
     <div><b>Games that win stars</b><span>Each chore earns a game ticket. Wins pay stars, up to a daily limit you set.</span></div>
     <div><b>Streaks and badges</b><span>Daily streaks, badges, a daily bonus and a family goal kids reach together.</span></div>
@@ -1680,7 +1819,7 @@ Object.assign(SH,{
 /* ---------- kid sign-in + kid app ---------- */
 function saveKid(){try{KID?localStorage.setItem('knowd-kid',JSON.stringify(KID)):localStorage.removeItem('knowd-kid')}catch(e){}}
 function loadKidSession(){try{return JSON.parse(localStorage.getItem('knowd-kid')||'null')}catch(e){return null}}
-async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));await tpLoadPlay();if(screen==='kid')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
+async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));await tpLoadPlay();if(screen==='kid'&&KS.tab!=='care')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
 function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v="${to}">${ic('back',22)}Back</button>`,err=`<p class="err" style="text-align:center">${esc(KA.err)}</p>`;
   if(KA.step==='code')return`<div class="auth kidauthw">${back('auth')}<div class="kidhead"><div class="kidmk">${ic('smile',44,2.4)}</div><h1>Hi there!</h1><p>Type your family code. A grown-up can find it in their Tapsolutely app.</p></div>
     <form id="kidcodef" novalidate><input class="codein" id="kc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" value="${esc(KA.code)}" aria-label="Family code">${err}<button class="kbtn" style="margin-top:18px" type="submit">Next ${ic('chev',22,3)}</button></form></div>`;
@@ -1692,15 +1831,15 @@ function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v=
 function vKid(){if(!KD)return vLoading();const k=KD.kid;
   if(!KD.enabled)return`<div class="kapp"><div class="kidhead">${kav(k,84)}<h1>Hi ${esc(k.name)}!</h1><p>Your family's Tapsolutely Family plan is paused right now. Ask a grown-up to turn it back on.</p></div><button class="kbtn g" data-act="kout">Sign out</button></div>`;
   if(!KD._tp){KD._tp=1;setTimeout(tpCheck,350)}
-  if(!['chores','games','rewards','me'].includes(KS.tab))KS.tab='chores';
-  const page={chores:kChores,games:kGames,rewards:kRewards,me:kMe}[KS.tab]();
-  const tabs=[['chores',ic('list2',26,2.3),'Today'],['games',TP_GAMEI,'Games'],['rewards',ic('gift',26,2.3),'Rewards'],['me',ic('smile',26,2.3),'Me']];
+  if(!['chores','games','care','rewards','me'].includes(KS.tab))KS.tab='chores';if(KS.tab!=='care'&&(TC.iv||TC.zz||TC.rec))tcStop();
+  const page={chores:kChores,games:kGames,care:kCare,rewards:kRewards,me:kMe}[KS.tab]();
+  const tabs=[['chores',ic('list2',26,2.3),'Today'],['games',TP_GAMEI,'Games'],['care',TP_HOMEI,TP_NAME],['rewards',ic('gift',26,2.3),'Rewards'],['me',ic('smile',26,2.3),'Me']];
   return`<div class="kapp tpk">${page}</div>
-  <nav class="tabs k4" aria-label="Tabs"><div>${tabs.map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${t[1]}${t[2]}</button>`).join('')}</div></nav>`}
+  <nav class="tabs" aria-label="Tabs"><div>${tabs.map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${t[1]}${t[2]}${t[0]==='care'&&KS.tab!=='care'&&tcLow()?'<span class="kdot"></span>':''}</button>`).join('')}</div></nav>`}
 function kChores(){const k=KD.kid,S=tpStats(),L2=choresToday(k.id,KD.chores.map(c=>({...c,kid_id:k.id})),KD.subs).map(c=>[c,choreState(c,KD.subs)]),done=L2.filter(x=>x[1].k==='done').length,sent=L2.filter(x=>x[1].k!=='todo'&&x[1].k!=='redo').length,ord={redo:0,todo:1,wait:2,done:3};L2.sort((a,b)=>ord[a[1].k]-ord[b[1].k]);
   const left=L2.filter(x=>x[1].k==='todo'||x[1].k==='redo').length;
-  const msg=!L2.length?`No missions today, ${k.name}. Tap me!`:left===0?(done===L2.length?`Every mission done. You rock, ${k.name}!`:'All sent! Your grown-ups are checking.'):`Hi ${k.name}! ${left} mission${left>1?'s':''} left. Let's go!`;
-  const lab={todo:'Go',wait:'Checking',done:'Done',redo:'Try again'};
+  let msg=!L2.length?`No missions today, ${k.name}. Tap me!`:left===0?(done===L2.length?`Every mission done. You rock, ${k.name}!`:'All sent! Your grown-ups are checking.'):`Hi ${k.name}! ${left} mission${left>1?'s':''} left. Let's go!`;
+  const lab={todo:'Go',wait:'Checking',done:'Done',redo:'Try again'},need=tcLowest();if((left===0||!L2.length)&&need[1]<30)msg={food:'I\'m hungry! Feed me in my home.',clean:'I need a bath! Can you help?',energy:'Yawn... can I take a nap?',fun:'I\'m bored! Come play with me!'}[need[0]];
   return`<section class="tp-hero"><button class="tp-pet" data-act="kpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy(left===0&&L2.length?'wow':'happy',S.outfit)}</button><div class="g"><div class="tp-bub" id="tpbub">${esc(msg)}</div><div class="tp-lvl"><span>Level ${S.level}</span><i><b style="width:${S.xp}%"></b></i></div><small>${S.xp} / 100 XP</small></div></section>
   <div class="tp-stats"><div>${TP_FLAME}<span><b>${S.streak}</b><small>${S.streak===1?'day':'days'} in a row</small></span></div><div><span class="tp-st">${starI(26)}</span><span><b>${k.stars}</b><small>stars</small></span></div><div>${tpRing(L2.length?sent/L2.length:0)}<span><b>${sent}/${L2.length}</b><small>today</small></span></div></div>
   <div class="tp-sec"><h2>Today's missions</h2><span>1 sent = 1 game ticket</span></div>
@@ -1720,9 +1859,15 @@ function kRewards(){const k=KD.kid,S=tpStats(),sorted=[...KD.rewards].sort((a,b)
   ${goal?`<div class="tp-save"><span class="g"><b>${k.stars>=goal.cost?'You can get':'Saving for'} ${esc(goal.name)}</b><i><b style="width:${Math.min(100,k.stars/goal.cost*100)}%"></b></i><small>${Math.min(k.stars,goal.cost)} of ${goal.cost} stars${k.stars<goal.cost?' · '+(goal.cost-k.stars)+' to go':''}</small></span><span class="mini">${tpBuddy('happy',S.outfit)}</span></div>`:''}
   <div class="tp-sec"><h2>Rewards</h2><span>Your grown-ups pick these</span></div>
   <div class="tp-rg">${KD.rewards.map(r=>{const p=KD.reqs.find(x=>x.reward_id===r.id&&x.status==='pending'),can=k.stars>=r.cost;return`<div class="tp-rc">${ktile(r.icon,'#ff9500','',22)}<b>${esc(r.name)}</b><span class="starp">${starI(13)}${r.cost}</span>${p?'<span class="kst wait">Asked!</span>':can?`<button class="sb p" data-act="kask" data-id="${esc(r.id)}">Ask for it</button>`:`<span class="kst" style="background:var(--fill2);color:var(--mute)">${r.cost-k.stars} more</span>`}</div>`}).join('')||'<div class="empty" style="grid-column:1/-1">No rewards yet. Ask a grown-up to add some!</div>'}</div>`}
-function kMe(){const k=KD.kid,S=tpStats(),ch=id=>KD.chores.find(c=>c.id===id),wk=tpWeek();
-  return`<section class="tp-me"><button class="tp-pet big" data-act="kpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy('happy',S.outfit)}</button><div class="tp-bub" id="tpbub" style="display:inline-block">Tap me, ${esc(k.name)}!</div><h2>${esc(k.name)}'s ${esc(TP_NAME)}</h2><small>Level ${S.level} · ${S.xp} / 100 XP to level ${S.level+1}</small>
-  <div class="tp-closet" role="group" aria-label="Outfits">${TP_OUTFITS.map(([o,n,l])=>{const lock=S.level<l;return`<button data-act="koutfit" data-v="${o}" aria-pressed="${S.outfit===o}" ${lock?'disabled':''}>${tpBuddy('happy',o)}<span>${lock?'Level '+l:n}</span></button>`}).join('')}</div></section>
+function kMe(){const k=KD.kid,S=tpStats(),ch=id=>KD.chores.find(c=>c.id===id),wk=tpWeek(),nx=tpNext(S.level),toGo=nx?(nx.lv-S.level)*100-S.xp:0,ownO=TP_OUTFITS.filter(o=>o[2]<=S.level).length,ownS=TP_SKINS.filter(o=>o[2]<=S.level).length;
+  return`<section class="tp-me"><button class="tp-pet big" id="mepet" data-act="kpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy('happy',S.outfit)}</button><div class="tp-bub" id="tpbub" style="display:inline-block">Tap me, ${esc(k.name)}! I know ${plural(S.dances.length,'dance')}.</div><h2>${esc(k.name)}'s ${esc(TP_NAME)}</h2><small>Level ${S.level} ${esc(tpTitle(S.level))} · ${S.xp} / 100 XP to level ${S.level+1}</small>
+  ${nx?`<div class="tp-next"><span style="font-size:28px">🎁</span><span class="g"><b>Level ${nx.lv} unlocks ${esc(tpList(nx.names))}</b><small>${toGo} XP to go</small><i><b style="width:${Math.max(4,100-toGo/((nx.lv-S.level)*100)*100)}%"></b></i></span></div>`:`<div class="tp-next"><span style="font-size:28px">🏆</span><span class="g"><b>${esc(TP_NAME)} has everything!</b><small>You unlocked it all. Legend!</small></span></div>`}
+  <div class="tp-sub"><span>Outfits</span><span>${ownO} of ${TP_OUTFITS.length}</span></div>
+  <div class="tp-closet" role="group" aria-label="Outfits">${TP_OUTFITS.map(([o,n,l])=>{const lock=S.level<l;return`<button data-act="koutfit" data-v="${o}" aria-pressed="${S.outfit===o}" ${lock?'disabled':''}>${tpBuddy('happy',o)}<span>${lock?'Level '+l:n}</span></button>`}).join('')}</div>
+  <div class="tp-sub"><span>Colors</span><span>${ownS} of ${TP_SKINS.length}</span></div>
+  <div class="tp-closet" role="group" aria-label="Colors">${TP_SKINS.map(([s,n,l])=>{const lock=S.level<l;return`<button data-act="kskin" data-v="${s}" aria-pressed="${S.skin===s}" ${lock?'disabled':''}>${tpBuddy('happy',S.outfit,{skin:s})}<span>${lock?'Level '+l:n}</span></button>`}).join('')}</div></section>
+  <div class="tp-sec"><h2>Dance moves</h2><span>${S.dances.length} of ${TP_DANCES.length}</span></div>
+  <div class="tp-moves">${TP_DANCES.map(d=>{const lock=S.level<d[2];return`<button data-act="kdance" data-v="${d[0]}" ${lock?'disabled':''}><span>${lock?'🔒':d[5]}</span>${esc(d[1])}<small>${lock?'Level '+d[2]:'Tap to watch'}</small></button>`}).join('')}</div>
   <div class="tp-sec"><h2>This week</h2><span>${plural(S.streak,'day')} in a row</span></div>
   <div class="tp-week">${wk.map(d=>`<div>${d.l}<i class="${d.on?'on':''}">${d.on?TP_FLAME:''}</i></div>`).join('')}</div>
   <div class="tp-sec"><h2>Badges</h2><span>${S.badges.filter(b=>b.got).length} of ${S.badges.length}</span></div>
@@ -1817,7 +1962,16 @@ const TP_TICKET='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="tr
 const TP_GAMEI='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.3l-1 3.6a2.5 2.5 0 0 1-4.3 1L14.5 16h-5l-2 1.9a2.5 2.5 0 0 1-4.3-1l-1-3.6A5 5 0 0 1 7 7z"/><path d="M8 10.5v3M6.5 12h3"/></svg>';
 const TP_SOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2h8v9.2l3.2 3.2a3.6 3.6 0 0 1-5.1 5.1L8.6 14A2 2 0 0 1 8 12.6z"/><rect x="8" y="2" width="8" height="3" fill="#fff" opacity=".5"/></svg>';
 const TP_CRUMBS='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="14" r="3"/><circle cx="14" cy="10" r="2.4"/><circle cx="16" cy="17" r="3.2"/><circle cx="9" cy="7" r="1.6"/><circle cx="19" cy="8" r="1.4"/></g></svg>';
-const TP_OUTFITS=[['none','None',1],['hat','Party hat',2],['shades','Shades',3],['cape','Cape',5],['crown','Crown',7]];
+const TP_OUTFITS=[['none','None',1],['hat','Party hat',2],['shades','Shades',3],['bow','Bow tie',4],['cape','Cape',5],['phones','Headphones',6],['crown','Crown',7],['chef','Chef hat',8],['cowboy','Cowboy hat',9],['wizard','Wizard hat',10],['pirate','Pirate hat',12],['flowers','Flower crown',13],['ninja','Ninja band',16],['mask','Hero mask',17],['unicorn','Unicorn horn',19],['tophat','Top hat',21],['viking','Viking helmet',22],['beanie','Beanie',23],['bunny','Bunny ears',24],['astro','Space helmet',26],['stars','Star glasses',27],['halo','Halo',28],['bee','Bee antennae',29]];
+const TP_SKINS=[['blue','Blue',1,'#1f74ff','#3a8bff','#0a5ee6','#0046b8'],['mint','Mint',5,'#16b386','#45d3a8','#0f9670','#0b7356'],['purple','Grape',9,'#7c5cff','#9d86ff','#5f3fe0','#4a2fc0'],['pink','Bubblegum',11,'#ff4f9a','#ff7fb6','#e2357f','#b8235f'],['orange','Tangerine',14,'#ff8a1f','#ffa851','#e36f00','#b85800'],['red','Cherry',18,'#f2384a','#ff6b78','#d11f33','#a3172a'],['gold','Golden',20,'url(#tpgold)','#fff0a8','#e0a000','#b07d00'],['galaxy','Galaxy',25,'url(#tpgal)','#4b37a8','#4a35a0','#1a1040'],['rainbow','Rainbow',30,'url(#tprain)','#ffffff','#7c5cff','#0a5ee6']];
+const TP_DANCES=[['jump','Jump',1,'Boing!',650,'🦘'],['wiggle','Wiggle',1,'Wiggle wiggle!',900,'〰️'],['spin','Spin',1,'Wheee!',800,'🌀'],['squish','Squish',1,'Squishy!',800,'🍮'],['wave','Wave',1,'Hiii!',1000,'👋'],['shimmy','Shimmy',3,'Shimmy time!',1000,'✨'],['moon','Moonwalk',4,'Smooth moves!',1400,'🌙'],['flip','Backflip',6,'Backflip!',900,'🤸'],['roof','Raise the roof',8,'Raise the roof!',1100,'🙌'],['robot','Robot',10,'Beep boop!',1300,'🤖'],['twirl','Twirl',12,'Ballerina twirl!',1100,'🩰'],['disco','Disco',15,'Disco fever!',1400,'🪩'],['tornado','Tornado',18,'Tornado spin!',1200,'🌪️'],['rock','Rock on',20,'Rock on!',1100,'🎸'],['worm','The worm',22,'Wormy wiggles!',1300,'🐛'],['break','Breakdance',25,'Breakdance!',1500,'🕺'],['party','Party mode',30,'PARTY TIME!',2000,'🎉']];
+const TP_FOODS=[['apple','🍎','Apple',1,1],['banana','🍌','Banana',1,1],['carrot','🥕','Carrot',1,1],['broccoli','🥦','Broccoli',1,1],['pizza','🍕','Pizza',1,0],['cookie','🍪','Cookie',1,0],['melon','🍉','Watermelon',4,1],['icecream','🍦','Ice cream',4,0],['sushi','🍣','Sushi',8,1],['taco','🌮','Taco',8,0],['berries','🍓','Strawberries',11,1],['pancakes','🥞','Pancakes',11,0],['corn','🌽','Corn',16,1],['donut','🍩','Donut',16,0],['avocado','🥑','Avocado',20,1],['cupcake','🧁','Cupcake',20,0]];
+const TP_TITLES=[[30,'Legend'],[25,'Champion'],[20,'Hero'],[15,'Superstar'],[10,'Star'],[6,'Pro'],[3,'Helper'],[1,'Rookie']];
+const tpTitle=l=>TP_TITLES.find(t=>l>=t[0])[1];
+const tpList=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function tpUnlockText(U){if(U.length<=3)return tpList(U.map(x=>x.n));const c={outfit:0,skin:0,dance:0,food:0};U.forEach(x=>c[x.k]++);return tpList([[c.outfit,'outfit'],[c.skin,'color'],[c.dance,'dance move'],[c.food,'snack']].filter(x=>x[0]).map(x=>plural(x[0],'new '+x[1])))}
+function tpUnlocks(a,b){const w=(x,l)=>x>a&&x<=b;return[...TP_OUTFITS.filter(o=>w(o[2])).map(o=>({k:'outfit',id:o[0],n:'the '+o[1].toLowerCase()})),...TP_SKINS.filter(o=>w(o[2])).map(o=>({k:'skin',id:o[0],n:o[1].toLowerCase()+' color'})),...TP_DANCES.filter(o=>w(o[2])).map(o=>({k:'dance',id:o[0],n:'the '+o[1]+' dance'})),...TP_FOODS.filter(o=>w(o[3])).map(o=>({k:'food',id:o[0],n:o[2].toLowerCase()}))]}
+function tpNext(l){const all=[...TP_OUTFITS.map(o=>[o[2],o[1]]),...TP_SKINS.map(o=>[o[2],o[1]+' color']),...TP_DANCES.map(o=>[o[2],o[1]+' dance']),...TP_FOODS.map(o=>[o[3],o[2]])].filter(x=>x[0]>l);if(!all.length)return null;const lv=Math.min(...all.map(x=>x[0]));return{lv,names:all.filter(x=>x[0]===lv).map(x=>x[1])}}
 const TP_GAMES=[{id:'catch',t:'Star Catch',d:'Slide '+TP_NAME+' to catch falling stars. Dodge the stinky socks!',goal:'Score 12 to win',c:'linear-gradient(150deg,#2D86FF,#0050D0)'},{id:'match',t:'Sticker Match',d:'Flip the cards and find every chore pair.',goal:'Finish in 16 moves to win',c:'linear-gradient(150deg,#8f75ff,#5b3fd6)'},{id:'tidy',t:'Tidy Up!',d:'Messes pop up all over the room. Tap them fast!',goal:'Clean 12 messes to win',c:'linear-gradient(150deg,#ff8a5c,#FF5A47)'}];
 const tpDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const TP_TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}})();
@@ -1831,28 +1985,71 @@ function tpTeamHtml(){const T=KD.play&&KD.play.team;if(!T)return'';const tot=T.k
 async function tpBonus(){const P=KD&&KD.play;if(!P||!P.bonus||P.bonus_today||document.querySelector('.tp-party,.tp-game'))return;const D=tpDailyChores();if(!D.length||!D.every(x=>x.done))return;
   try{const r=await q(sb.rpc('kid_claim_bonus',{p_token:KID.token,p_tz:TP_TZ}));if(r&&r.ok){P.bonus_today=true;KD.kid.stars+=r.stars;tpParty({title:'Daily bonus!',gains:['+'+r.stars+' ★'],text:'Every daily mission done today. You are on fire!',btn:'Yay!'});tpLoadPlay()}else if(r&&r.already){P.bonus_today=true;render()}}catch(e){}}
 function tpKey(k){return'tap-kid-'+(KD&&KD.kid?KD.kid.id:'x')+'-'+k}
-function tpGet(k,d){try{const v=localStorage.getItem(tpKey(k));return v==null?d:JSON.parse(v)}catch(e){return d}}
-function tpSet(k,v){try{localStorage.setItem(tpKey(k),JSON.stringify(v))}catch(e){}}
+const TPMEM={};
+function tpGet(k,d){const key=tpKey(k);try{const v=localStorage.getItem(key);if(v!=null)return JSON.parse(v)}catch(e){}return key in TPMEM?TPMEM[key]:d}
+function tpSet(k,v){const key=tpKey(k);TPMEM[key]=v;try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
 function tpDays(){return new Set((KD.subs||[]).map(s=>sod(Date.parse(s.created_at))))}
 function tpStats(){const subs=KD.subs||[],ap=subs.filter(s=>s.status==='approved'),days=tpDays();
   const P=KD.play,xpAll=ap.length*10+(P?(+P.game_xp||0):(+tpGet('gxp',0)||0)),level=1+Math.floor(xpAll/100),xp=xpAll%100;
   let cur=sod(Date.now()),streak=0;if(!days.has(cur))cur=shiftDay(cur,-1);while(days.has(cur)){streak++;cur=shiftDay(cur,-1)}
   const today=sod(Date.now()),sent=subs.filter(s=>Date.parse(s.created_at)>=today).length,played=P?(+P.games_today||0):(+tpGet('g-'+tpDay(),0)||0),tickets=Math.max(0,sent-played);
-  let outfit=P&&P.outfit&&P.outfit!=='none'?P.outfit:tpGet('outfit','none');const of=TP_OUTFITS.find(o=>o[0]===outfit);if(!of||of[2]>level)outfit='none';
+  let outfit=P&&P.outfit&&P.outfit!=='none'?P.outfit:tpGet('outfit','none');const of=TP_OUTFITS.find(o=>o[0]===outfit);if(!of||of[2]>level)outfit='none';let skin=tpGet('skin','blue');const sk=TP_SKINS.find(o=>o[0]===skin);if(!sk||sk[2]>level)skin='blue';TP_SKIN=skin;
   const early=subs.some(s=>new Date(s.created_at).getHours()<8),had=tpGet('badges',[]);
   const badges=[['First star','Get a chore approved',ap.length>=1,'#FFC23D'],['Early bird','Send one before 8 AM',early,'#FF9F1C'],['3-day streak','3 days in a row',streak>=3,'#FF7A1A'],['Helper','10 chores approved',ap.length>=10,'#7C5CFF'],['Week warrior','7 days in a row',streak>=7,'#0A6CFF'],['Super helper','25 chores approved',ap.length>=25,'#1FB65A']].map(([n,d,g,c])=>({n,d,c,got:g||had.includes(n)}));
   const now=badges.filter(b=>b.got).map(b=>b.n);if(now.length>had.length)tpSet('badges',now);
-  return{level,xp,streak,tickets,outfit,badges,gstars:P?(+P.game_stars_today||0):0,limit:P?(+P.limit||0):null}}
+  return{level,xp,streak,tickets,outfit,skin,dances:TP_DANCES.filter(d=>d[2]<=level),badges,gstars:P?(+P.game_stars_today||0):0,limit:P?(+P.limit||0):null}}
 function tpWeek(){const days=tpDays(),st=sow();return['M','T','W','T','F','S','S'].map((l,i)=>({l,on:days.has(shiftDay(st,i))}))}
 function tpRing(p){return`<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--fill2)" stroke-width="6"/><circle cx="18" cy="18" r="14" fill="none" stroke="#1FB65A" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(88*p).toFixed(1)} 88" transform="rotate(-90 18 18)"/></svg>`}
-function tpBuddy(mood,outfit){
-  const eyes='<ellipse cx="45" cy="58" rx="10" ry="12.5" fill="#fff"/><ellipse cx="75" cy="58" rx="10" ry="12.5" fill="#fff"/><circle cx="47" cy="61" r="6" fill="#16181d"/><circle cx="77" cy="61" r="6" fill="#16181d"/><circle cx="49" cy="58" r="2.2" fill="#fff"/><circle cx="79" cy="58" r="2.2" fill="#fff"/>';
-  const mouth=mood==='wow'?'<path d="M50 79q10 14 20 0z" fill="#16181d"/><path d="M54 85q6 5 12 0" fill="#ff6b8a"/>':'<path d="M50 79q10 9 20 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
-  const arms=mood==='wow'?'<ellipse cx="13" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(-30 13 46)"/><ellipse cx="107" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(30 107 46)"/>':'<ellipse cx="14" cy="80" rx="7" ry="12" fill="#0a5ee6" transform="rotate(25 14 80)"/><ellipse cx="106" cy="80" rx="7" ry="12" fill="#0a5ee6" transform="rotate(-25 106 80)"/>';
-  const cape=outfit==='cape'?'<path d="M28 52 Q60 40 92 52 L104 118 Q60 128 16 118Z" fill="#FF5A47"/>':'';
-  const top=outfit==='hat'?'<path d="M60 0 L44 26 L76 26Z" fill="#FFD84D"/><path d="M52 13 L68 13 L72 20 L48 20Z" fill="#FF5A47"/><circle cx="60" cy="1" r="5" fill="#FF5A47"/>':outfit==='crown'?'<path d="M40 27 L42 6 L52 17 L60 2 L68 17 L78 6 L80 27Z" fill="#FFD84D" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="16" r="3" fill="#FF5A47"/>':'';
-  const shades=outfit==='shades'?'<rect x="32" y="50" width="25" height="17" rx="6" fill="#16181d"/><rect x="63" y="50" width="25" height="17" rx="6" fill="#16181d"/><path d="M57 56h6" stroke="#16181d" stroke-width="3"/>':'';
-  return`<svg viewBox="0 -6 120 136" class="tp-bud" aria-hidden="true">${cape}<ellipse cx="60" cy="126" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><ellipse cx="46" cy="118" rx="11" ry="7" fill="#0046b8"/><ellipse cx="74" cy="118" rx="11" ry="7" fill="#0046b8"/>${arms}<circle cx="60" cy="68" r="49" fill="#fff"/><circle cx="60" cy="68" r="44" fill="#1f74ff"/><path d="M60 24a44 44 0 0 1 44 44H16a44 44 0 0 1 44-44z" fill="#3a8bff" opacity=".55"/><path d="M28 50 Q36 30 58 27" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>${eyes}${shades}<ellipse cx="34" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/><ellipse cx="86" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/>${mouth}<path d="M52 98 l5 5 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${top}</svg>`}
+let TP_SKIN='blue';
+function tpDefs(){if(document.getElementById('tpdefs'))return;const d=document.createElement('div');d.id='tpdefs';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML='<svg width="0" height="0"><defs><linearGradient id="tpgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f0a000"/></linearGradient><radialGradient id="tpgal" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5b3fd6"/><stop offset=".6" stop-color="#2a1b6e"/><stop offset="1" stop-color="#140c3a"/></radialGradient><linearGradient id="tprain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a47"/><stop offset=".25" stop-color="#ffb800"/><stop offset=".5" stop-color="#1FB65A"/><stop offset=".75" stop-color="#1f74ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs></svg>';document.body.appendChild(d)}
+const TP_FLOWER=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/><circle cx="${x}" cy="${y}" r="2.6" fill="#FFD84D"/>`;
+const TP_STAR2=(x,y)=>`<g transform="translate(${x-14} ${y-14}) scale(1.17)" fill="#FFD84D" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round">${TP_STARPATH}</g>`;
+const TP_WEAR={
+  hat:{top:'<path d="M60 0 L44 26 L76 26Z" fill="#FFD84D"/><path d="M52 13 L68 13 L72 20 L48 20Z" fill="#FF5A47"/><circle cx="60" cy="1" r="5" fill="#FF5A47"/>'},
+  shades:{over:'<rect x="32" y="50" width="25" height="17" rx="6" fill="#16181d"/><rect x="63" y="50" width="25" height="17" rx="6" fill="#16181d"/><path d="M57 56h6" stroke="#16181d" stroke-width="3"/>'},
+  bow:{top:'<path d="M60 107 L45 99 L45 115Z M60 107 L75 99 L75 115Z" fill="#FF5A47" stroke="#c8102e" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="107" r="4.5" fill="#c8102e"/>'},
+  cape:{back:'<path d="M28 52 Q60 40 92 52 L104 118 Q60 128 16 118Z" fill="#FF5A47"/>'},
+  phones:{top:'<path d="M15 64 Q14 10 60 10 Q106 10 105 64" stroke="#16181d" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="4" y="50" width="17" height="28" rx="8" fill="#FF5A47" stroke="#16181d" stroke-width="2.5"/><rect x="99" y="50" width="17" height="28" rx="8" fill="#FF5A47" stroke="#16181d" stroke-width="2.5"/>'},
+  crown:{top:'<path d="M40 27 L42 6 L52 17 L60 2 L68 17 L78 6 L80 27Z" fill="#FFD84D" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="16" r="3" fill="#FF5A47"/>'},
+  chef:{top:'<path d="M40 28 Q28 8 44 8 Q48 -4 60 2 Q72 -4 76 8 Q92 8 80 28Z" fill="#fff" stroke="#d3d7e0" stroke-width="2" stroke-linejoin="round"/><rect x="40" y="22" width="40" height="10" rx="3" fill="#fff" stroke="#d3d7e0" stroke-width="2"/>'},
+  cowboy:{top:'<path d="M42 25 Q40 2 52 4 Q60 10 68 4 Q80 2 78 25Z" fill="#b87333"/><rect x="42" y="17" width="36" height="5" fill="#6b3a12"/><ellipse cx="60" cy="25" rx="42" ry="7" fill="#a0612b"/>'},
+  wizard:{top:'<path d="M36 28 L64 -6 L86 28Z" fill="#6a3fd6"/><ellipse cx="61" cy="28" rx="31" ry="6" fill="#5230b0"/><g fill="#FFD84D"><circle cx="58" cy="15" r="2.6"/><circle cx="70" cy="21" r="2"/><circle cx="62" cy="4" r="1.8"/><circle cx="49" cy="23" r="1.6"/></g>'},
+  pirate:{over:'<ellipse cx="45" cy="58" rx="12.5" ry="13.5" fill="#16181d"/><path d="M30 44 L92 52" stroke="#16181d" stroke-width="2.5"/>',top:'<path d="M18 30 Q60 -8 102 30 Q60 20 18 30Z" fill="#16181d"/><circle cx="60" cy="16" r="5" fill="#fff"/><path d="M56 21h8" stroke="#fff" stroke-width="2"/>'},
+  flowers:{top:'<path d="M26 38 Q60 12 94 38" stroke="#1FB65A" stroke-width="4" fill="none"/>'+TP_FLOWER(28,36,'#ff5a8a')+TP_FLOWER(42,25,'#7c5cff')+TP_FLOWER(60,20,'#FF5A47')+TP_FLOWER(78,25,'#ff9f1c')+TP_FLOWER(92,36,'#ff5a8a')},
+  ninja:{under:'<path d="M18 42 Q60 26 102 42 L103 51 Q60 36 17 51Z" fill="#FF3B30"/>',top:'<path d="M100 44 Q112 36 118 40 Q110 44 104 48Z M101 48 Q114 52 117 60 Q107 56 100 52Z" fill="#FF3B30"/>'},
+  mask:{under:'<path d="M24 50 Q60 38 96 50 Q98 64 86 70 Q74 72 60 64 Q46 72 34 70 Q22 64 24 50Z" fill="#16181d"/>'},
+  unicorn:{top:'<path d="M53 26 L60 -6 L67 26Z" fill="#ffe27a" stroke="#e0a800" stroke-width="1.6" stroke-linejoin="round"/><path d="M55 18 L65 14 M56.5 10 L63.5 7" stroke="#e0a800" stroke-width="1.6"/><path d="M30 32 L32 14 L44 26Z M90 32 L88 14 L76 26Z" fill="#fff" stroke="#e3e6ee" stroke-width="1.5"/><path d="M33 28 L34 19 L40 25Z M87 28 L86 19 L80 25Z" fill="#ffb6cc"/>'},
+  tophat:{top:'<rect x="44" y="-4" width="32" height="28" rx="3" fill="#16181d"/><rect x="44" y="13" width="32" height="5" fill="#FF5A47"/><ellipse cx="60" cy="25" rx="28" ry="5" fill="#16181d"/>'},
+  viking:{top:'<path d="M26 30 Q8 24 10 2 Q18 20 32 22Z M94 30 Q112 24 110 2 Q102 20 88 22Z" fill="#fff6dc" stroke="#d9c79a" stroke-width="1.5"/><path d="M24 36 Q60 -2 96 36Z" fill="#9aa3b2"/><rect x="22" y="31" width="76" height="8" rx="4" fill="#7a8394"/><circle cx="34" cy="35" r="1.8" fill="#c9ced8"/><circle cx="60" cy="35" r="1.8" fill="#c9ced8"/><circle cx="86" cy="35" r="1.8" fill="#c9ced8"/>'},
+  beanie:{top:'<path d="M22 36 Q22 6 60 6 Q98 6 98 36Z" fill="#1FB65A"/><path d="M36 12 v22 M48 8 v26 M60 7 v27 M72 8 v26 M84 12 v22" stroke="#17994b" stroke-width="2"/><rect x="20" y="30" width="80" height="11" rx="5.5" fill="#17994b"/><circle cx="60" cy="4" r="8" fill="#FFD84D"/>'},
+  bunny:{top:'<g transform="rotate(-12 44 8)"><ellipse cx="44" cy="6" rx="9" ry="21" fill="#fff" stroke="#e3e6ee" stroke-width="2"/><ellipse cx="44" cy="8" rx="4.5" ry="14" fill="#ffb6cc"/></g><g transform="rotate(12 76 8)"><ellipse cx="76" cy="6" rx="9" ry="21" fill="#fff" stroke="#e3e6ee" stroke-width="2"/><ellipse cx="76" cy="8" rx="4.5" ry="14" fill="#ffb6cc"/></g>'},
+  astro:{front:'<circle cx="60" cy="66" r="57" fill="rgba(190,225,255,.22)" stroke="#e6eef8" stroke-width="5"/><path d="M24 44 Q34 20 58 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/><path d="M60 9 V-2" stroke="#c9d3e0" stroke-width="3"/><circle cx="60" cy="-3" r="4" fill="#FF5A47"/>'},
+  stars:{over:TP_STAR2(45,59)+TP_STAR2(75,59)+'<path d="M56 56h8" stroke="#e0a800" stroke-width="3"/>'},
+  halo:{top:'<ellipse cx="60" cy="6" rx="23" ry="6.5" fill="none" stroke="#FFD84D" stroke-width="5"/><ellipse cx="60" cy="6" rx="23" ry="6.5" fill="none" stroke="#fff6c4" stroke-width="1.5"/>'},
+  bee:{top:'<path d="M48 26 Q42 8 32 4 M72 26 Q78 8 88 4" stroke="#16181d" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="32" cy="4" r="5.5" fill="#FFD84D" stroke="#16181d" stroke-width="2"/><circle cx="88" cy="4" r="5.5" fill="#FFD84D" stroke="#16181d" stroke-width="2"/>'}
+};
+const TP_DIRT=[[36,94,7,5],[84,93,6,4.5],[72,34,6,4],[27,66,5,6],[93,70,5,6]];
+function tpFace(mood){
+  const E='<g class="tb-eye"><ellipse cx="45" cy="58" rx="10" ry="12.5" fill="#fff"/><ellipse cx="75" cy="58" rx="10" ry="12.5" fill="#fff"/><circle cx="47" cy="61" r="6" fill="#16181d"/><circle cx="77" cy="61" r="6" fill="#16181d"/><circle cx="49" cy="58" r="2.2" fill="#fff"/><circle cx="79" cy="58" r="2.2" fill="#fff"/></g>';
+  const shut='<path d="M36 60q9 7 18 0M66 60q9 7 18 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  const joy='<path d="M37 63q8-10 16 0M67 63q8-10 16 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  const eyes=mood==='sleep'?shut:(mood==='chew'||mood==='love'||mood==='joy')?joy:E;
+  const brow=mood==='sad'?'<path d="M35 47l14-5M85 47l-14-5" stroke="#16181d" stroke-width="3.2" stroke-linecap="round"/>':mood==='listen'?'<path d="M36 41q9-6 17 0M67 41q8-6 17 0" stroke="#16181d" stroke-width="3" fill="none" stroke-linecap="round"/>':'';
+  const smile='<path d="M50 79q10 9 20 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>',big='<path d="M50 79q10 14 20 0z" fill="#16181d"/><path d="M54 85q6 5 12 0" fill="#ff6b8a"/>';
+  const M={happy:smile,joy:smile,wow:big,love:big,
+    sad:'<path d="M50 86q10-9 20 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+    sleep:'<ellipse cx="60" cy="83" rx="4" ry="3.5" fill="#16181d"/>',
+    listen:'<ellipse cx="60" cy="83" rx="5" ry="6" fill="#16181d"/>',
+    open:'<ellipse cx="60" cy="84" rx="13" ry="11" fill="#16181d"/><path d="M50 90q10 6 20 0" fill="#ff6b8a"/>',
+    chew:'<path d="M48 82q6-5 12 0q6 5 12 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+    teeth:'<path d="M42 77q18 28 36 0z" fill="#16181d"/><path d="M43 78h34l-2.5 7h-29z" fill="#fff"/><path d="M51.5 78v7M60 78v7M68.5 78v7" stroke="#d3d7e0" stroke-width="1.3"/><path d="M53 93q7 4 14 0" fill="#ff6b8a"/>'};
+  return{eyes:brow+eyes,mouth:M[mood]||smile,up:mood==='wow'||mood==='love'}}
+function tpBuddy(mood,outfit,o){o=o||{};tpDefs();const sk=TP_SKINS.find(s=>s[0]===(o.skin||TP_SKIN))||TP_SKINS[0],bc=sk[3],hc=sk[4],ac=sk[5],fc=sk[6],F=tpFace(mood),W=TP_WEAR[outfit]||{};
+  const arms=F.up?`<g class="tb-al"><ellipse cx="13" cy="46" rx="7" ry="13" fill="${ac}" transform="rotate(-30 13 46)"/></g><g class="tb-ar"><ellipse cx="107" cy="46" rx="7" ry="13" fill="${ac}" transform="rotate(30 107 46)"/></g>`:`<g class="tb-al"><ellipse cx="14" cy="80" rx="7" ry="12" fill="${ac}" transform="rotate(25 14 80)"/></g><g class="tb-ar"><ellipse cx="106" cy="80" rx="7" ry="12" fill="${ac}" transform="rotate(-25 106 80)"/></g>`;
+  const gal=sk[0]==='galaxy'?'<g fill="#fff"><circle cx="40" cy="38" r="1.4"/><circle cx="88" cy="50" r="1.1"/><circle cx="28" cy="86" r="1.2"/><circle cx="92" cy="90" r="1.5"/><circle cx="64" cy="106" r="1"/><circle cx="78" cy="30" r="1.3"/><circle cx="24" cy="58" r="1"/></g>':'';
+  const dirt=o.dirt?TP_DIRT.slice(0,o.dirt).map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#8a5a2b" opacity=".55"/><circle cx="${x+a}" cy="${y-b}" r="1.8" fill="#8a5a2b" opacity=".5"/>`).join(''):'';
+  return`<svg viewBox="0 -6 120 136" class="tp-bud" aria-hidden="true">${W.back||''}<ellipse cx="60" cy="126" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><g class="tb-ft"><ellipse cx="46" cy="118" rx="11" ry="7" fill="${fc}"/><ellipse cx="74" cy="118" rx="11" ry="7" fill="${fc}"/></g>${arms}<circle cx="60" cy="68" r="49" fill="#fff"/><circle cx="60" cy="68" r="44" fill="${bc}"/><path d="M60 24a44 44 0 0 1 44 44H16a44 44 0 0 1 44-44z" fill="${hc}" opacity="${sk[0]==='rainbow'?'.25':'.55'}"/>${gal}<path d="M28 50 Q36 30 58 27" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>${W.under||''}${F.eyes}${W.over||''}<ellipse cx="34" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/><ellipse cx="86" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/>${F.mouth}<path d="M52 98 l5 5 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${dirt}${W.top||''}${W.front||''}</svg>`}
 function tpGameArt(id){if(id==='catch')return tpBuddy('wow',tpStats().outfit)+'<svg class="f1" viewBox="0 0 24 24" fill="#FFD84D">'+TP_STARPATH+'</svg><svg class="f2" viewBox="0 0 24 24" fill="#FFD84D">'+TP_STARPATH+'</svg>';if(id==='match')return'<span class="mc a1">'+ic('paw',24)+'</span><span class="mc b">'+ic('check',24,3)+'</span><span class="mc a2">'+ic('paw',24)+'</span>';return'<span class="ms">'+TP_SOCK+'</span><span class="ms m2">'+TP_CRUMBS+'</span>'}
 let TPAC=null;
 function tpTone(f,type,dur,at,vol){try{TPAC=TPAC||new(window.AudioContext||window.webkitAudioContext)();const t=TPAC.currentTime+(at||0),o=TPAC.createOscillator(),g=TPAC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.14,t);g.gain.exponentialRampToValueAtTime(.001,t+(dur||.15));o.connect(g);g.connect(TPAC.destination);o.start(t);o.stop(t+(dur||.15)+.02)}catch(e){}}
@@ -1868,16 +2065,159 @@ function tpCheck(){if(!KD||!KD.kid||screen!=='kid'||document.querySelector('.tp-
   if(seen===null){tpSet('seen',ap.map(s=>s.id).slice(0,400));tpSet('lvl',S.level);return}
   const fresh=ap.filter(s=>!seen.includes(s.id));tpSet('seen',ap.map(s=>s.id).slice(0,400));
   const up=last>0&&S.level>last;tpSet('lvl',S.level);if(!fresh.length&&!up){tpBonus();return}
-  const stars=fresh.reduce((n,s)=>n+(s.stars||0),0),c=fresh[0]&&KD.chores.find(x=>x.id===fresh[0].chore_id),unlock=up?TP_OUTFITS.filter(o=>o[2]>last&&o[2]<=S.level).pop():null;
+  const stars=fresh.reduce((n,s)=>n+(s.stars||0),0),c=fresh[0]&&KD.chores.find(x=>x.id===fresh[0].chore_id),U=up?tpUnlocks(last,S.level):[],unlock=U.filter(x=>x.k==='outfit').pop()||null;
   tpParty({title:up?`Level ${S.level}!`:fresh.length===1?`${c?c.name:'Mission'}: approved!`:`${fresh.length} missions approved!`,gains:[stars?`+${stars} ★`:'',fresh.length?`+${fresh.length*10} XP`:''].filter(Boolean),
-    text:unlock?`You unlocked the ${unlock[1].toLowerCase()} for ${TP_NAME}!`:`${(fresh[0]&&fresh[0].by)||'Your grown-up'} said yes. ${TP_NAME} is so proud of you!`,btn:unlock?'Wear it!':'Yay!',outfit:unlock?unlock[0]:null,after:tpBonus})}
+    text:U.length?`New for ${TP_NAME}: ${tpUnlockText(U)}!`:`${(fresh[0]&&fresh[0].by)||'Your grown-up'} said yes. ${TP_NAME} is so proud of you!`,btn:unlock?'Wear it!':'Yay!',outfit:unlock?unlock.id:null,after:tpBonus})}
 function tpSent(){tpParty({title:'Sent!',gains:['+1 game ticket'],text:'Your grown-ups will check your photos. Then you get your stars!',btn:'Yay!'})}
-const TP_LINES=['Hehe, that tickles!','High five!','Boop!','I love missions!','You are my favorite human.','Wheee!','Let\'s get a star!'];let tpLi=0;
-KACT.kpet=b=>{tpTone(880,'sine',.18,0,.14);tpTone(1320,'sine',.2,.08,.12);const o=tpStats().outfit;b.innerHTML=tpBuddy('wow',o);b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');const t=$('tpbub');if(t)t.textContent=TP_LINES[tpLi++%TP_LINES.length];
-  for(let i=0;i<3;i++){const h=document.createElement('span');h.className='tp-heart';h.style.left=(25+Math.random()*50)+'%';h.style.animationDelay=(i*.12)+'s';h.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff5a8a" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';b.appendChild(h);setTimeout(()=>h.remove(),1300)}
-  clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b.querySelectorAll('.tp-bud').forEach(x=>x.remove());b.insertAdjacentHTML('afterbegin',tpBuddy('happy',o))}},1100)};
+const TP_TUNES={jump:[523,784],wiggle:[659,587,659,587],spin:[523,659,784,1047],squish:[392,330,392],wave:[784,988,784],shimmy:[587,698,587,698,880],moon:[392,440,494,523,494,440],flip:[523,1047],roof:[440,440,659,659],robot:[330,330,392,330],twirl:[784,880,988,1175],disco:[523,659,523,784,659,880],tornado:[392,523,659,784,1047,1319],rock:[196,196,233,262],worm:[330,370,392,415,440],break:[262,330,392,523,392,330],party:[523,659,784,1047,784,1047,1319]};
+function tpTune(id){const n=TP_TUNES[id]||[880,1320],harsh=id==='robot'||id==='rock';n.forEach((f,i)=>tpTone(f,harsh?'square':'triangle',.16,i*.11,harsh?.07:.13))}
+function tpNoise(dur,vol,freq){try{TPAC=TPAC||new(window.AudioContext||window.webkitAudioContext)();const n=Math.floor(TPAC.sampleRate*dur),b=TPAC.createBuffer(1,n,TPAC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=TPAC.createBufferSource(),f=TPAC.createBiquadFilter(),g=TPAC.createGain(),t=TPAC.currentTime;s.buffer=b;f.type='bandpass';f.frequency.value=freq||2500;g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(TPAC.destination);s.start()}catch(e){}}
+function tpHearts(b,n){if(!b)return;for(let i=0;i<(n||3);i++){const h=document.createElement('span');h.className='tp-heart';h.style.left=(25+Math.random()*50)+'%';h.style.animationDelay=(i*.12)+'s';h.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff5a8a" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';b.appendChild(h);setTimeout(()=>h.remove(),1300)}}
+let tpLastD=[];
+function tpDance(b,id){if(!b||!b.isConnected)return;const S=tpStats(),av=TP_DANCES.filter(d=>d[2]<=S.level);let d=id?TP_DANCES.find(x=>x[0]===id):null;
+  if(!d){const pool=av.filter(x=>!tpLastD.includes(x[0]));d=pool[Math.floor(Math.random()*pool.length)]||av[0]}
+  tpLastD=[d[0],...tpLastD].slice(0,Math.max(1,Math.min(3,av.length-1)));tpTune(d[0]);
+  const o=S.outfit;b.querySelectorAll('.tp-bud').forEach(x=>x.remove());b.insertAdjacentHTML('afterbegin',tpBuddy('wow',o,b._opts));
+  [...b.classList].filter(c=>c.startsWith('d-')).forEach(c=>b.classList.remove(c));b.classList.remove('dance','jump');void b.offsetWidth;b.classList.add('dance','d-'+d[0]);
+  const box=b.closest('section,.tc-room'),t=(box&&box.querySelector('.tp-bub'))||$('tpbub');if(t)t.textContent=d[3];
+  tpHearts(b,d[0]==='party'?6:3);if(d[0]==='party'||d[0]==='disco')tpSparks(b);
+  clearTimeout(b._t);b._t=setTimeout(()=>{if(!b.isConnected)return;b.classList.remove('dance','d-'+d[0]);b.querySelectorAll('.tp-bud').forEach(x=>x.remove());b.insertAdjacentHTML('afterbegin',tpBuddy(b._mood||'happy',o,b._opts))},d[4]);
+  tcAdd('fun',3);return d}
+function tpSparks(b){const cols=['#FFD84D','#FF5A47','#1FB65A','#7C5CFF','#ff9fc4','#32ade6'];for(let i=0;i<14;i++){const s=document.createElement('i');s.className='tp-spark';const a=Math.random()*Math.PI*2,r=50+Math.random()*50;s.style.cssText=`background:${cols[i%6]};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r-30).toFixed(0)}px;animation-delay:${(Math.random()*.3).toFixed(2)}s`;b.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+KACT.kpet=b=>tpDance(b);
 KACT.koutfit=(b,id,v)=>{tpWear(v);tpTone(990,'sine',.12);render()};
+KACT.kskin=(b,id,v)=>{tpSet('skin',v);tpTone(1175,'sine',.12);render()};
+KACT.kdance=(b,id,v)=>{const p=$('mepet');if(!p)return;scrollTo({top:0,behavior:'smooth'});setTimeout(()=>tpDance(p,v),300)};
 KACT.kgame=(b,id,v)=>tpStart(v);
+
+/* ---- Tappy's home: feed, bath, brush, sleep, talk, play ---- */
+const TC_NEEDS=[['food','Food','🍎',6,'#ff9500'],['clean','Clean','🫧',4,'#32ade6'],['energy','Energy','⚡',5,'#7c5cff'],['fun','Fun','❤️',8,'#ff2d55']];
+const TC_ROOMS=[['play','🧸','Play'],['kitchen','🍽️','Eat'],['bath','🛁','Bath'],['bed','🛏️','Sleep'],['talk','🎤','Talk']];
+const TC_ROOMNEED={play:'fun',kitchen:'food',bath:'clean',bed:'energy'};
+const TP_HOMEI='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8.2"/><path d="M9.2 11.4v1.2M14.8 11.4v1.2"/><path d="M9.3 15.6q2.7 2.2 5.4 0"/><path d="M5.6 7.2 3.8 5.2M18.4 7.2l1.8-2"/></svg>';
+let TC={mode:'play',tool:'soap',busy:0,ate:0,iv:0,zz:0,rec:null,brush:0,anim:0,said:0};
+const tcPick=a=>a[Math.floor(Math.random()*a.length)];
+function tcLoad(){const now=Date.now();let c=KD&&KD.kid?tpGet('care',null):null;if(!c||typeof c!=='object')c={food:75,clean:65,energy:80,fun:70,at:now};const h=Math.max(0,Math.min(240,(now-(+c.at||now))/36e5)),o={at:now};TC_NEEDS.forEach(([k,,,r])=>o[k]=Math.max(0,Math.min(100,(+c[k]||0)-r*h)));return o}
+function tcAdd(k,n){if(!KD||!KD.kid)return tcLoad();const c=tcLoad();c[k]=Math.max(0,Math.min(100,c[k]+n));tpSet('care',c);tcBars(c);return c}
+function tcLowest(c){c=c||tcLoad();return TC_NEEDS.map(n=>[n[0],c[n[0]]]).sort((a,b)=>a[1]-b[1])[0]}
+function tcLow(){try{return tcLowest()[1]<30}catch(e){return false}}
+function tcBars(c){c=c||tcLoad();TC_NEEDS.forEach(([k])=>{const el=$('tcn-'+k);if(!el)return;el.querySelector('i b').style.width=Math.round(c[k])+'%';el.classList.toggle('low',c[k]<25)});
+  document.querySelectorAll('.tc-rooms button').forEach(b=>{const nk=TC_ROOMNEED[b.dataset.v],dot=b.querySelector('i'),low=nk&&c[nk]<30;if(low&&!dot)b.insertAdjacentHTML('beforeend','<i></i>');if(!low&&dot)dot.remove()})}
+function tcNeedLine(c){const nm=KD.kid.name,[k,v]=tcLowest(c);if(v>=30)return tcPick([`Hi ${nm}! Tap me!`,'I feel great! Wanna see a dance?','Welcome to my home!']);return{food:`I'm hungry, ${nm}! Can you feed me?`,clean:"I'm a little stinky... bath time?",energy:"Yawn... I'm so sleepy.",fun:"I'm bored! Play with me!"}[k]}
+function tcIntro(m,c){if(m==='kitchen')return c.food>=95?"I'm full! Maybe later.":'Drag food to my mouth!';if(m==='bath')return c.clean>=95?"I'm already squeaky clean!":'Rub me with your finger to scrub!';if(m==='bed')return c.energy>=90?"I'm not sleepy yet!":"Turn off the lights and I'll take a nap.";if(m==='talk')return"Hold the button and say something. I'll copy you!";return tcNeedLine(c)}
+function tcMood(){return tcLowest()[1]<20?'sad':'happy'}
+function tcDirt(c){c=c||tcLoad();return Math.max(0,Math.min(5,Math.floor((100-c.clean)/17)))}
+function tcSay(t){const b=$('tcbub');if(b)b.textContent=t}
+function tcShow(mood){const p=$('tcpet');if(!p||p.classList.contains('dance'))return;p.querySelectorAll('.tp-bud').forEach(x=>x.remove());p.insertAdjacentHTML('afterbegin',tpBuddy(mood,tpStats().outfit,p._opts))}
+function tcPet(mood){const p=$('tcpet');if(!p)return;if(mood!=='keep')p._mood=mood;p._opts={dirt:tcDirt()};tcShow(p._mood||'happy')}
+function tcShake(){const p=$('tcpet');if(!p)return;p.classList.remove('no');void p.offsetWidth;p.classList.add('no');setTimeout(()=>p.classList.remove('no'),520)}
+function tcRel(){const room=$('tcroom'),p=$('tcpet');if(!room||!p)return null;const r=room.getBoundingClientRect(),q=p.getBoundingClientRect();return{r,q,mx:q.left-r.left+q.width/2,my:q.top-r.top+q.height*.62,hx:q.left-r.left+q.width/2,hy:q.top-r.top+q.height*.2}}
+function tcFx(cls,html,x,y,css,life){const fx=$('tcfx');if(!fx)return null;const e=document.createElement('span');e.className=cls;if(html)e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';if(css)e.style.cssText+=css;fx.appendChild(e);if(life)setTimeout(()=>e.remove(),life);return e}
+function tcDeco(m){const d=(e,css,c)=>`<span class="tc-dec ${c||''}" style="${css}">${e}</span>`;
+  if(m==='kitchen')return'<div class="tc-win"></div>'+d('🕒','right:8%;top:12%;font-size:30px')+d('🍳','left:7%;bottom:35%')+d('🥛','right:8%;bottom:35%');
+  if(m==='bath')return'<span class="tc-shower" id="tcshower">🚿</span><div class="tc-tub"></div><button class="tc-dec tc-duck" data-act="tcduck" aria-label="Rubber duck">🦆</button>';
+  if(m==='bed')return'<div class="tc-win night">🌙</div><div class="tc-bed"></div>'+d('🧸','left:8%;bottom:9%');
+  if(m==='talk')return d('🎤','left:7%;bottom:9%;font-size:40px')+d('🎵','right:10%;top:24%','tc-note')+d('🎶','left:11%;top:32%','tc-note');
+  return'<div class="tc-win"></div><div class="tc-rug"></div>'+d('🧸','left:7%;bottom:7%')+d('🪀','right:8%;bottom:9%')}
+function tcTray(m,S){const tool=(id,e,n,act,on)=>`<button class="tc-tool" data-act="${act}" data-v="${id}" ${on!=null?`aria-pressed="${on}"`:''}><span>${e}</span>${n}</button>`;
+  if(m==='kitchen')return`<p>Drag food to ${esc(TP_NAME)}'s mouth, or just tap it</p><div class="tc-foods">${TP_FOODS.map(([id,e,n,l])=>{const lock=S.level<l;return`<button class="tc-food" data-id="${id}" data-e="${e}" aria-label="${lock?esc(n)+', unlocks at level '+l:'Feed '+esc(n)}" ${lock?'disabled':''}>${e}${lock?`<small>Lv ${l}</small>`:''}</button>`}).join('')}</div>`;
+  if(m==='bath')return`<p id="tchint">Pick a tool, then rub ${esc(TP_NAME)}</p><div class="tc-tools">${tool('soap','🧼','Scrub','tctool',TC.tool==='soap')}${tool('rinse','🚿','Rinse','tcrinse')}${tool('brush','🪥','Brush teeth','tctool',TC.tool==='brush')}</div>`;
+  if(m==='bed')return`<button class="tc-big" data-act="tclights" id="tclights">💡 Lights off</button><p style="margin:8px 0 0">${esc(TP_NAME)} wakes up when the energy bar is full</p>`;
+  if(m==='talk')return`<button class="tc-big" id="tcmic">🎤 Hold to talk</button><p style="margin:8px 0 0">${esc(TP_NAME)} copies you in a silly voice. Your voice never leaves this device.</p>`;
+  return`<p>Tap ${esc(TP_NAME)} for a new dance every time!</p><div class="tc-tools">${tool('ball','⚽','Ball','tcball')}${tool('music','🎵','Music','tcmusic')}${tool('bubbles','🫧','Bubbles','tcbubbles')}</div>`}
+function kCare(){const S=tpStats(),c=tcLoad(),m=TC.mode;setTimeout(tcMount,0);
+  return`<div class="tp-sec" style="margin-top:6px"><h2>${esc(TP_NAME)}'s home</h2><span>Level ${S.level} · ${tpTitle(S.level)}</span></div>
+  <div class="tc-needs">${TC_NEEDS.map(([k,n,e,,col])=>`<div class="tc-need ${c[k]<25?'low':''}" id="tcn-${k}"><div><span>${e}</span>${n}</div><i><b style="width:${Math.round(c[k])}%;background:${col}"></b></i></div>`).join('')}</div>
+  <div class="tc-room r-${m}" id="tcroom">${tcDeco(m)}<div class="tp-bub tc-bub" id="tcbub">${esc(tcIntro(m,c))}</div><button class="tp-pet tc-pet" id="tcpet" data-act="tcpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy(m==='kitchen'||m==='bath'||m==='bed'?'happy':tcMood(),S.outfit,{dirt:tcDirt(c)})}</button><div class="tc-fx" id="tcfx"></div></div>
+  <div class="tc-tray" id="tctray">${tcTray(m,S)}</div>
+  <div class="tc-rooms" role="group" aria-label="Rooms">${TC_ROOMS.map(([id,e,n])=>`<button data-act="tcmode" data-v="${id}" aria-pressed="${m===id}"><span>${e}</span>${n}${TC_ROOMNEED[id]&&c[TC_ROOMNEED[id]]<30?'<i></i>':''}</button>`).join('')}</div>`}
+function tcMount(){const room=$('tcroom');if(!room||room._m)return;room._m=1;const p=$('tcpet');p._mood=TC.mode==='play'||TC.mode==='talk'?tcMood():'happy';p._opts={dirt:tcDirt()};
+  clearInterval(TC.iv);TC.iv=setInterval(()=>{if(!$('tcroom')){tcStop();return}tcBars()},15000);
+  if(TC.zz){room.classList.add('dark');const lb=$('tclights');if(lb)lb.textContent='☀️ Lights on';tcPet('sleep')}if(TC.mode==='kitchen')tcBindFood();if(TC.mode==='bath')tcBindBath(room);if(TC.mode==='talk')tcBindMic()}
+function tcStop(){clearInterval(TC.iv);TC.iv=0;clearTimeout(TC.anim);clearInterval(TC.anim);TC.busy=0;tcSleepStop();if(TC.rec){const R=TC.rec;R.up=true;R.quiet=true;if(R.st)tcRecEnd(R)}}
+KACT.tcmode=(b,id,v)=>{if(TC.mode===v)return;const y=scrollY;tcStop();TC.mode=v;TC.tool='soap';TC.brush=0;TC.said=0;tpTone(740,'sine',.08);render();scrollTo(0,y)};
+KACT.tcpet=b=>{const room=$('tcroom');if(room&&room._moved){room._moved=0;return}if(TC.busy)return;
+  if(TC.zz){tcShake();tcWake('poke');return}
+  if(TC.mode==='bath'){if(TC.tool==='brush')return;tcSay(tcPick(['Hehe, bubbles!','Splish splash!','Scrub-a-dub-dub!']));tpTone(1200,'sine',.08);return}
+  tpDance(b)};
+/* eat */
+function tcBindFood(){const tr=$('tctray');if(!tr)return;tr.addEventListener('pointerdown',e=>{const f=e.target.closest('.tc-food');if(!f||f.disabled||TC.busy)return;e.preventDefault();
+  const g=document.createElement('div');g.className='tc-ghost';g.textContent=f.dataset.e;document.body.appendChild(g);const sx=e.clientX,sy=e.clientY;let moved=false,near=false;
+  const pos=(x,y)=>{g.style.transform=`translate(${x-28}px,${y-28}px)`};pos(sx,sy);
+  const over=(x,y)=>{const p=$('tcpet');if(!p)return false;const r=p.getBoundingClientRect();return x>r.left-20&&x<r.right+20&&y>r.top-30&&y<r.bottom};
+  const mv=ev=>{if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>10)moved=true;pos(ev.clientX,ev.clientY);const n=over(ev.clientX,ev.clientY);if(n!==near){near=n;tcShow(n?'open':($('tcpet')||{})._mood||'happy')}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);const p=$('tcpet');
+    if(p&&ev.type==='pointerup'&&(!moved||over(ev.clientX,ev.clientY))){const r=p.getBoundingClientRect();g.style.transition='transform .32s cubic-bezier(.4,0,.6,1)';requestAnimationFrame(()=>{g.style.transform=`translate(${r.left+r.width/2-28}px,${r.top+r.height*.62-28}px) scale(.4)`});tcShow('open');setTimeout(()=>{g.remove();tcEat(f.dataset.id)},330)}
+    else{g.style.transition='opacity .2s';g.style.opacity='0';setTimeout(()=>g.remove(),200);if(near)tcShow((p||{})._mood||'happy')}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+function tcCrumbs(){const R=tcRel();if(!R)return;const cols=['#c98b52','#8a5a2b','#ffcf6b'];for(let i=0;i<3;i++)tcFx('tc-crumb','',R.mx-4+Math.random()*10,R.my+6,`background:${tcPick(cols)};--dx:${(Math.random()*50-25).toFixed(0)}px`,700)}
+function tcEat(id){const f=TP_FOODS.find(x=>x[0]===id);if(!f||TC.busy||!$('tcpet'))return;const c=tcLoad();
+  if(c.food>=97){tcSay("I'm so full! Maybe later.");tcPet('keep');tcShake();tpTone(220,'square',.1,0,.06);tpTone(180,'square',.1,.14,.06);return}
+  TC.busy=1;let n=0;
+  const done=()=>{TC.busy=0;const h=f[4];tcAdd('food',h?25:15);if(!h)tcAdd('fun',10);TC.ate++;const nm=f[2].toLowerCase();
+    tcSay(tcPick(h?(id==='broccoli'?['Broccoli makes me super strong!','Little trees! Yum!']:id==='carrot'?['Crunchy! Now I can see in the dark!']:[`Yum, ${nm}! I feel strong!`,'So fresh! Food power!','Healthy and yummy!']):[`Mmm, ${nm}! My favorite!`,'Yummy in my tummy!','Best. Snack. Ever.']));
+    tcPet('love');tpHearts($('tcpet'));tpTone(988,'sine',.12);tpTone(1319,'sine',.14,.1);
+    if(TC.ate%4===0)TC.anim=setTimeout(()=>{if(!$('tcpet'))return;tcShow('open');tpTone(95,'sawtooth',.45,0,.18);tpTone(80,'sawtooth',.3,.2,.14);tcSay('BUUURP! Oops, excuse me! Hehe');TC.anim=setTimeout(()=>tcPet('happy'),800)},1000);
+    else TC.anim=setTimeout(()=>{const p=$('tcpet');if(p&&p._mood==='love')tcPet('happy')},1400)};
+  const step=()=>{if(!$('tcpet')){TC.busy=0;return}n++;tcShow(n%2?'chew':'open');tpNoise(.07,.12,900+Math.random()*600);tcCrumbs();if(n<6)TC.anim=setTimeout(step,170);else done()};
+  tcShow('open');TC.anim=setTimeout(step,120)}
+/* bath */
+function tcBindBath(room){let down=false,last=null,acc=0,dist=0;
+  room.addEventListener('pointerdown',e=>{if(e.target.closest('.tc-duck'))return;down=true;dist=0;room._moved=0;last=[e.clientX,e.clientY];if(TC.tool==='brush')tcBrushMove(e,0)});
+  room.addEventListener('pointermove',e=>{if(!down||TC.busy)return;const d=Math.hypot(e.clientX-last[0],e.clientY-last[1]);if(d<10)return;last=[e.clientX,e.clientY];dist+=d;if(dist>15)room._moved=1;
+    if(TC.tool==='brush'){tcBrushMove(e,d);return}
+    const p=$('tcpet');if(!p)return;const q=p.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)return;
+    const r=room.getBoundingClientRect(),z=14+Math.random()*22,s=tcFx('tc-sud','',e.clientX-r.left-z/2,e.clientY-r.top-z/2,`--s:${z.toFixed(0)}px`);const all=$('tcfx').querySelectorAll('.tc-sud');if(all.length>50)all[0].remove();
+    acc+=d;if(acc>55){acc=0;const before=tcDirt(),c=tcAdd('clean',4);if(Math.random()<.4)tpTone(1500+Math.random()*600,'sine',.05,0,.05);if(tcDirt(c)!==before)tcPet('keep');
+      if(c.clean>=100&&!TC.said){TC.said=1;tcSay('All scrubbed! Now tap Rinse.');tcPet('joy')}else if(!TC.said&&Math.random()<.08)tcSay(tcPick(['Hehe, that tickles!','Scrub-a-dub!','Ooh, bubbles!']))}});
+  const end=()=>{down=false};room.addEventListener('pointerup',end);room.addEventListener('pointercancel',end);room.addEventListener('pointerleave',end)}
+KACT.tctool=(b,id,v)=>{if(TC.busy)return;TC.tool=v;document.querySelectorAll('.tc-tool[data-act="tctool"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));const h=$('tchint');
+  if(v==='brush'){TC.brush=0;tcPet('teeth');tcSay('Brush my teeth! Scrub back and forth.');if(h)h.textContent='Rub the toothbrush across the teeth'}
+  else{const br=document.querySelector('.tc-brush');if(br)br.remove();tcPet('happy');tcSay('Rub me with your finger to scrub!');if(h)h.textContent='Rub '+TP_NAME+' to make bubbles'}};
+function tcBrushMove(e,d){const R=tcRel();if(!R)return;const x=e.clientX-R.r.left,y=e.clientY-R.r.top;let br=document.querySelector('.tc-brush');if(!br)br=tcFx('tc-brush','🪥',x,y);br.style.left=(x-24)+'px';br.style.top=(y-24)+'px';
+  if(!d||Math.hypot(x-R.mx,y-R.my)>R.q.width*.4)return;TC.brush+=d/9;if(Math.random()<.5){const z=8+Math.random()*10;tcFx('tc-sud','',R.mx-z/2+(Math.random()*40-20),R.my-z/2+(Math.random()*14-4),`--s:${z.toFixed(0)}px`,1500)}if(Math.random()<.3)tpNoise(.06,.05,4000);
+  const h=$('tchint'),p=Math.min(100,Math.round(TC.brush));if(h)h.textContent='Brushing... '+p+'%';if(TC.brush>=100)tcBrushDone()}
+function tcBrushDone(){TC.brush=0;TC.tool='soap';const br=document.querySelector('.tc-brush');if(br)br.remove();document.querySelectorAll('.tc-tool[data-act="tctool"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='soap'));
+  tcAdd('clean',15);tcAdd('fun',5);tcPet('wow');tcSay('Sparkly clean teeth! Thank you!');const R=tcRel();if(R)for(let i=0;i<4;i++)tcFx('tc-sparkle','✨',R.mx-30+i*18,R.my-14+(i%2)*10,'',1000);tpChime();const h=$('tchint');if(h)h.textContent='All done! Pick a tool';TC.anim=setTimeout(()=>tcPet('happy'),1300)}
+KACT.tcrinse=()=>{if(TC.busy)return;const room=$('tcroom'),fx=$('tcfx');if(!room)return;TC.busy=1;const br=document.querySelector('.tc-brush');if(br)br.remove();tcPet('joy');tcSay('Woo! The water feels nice!');
+  const w=room.clientWidth;for(let i=0;i<30;i++)tcFx('tc-drop','',w*.2+Math.random()*w*.6,-20,`animation-delay:${(Math.random()*.6).toFixed(2)}s`,2400);
+  let k=0;const sn=setInterval(()=>{tpNoise(.3,.05,3000);if(++k>6)clearInterval(sn)},300);
+  TC.anim=setTimeout(()=>{fx.querySelectorAll('.tc-sud').forEach(s=>{s.classList.add('pop');setTimeout(()=>s.remove(),350)});const c=tcAdd('clean',8);TC.busy=0;TC.said=0;tcPet(c.clean>=90?'love':'happy');
+    tcSay(c.clean>=90?'So fresh and so clean!':'Ahh! Still a little dirty though...');if(c.clean>=90){const R=tcRel();if(R)[[-50,-30],[40,-50],[50,10],[-45,20]].forEach(([dx,dy])=>tcFx('tc-sparkle','✨',R.hx+dx,R.hy+dy+40,'',1100));tpChime()}},2200)};
+KACT.tcduck=b=>{b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');tpTone(1400,'square',.07,0,.06);tpTone(1100,'square',.09,.09,.06);tcSay(tcPick(['Quack quack! Hehe','Mr. Duck is my best friend!','Squeak!']));tcAdd('fun',4)};
+/* sleep */
+function tcZ(){const R=tcRel();if(!R)return;tcFx('tc-z','Z',R.hx+20+Math.random()*16,R.hy+10,`font-size:${16+Math.random()*12}px`,2200)}
+KACT.tclights=b=>{if(TC.zz){tcWake('lights');return}if(TC.busy)return;const c=tcLoad();if(c.energy>=90){tcSay("I'm not sleepy yet! Let's play!");tcShake();return}
+  $('tcroom').classList.add('dark');b.textContent='☀️ Lights on';tcPet('sleep');tcSay('Goodnight! Zzz...');tpTone(660,'sine',.3);tpTone(440,'sine',.4,.25);
+  let t=0;TC.zz=setInterval(()=>{if(!$('tcroom')){tcSleepStop();return}t++;if(t%2===0)tcZ();if(t%5===0){tpTone(110,'sine',.6,0,.1);tpTone(92,'sine',.5,.5,.08)}const c=tcAdd('energy',3);if(c.energy>=100)tcWake('done')},500)};
+function tcSleepStop(){if(!TC.zz)return;clearInterval(TC.zz);TC.zz=0;const r=$('tcroom');if(r)r.classList.remove('dark');const b=$('tclights');if(b)b.textContent='💡 Lights off'}
+function tcWake(why){tcSleepStop();tcPet(why==='done'?'wow':'happy');tcSay(why==='done'?'Good morning! I feel GREAT!':why==='poke'?"Hey! I was sleeping... okay, I'm up!":'Morning already? Yawn!');tpTone(523,'triangle',.2);tpTone(784,'triangle',.25,.15);
+  if(why==='done')TC.anim=setTimeout(()=>{const p=$('tcpet');if(p)tpDance(p,'wave')},400);else TC.anim=setTimeout(()=>tcPet('happy'),1200)}
+/* play */
+KACT.tcball=()=>{if(TC.busy)return;const R=tcRel();if(!R)return;TC.busy=1;const ball=tcFx('tc-ball','⚽',-40,R.r.height-60);tpNoise(.08,.15,600);
+  const a=ball.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${R.hx+20}px,${R.hy-R.r.height+70}px) rotate(360deg)`}],{duration:650,easing:'cubic-bezier(.3,.6,.5,1)',fill:'forwards'});
+  a.onfinish=()=>{TC.busy=0;const p=$('tcpet');if(p){tpDance(p,'jump');tcSay(tcPick(['Header! GOAL!','Nice pass!','Again! Again!']))}tpTone(300,'square',.06,0,.08);tcAdd('fun',5);
+    ball.animate([{transform:`translate(${R.hx+20}px,${R.hy-R.r.height+70}px)`},{transform:`translate(${R.r.width+60}px,${-R.r.height}px) rotate(540deg)`}],{duration:700,easing:'ease-out',fill:'forwards'}).onfinish=()=>ball.remove()}};
+KACT.tcmusic=()=>{const p=$('tcpet'),R=tcRel();if(!p||!R)return;for(let i=0;i<5;i++)tcFx('tc-mnote',tcPick(['🎵','🎶']),R.hx-70+Math.random()*140,R.hy+40+Math.random()*60,`animation-delay:${(i*.15).toFixed(2)}s`,2200);const S=tpStats(),fun=TP_DANCES.filter(d=>d[2]<=S.level&&d[2]>1);tpDance(p,fun.length&&Math.random()<.6?tcPick(fun)[0]:null);tcAdd('fun',3)};
+KACT.tcbubbles=()=>{const room=$('tcroom');if(!room)return;const w=room.clientWidth,h=room.clientHeight;tcSay('Pop them all!');tpTone(700,'sine',.1);for(let i=0;i<9;i++){const z=34+Math.random()*30,e=tcFx('tc-pop','',Math.random()*(w-z),h-20,`--s:${z.toFixed(0)}px;animation-duration:${(4+Math.random()*3).toFixed(1)}s;animation-delay:${(i*.25).toFixed(2)}s`,8000);if(e){e.dataset.act='tcpop';e.setAttribute('role','button');e.setAttribute('aria-label','Bubble')}}};
+KACT.tcpop=b=>{if(b.classList.contains('popped'))return;b.classList.add('popped');tpTone(900+Math.random()*700,'sine',.07,0,.12);tcAdd('fun',1);setTimeout(()=>b.remove(),250);if(!document.querySelector('.tc-pop:not(.popped)'))tcSay('You popped them all! Yay!')};
+/* talk */
+function tcBindMic(){const b=$('tcmic');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();tcRecStart(b)});const stop=()=>tcRecStop(b);['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,stop));b.addEventListener('contextmenu',e=>e.preventDefault())}
+async function tcRecStart(btn){if(TC.rec||TC.busy)return;try{TPAC=TPAC||new(window.AudioContext||window.webkitAudioContext)();if(TPAC.state==='suspended')TPAC.resume()}catch(e){}
+  if(!TPAC||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){tcSay("I can't hear on this device.");return}
+  const R={bufs:[],len:0,up:false};TC.rec=R;btn.classList.add('on');btn.textContent='🔴 Listening...';tcSay("I'm listening...");tcShow('listen');
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});R.st=st;if(R.up){tcRecEnd(R);return}
+    const src=TPAC.createMediaStreamSource(st),pr=TPAC.createScriptProcessor(4096,1,1),mute=TPAC.createGain();mute.gain.value=0;R.src=src;R.pr=pr;R.mute=mute;
+    pr.onaudioprocess=e=>{if(R.len>TPAC.sampleRate*6)return;const d=e.inputBuffer.getChannelData(0);R.bufs.push(new Float32Array(d));R.len+=d.length};src.connect(pr);pr.connect(mute);mute.connect(TPAC.destination)}
+  catch(e){TC.rec=null;btn.classList.remove('on');btn.textContent='🎤 Hold to talk';tcSay("I can't hear you. Ask a grown-up to let me use the microphone.");tcPet('sad')}}
+function tcRecStop(btn){const R=TC.rec;if(!R||R.up)return;R.up=true;btn.classList.remove('on');btn.textContent='🎤 Hold to talk';if(R.st)tcRecEnd(R)}
+function tcRecEnd(R){TC.rec=null;try{R.src&&R.src.disconnect();R.pr&&R.pr.disconnect();R.mute&&R.mute.disconnect()}catch(e){}if(R.st)R.st.getTracks().forEach(t=>t.stop());if(R.quiet||!$('tcpet'))return;
+  if(R.len<TPAC.sampleRate*.4){tcSay('Hold the button down while you talk!');tcPet('keep');return}
+  const b=TPAC.createBuffer(1,R.len,TPAC.sampleRate),ch=b.getChannelData(0);let o=0,pk=0;R.bufs.forEach(x=>{ch.set(x,o);o+=x.length});for(let i=0;i<ch.length;i++){const v=Math.abs(ch[i]);if(v>pk)pk=v}
+  const s=TPAC.createBufferSource(),g=TPAC.createGain();s.buffer=b;s.playbackRate.value=1.55;g.gain.value=pk>.001?Math.min(6,.9/pk):1;s.connect(g);g.connect(TPAC.destination);TC.busy=1;tcSay('🎶 . . .');
+  let i=0;TC.anim=setInterval(()=>{tcShow(i++%2?'wow':'happy')},120);
+  s.onended=()=>{clearInterval(TC.anim);TC.busy=0;if(!$('tcpet'))return;tcPet('happy');tcSay(tcPick(['Hehe! Did I sound like you?','Say something else!','I love talking with you!']));tcAdd('fun',8)};s.start()}
+
 /* ---- games ---- */
 let TG=null;
 const tgEl=id=>TG&&TG.el.querySelector('#'+id);
@@ -1923,8 +2263,8 @@ async function tgEnd(win,line,goal){if(!TG||TG.ended)return;tgStop(false);TG.end
   else tpSet('gxp',(+tpGet('gxp',0)||0)+gain);
   if(!G0.el.isConnected)return;
   const S=tpStats(),up=S.level>before;if(up)tpSet('lvl',S.level);
-  const unlock=up?TP_OUTFITS.filter(o=>o[2]>before&&o[2]<=S.level).pop():null;if(win)tpChime();
-  const msg=unlock?`Level ${S.level}! You unlocked the ${unlock[1].toLowerCase()} for ${TP_NAME}.`:star?`You won a star! ${TP_NAME} is doing a happy dance.`:limitHit?`You won! You already got today's game stars, so ${TP_NAME} got XP instead.`:win?`You won! ${TP_NAME} is doing a happy dance.`:`So close! ${goal}.`;
+  const U=up?tpUnlocks(before,S.level):[],uo=U.filter(x=>x.k==='outfit').pop(),unlock=uo?[uo.id]:null;if(win)tpChime();tcAdd('fun',win?25:15);
+  const msg=U.length?`Level ${S.level}! New for ${TP_NAME}: ${tpUnlockText(U)}.`:star?`You won a star! ${TP_NAME} is doing a happy dance.`:limitHit?`You won! You already got today's game stars, so ${TP_NAME} got XP instead.`:win?`You won! ${TP_NAME} is doing a happy dance.`:`So close! ${goal}.`;
   const end=document.createElement('div');end.className='tg-end';
   end.innerHTML=`${tpBuddy(win?'wow':'happy',unlock?unlock[0]:S.outfit)}<h2>${esc(line)}</h2><div class="tp-gain">${star?'<span>+1 ★</span>':''}${gain?`<span>+${gain} XP</span>`:''}${up?`<span>Level ${S.level}!</span>`:''}</div><p>${esc(msg)}</p><button class="kbtn tg-again" ${S.tickets<1?'disabled':''}>${S.tickets<1?'No tickets left':'Play again · 1 ticket'}</button><button class="kbtn g tg-done">Done</button>`;
   G0.el.appendChild(end);const id=G0.id;

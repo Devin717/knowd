@@ -137,7 +137,7 @@ returns void language plpgsql security definer set search_path = public as $$
 declare k uuid;
 begin
   k := (public._kid_ctx(p_token)->'kid'->>'id')::uuid;
-  if p_outfit not in ('none','hat','shades','cape','crown') then raise exception 'Unknown outfit'; end if;
+  if p_outfit not in ('none','hat','shades','bow','cape','phones','crown','chef','cowboy','wizard','pirate','flowers','ninja','mask','unicorn','tophat','viking','beanie','bunny','astro','stars','halo','bee') then raise exception 'Unknown outfit'; end if;
   insert into public.kid_play (kid_id, outfit) values (k, p_outfit)
     on conflict (kid_id) do update set outfit = excluded.outfit, updated_at = now();
 end $$;
