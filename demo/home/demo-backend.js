@@ -27,9 +27,9 @@ Q.prototype.run=function(){const T=db[this.t];let rows;
 (function SEED(){
  const H='demo-home',now=Date.now(),hr=3600e3,day=864e5;
  const at=(dAgo,h,m)=>{const d=new Date(now-dAgo*day);d.setHours(h,m||0,0,0);return d.toISOString()};
- user={id:'u-devin',email:'demo@tapsolutely.com',user_metadata:{name:'Devin'}};users[user.email]=user;
+ user={id:'u-devin',email:'demo@tapsolutely.com',user_metadata:{name:'Mom'}};users[user.email]=user;
  db.households.push({id:H,name:'The Rivera home',invite_code:'DEMO42',created_at:at(30,9)});
- db.members.push({household_id:H,user_id:'u-devin',name:'Devin',color:'#2f6bff',role:'owner',created_at:at(30,9)},
+ db.members.push({household_id:H,user_id:'u-devin',name:'Mom',color:'#2f6bff',role:'owner',created_at:at(30,9)},
   {household_id:H,user_id:'u-alex',name:'Alex',color:'#ff9500',role:'adult',created_at:at(29,9)},
   {household_id:H,user_id:'u-rosa',name:'Grandma Rosa',color:'#ff2d55',role:'adult',created_at:at(20,9)});
  db.billing.push({household_id:H,plan:'family',status:'active',cycle:'y',current_period_end:new Date(now+300*day).toISOString(),trial_ends_at:null,cancel_at_period_end:false});
