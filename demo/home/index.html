@@ -540,9 +540,10 @@ body.tp-lock{overflow:hidden}
 .tp-stats>div{padding:10px 6px;gap:6px}
 .tp-stats small{white-space:nowrap;font-size:11px}
 .tp-stats svg{flex:none}
+[data-act="kout"]{display:none!important}
 </style>
 </head>
-<body><div id="demobar" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;display:flex;align-items:center;gap:8px;background:rgba(20,20,28,.92);color:#fff;font:600 12.5px Inter,-apple-system,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap">Demo · sample data<button type="button" onclick="window.demoSwitch&&demoSwitch(this)" style="border:0;cursor:pointer;color:#fff;background:#7c3aed;border-radius:999px;padding:5px 10px;font:700 12.5px Inter,-apple-system,sans-serif">Try the kid's side</button><a href="../../" style="color:#0b0b12;background:#fff;border-radius:999px;padding:5px 10px;text-decoration:none;font-weight:700">Get Tapsolutely</a><button type="button" aria-label="Hide demo banner" onclick="this.parentNode.remove()" style="width:28px;height:28px;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:700 15px Inter,sans-serif;line-height:1;cursor:pointer">×</button></div>
+<body>
 <div id="root"></div>
 <nav class="tabs" aria-label="Main" id="tabbar" hidden><div id="tabs"></div></nav>
 <div class="back" id="back" data-act="close"></div>
@@ -1287,7 +1288,7 @@ const KACT={
   kshot(b,id,v){KF.slot=v;const c=$('kcam');c.value='';c.click()},
   async ksend(){const c=KD.chores.find(x=>x.id===KF.cid),d=KDRAFT[KF.cid];if(!c||!d||!d.after||KF.sending)return;KF.sending=true;renderSheet();
     try{await q(sb.rpc('kid_submit',{p_token:KID.token,p_chore:c.id,p_before:d.before||null,p_before_at:d.beforet?new Date(d.beforet).toISOString():null,p_after:d.after,p_after_at:new Date(d.aftert||Date.now()).toISOString()}));
-      delete KDRAFT[KF.cid];KF.sending=false;closeSheet();await loadKidState();tpSent()}
+      delete KDRAFT[KF.cid];KF.sending=false;closeSheet();await loadKidState();tpSent();demoAutoApprove()}
     catch(e){KF.sending=false;renderSheet();toast('Could not send: '+esc(e.message))}},
   async kask(b,id){b.disabled=true;try{await q(sb.rpc('kid_ask',{p_token:KID.token,p_reward:id}));await loadKidState();const r=KD.rewards.find(x=>x.id===id);kidHud('Asked!',`We told your grown-ups you want ${r?r.name:'this'}.`)}catch(e){b.disabled=false;toast(esc(e.message))}},
   async kout(){try{if(KID)await sb.rpc('kid_logout',{p_token:KID.token})}catch(e){}const n=KD&&KD.kid?KD.kid.name:'';KID=null;KD=null;KDRAFT={};saveKid();closeSheet();screen='auth';authMode='signin';render();if(n)toast('See you later, '+esc(n)+'!')},
@@ -1484,11 +1485,8 @@ KACT.playsave=async(b,id,v)=>{const n=$('pe-n');if(n)PE.goal=n.value;b.disabled=
   catch(e){b.disabled=false;toast('Could not save: '+esc(e.message))}};
 
 
-/* demo only: switch between the parent and kid views */
-window.demoSwitch=async btn=>{try{closeSheet();tpClose&&tpClose();
-  if(screen==='kid'){KID=null;KD=null;screen=H?'app':'auth';render();scrollTo(0,0);btn.textContent="Try the kid's side";return}
-  const r=await q(sb.rpc('kid_login',{p_kid:'k-mia',p_pin:'1234'}));KID={token:r.token,kid:r.kid};KS.tab='chores';KD=null;screen='kid';render();scrollTo(0,0);await loadKidState();btn.textContent='Back to parent view'}catch(e){toast('Could not switch: '+esc(e.message))}};
-
+/* demo only: kids view, with grown-up approval simulated */
+function demoAutoApprove(){setTimeout(async()=>{try{const st=await q(sb.rpc('kid_state',{p_token:KID.token}));for(const x of st.subs.filter(x=>x.status==='pending'))await q(sb.rpc('review_chore',{p_sub:x.id,p_ok:true,p_note:null}));if(screen==='kid')await loadKidState()}catch(e){}},3500)}
 /* ================= boot ================= */
 (async()=>{
   const p=new URLSearchParams(location.search),tagParam=p.get('t'),joinParam=p.get('join');checkoutBack=p.get('checkout')==='success';orderBack=p.get('order')==='success';
@@ -1504,6 +1502,7 @@ window.demoSwitch=async btn=>{try{closeSheet();tpClose&&tpClose();
     if(booted&&U&&U.id===session.user.id)return;booted=true;U=session.user;screen='loading';render();
     try{await loadHousehold()}catch(e){screen='auth';authErr=e.message;render()}
   };
+  try{const r=await q(sb.rpc('kid_login',{p_kid:'k-mia',p_pin:'1234'}));KID={token:r.token,kid:r.kid};KS.tab='chores';KD=null;screen='kid';render();await loadKidState();return}catch(e){}
   const {data:{session}}=await sb.auth.getSession();await start(session);
   sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN')start(s);if(ev==='SIGNED_OUT'){booted=false}});
   setInterval(()=>{if(screen==='app'){checkLate();refresh()}},30000);
