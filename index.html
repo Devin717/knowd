@@ -1299,6 +1299,55 @@ body.tc-lock{overflow:hidden;overscroll-behavior:none}
 .tt-blink{opacity:0;animation:ttblink 5s infinite}
 @keyframes ttblink{0%,93%,100%{opacity:0}94.5%,97%{opacity:1}}
 .tg-end .tp-bud{width:170px;height:184px}
+/* ===== v5 rendered wardrobe (room art + rendered hats, laid out on the 720x1280 room) ===== */
+.tt-wr.v5{background:#4a2812 no-repeat;background-image:url(img/wardrobe/room.webp?v=1)}
+.tt-wr.v5 .tt-wrbg,.tt-wr.v5>.tt-wrtop{display:none}
+.tt-wst{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;--cl:0px;--ct:0px;font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,system-ui,sans-serif}
+.tt-wst button{-webkit-tap-highlight-color:transparent}
+.tt-wtabs{position:absolute;left:calc(var(--cl) + 10px);right:calc(var(--cl) + 10px);top:var(--tt,10px);height:76px;display:flex;justify-content:space-between;align-items:center}
+.tt-wtab{all:unset;cursor:pointer;position:relative;font-size:38px;font-weight:900;letter-spacing:-.6px;padding:4px 4px 12px;text-shadow:0 3px 0 rgba(40,18,4,.55);opacity:.92;transition:transform .15s}
+.tt-wtab:active{transform:scale(.94)}
+.tt-wtab.t-body{color:#eadbcb}.tt-wtab.t-hat{color:#f3e6d6}.tt-wtab.t-face{color:#e9c35c}.tt-wtab.t-fur{color:#f2b98f}.tt-wtab.t-looks{color:#93cbd9}
+.tt-wtab.on{color:#fff;opacity:1}
+.tt-wtab.on::after{content:"";position:absolute;left:50%;bottom:-2px;width:52px;height:10px;margin-left:-26px;border-radius:5px;background:#ffd23f;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tt-wcnt{position:absolute;top:calc(var(--ct) + 104px);left:0;right:0;display:flex;justify-content:center;gap:10px;pointer-events:none}
+.tt-wpill{display:flex;align-items:center;gap:8px;height:68px;padding:0 14px 0 26px;border-radius:34px;background:linear-gradient(#fff,#f3efe9);box-shadow:inset 0 0 0 3px rgba(60,40,20,.18),0 5px 0 rgba(40,20,6,.35);font-size:40px;font-weight:900;color:#1d1d1f;font-variant-numeric:tabular-nums}
+.tt-wpill i{font-style:normal;font-size:40px;line-height:1}
+.tt-wpill img{width:48px;height:48px;display:block}
+.tt-wx{all:unset;cursor:pointer;position:absolute;top:calc(var(--ct) + 100px);right:max(calc(var(--cl) + 16px),24px);width:84px;height:84px;display:grid;place-items:center}
+.tt-wx svg{width:76px;height:76px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.tt-wfav{all:unset;cursor:pointer;position:absolute;top:calc(var(--ct) + 192px);left:max(calc(var(--cl) + 12px),78px);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:radial-gradient(circle at 40% 30%,#fff,#ffe1ef);box-shadow:inset 0 0 0 4px #fff,0 0 0 3px rgba(220,80,140,.35),0 5px 0 rgba(40,20,6,.3);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.tt-wfav.on{background:radial-gradient(circle at 40% 30%,#ffe6f2,#ff9cc8)}
+.tt-wfav:active{transform:scale(.9)}
+.tt-wrnd{all:unset;cursor:pointer;position:absolute;top:calc(var(--ct) + 196px);left:calc(max(calc(var(--cl) + 12px),78px) + 98px);right:max(calc(var(--cl) + 196px),206px);height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:32px;font-weight:900;color:#fff;letter-spacing:-.4px;text-shadow:0 2px 0 rgba(60,20,90,.35);background:linear-gradient(90deg,#5d6cff,#9a5cf5 52%,#ff62ad);box-shadow:inset 0 0 0 4px rgba(255,255,255,.75),0 6px 0 rgba(70,30,110,.35);white-space:nowrap;overflow:hidden}
+.tt-wrnd:active{transform:scale(.97)}
+.tt-wst .tt-wcat{width:128px;height:128px;box-shadow:inset 0 0 0 6px #2a1b10,0 6px 0 rgba(30,14,4,.35);background:radial-gradient(circle at 42% 34%,#fff 0 55%,#efe9e2)}
+.tt-wst .tt-wcat svg{width:64px;height:64px}
+.tt-wst .tt-wcat>span{font-size:31px;border-radius:14px;padding:2px 14px;transform:translate(-50%,-8px);background:rgba(42,27,16,.88)}
+.tt-wst .tt-wcat.on{background:radial-gradient(circle at 40% 34%,#f2ffb8,#c6f06a 60%,#9fd72a);transform:scale(1.1)}
+.tt-wst .tt-wcat.c-hat{top:calc(var(--ct) + 168px);right:max(calc(var(--cl) + 16px),24px);bottom:auto;left:auto}
+.tt-wst .tt-wcat.c-face{top:457px;right:max(calc(var(--cl) + 16px),24px);bottom:auto;left:auto}
+.tt-wst .tt-wcat.c-body{top:852px;left:max(calc(var(--cl) + 16px),18px);bottom:auto;right:auto}
+.tt-wst .tt-wcat.c-fur{top:852px;right:max(calc(var(--cl) + 16px),24px);bottom:auto;left:auto}
+.tt-wst .tt-wcat .tt-bdg{transform:scale(1.8);top:2px;right:2px}
+.tt-wst .tt-wrpet{left:146px;top:493px;bottom:auto;width:426px;transform:none}
+.tt-wst .tt-wrpet .tp-bud{animation:tpbob 2.8s ease-in-out infinite}
+.tt-wsave{all:unset;cursor:pointer;position:absolute;left:252px;width:212px;top:986px;height:64px;border-radius:32px;display:grid;place-items:center;font-size:35px;font-weight:900;color:#4a2a10;background:linear-gradient(#fffaf0,#f8ecd8);box-shadow:inset 0 0 0 4px #e9cfa6,0 5px 0 rgba(60,30,8,.35)}
+.tt-wsave:active{transform:scale(.95)}
+.tt-wst .tt-wrcard{left:max(calc(var(--cl) + 12px),18px);right:max(calc(var(--cl) + 12px),18px);top:var(--ctop,1066px);bottom:auto;max-width:none;margin:0}
+.tt-wst .tt-card{border-radius:40px;padding:22px 10px 16px;gap:4px;background:linear-gradient(#fff,#fbf8f4);box-shadow:inset 0 0 0 5px #6b4426,0 8px 0 rgba(40,20,6,.35)}
+.tt-wst .tt-card .g{gap:12px}
+.tt-wst .tt-card b{font-size:46px;letter-spacing:-.5px}
+.tt-wst .tt-card small{font-size:27px}
+.tt-wst .tt-arr{width:120px;height:130px}
+.tt-wst .tt-arr svg{width:72px;height:88px}
+.tt-wst .tt-cb{font-size:38px;padding:10px 40px;display:inline-flex;align-items:center;gap:10px}
+.tt-wst .tt-cb.buy{background:linear-gradient(#fff3a6,#f7cf3a);box-shadow:inset 0 0 0 5px #c99700,0 5px 0 #b38600}
+.tt-wst .tt-cb img{width:42px;height:42px;display:block}
+.tt-wst .tt-lock{font-size:28px;top:-26px;padding:5px 18px;border-radius:16px}
+.tt-wst .tt-new{width:84px;height:84px;font-size:24px;top:-34px;left:24px}
+.tt-wst .tt-q{width:62%}
+.tt-wempty{font-size:28px;font-weight:800;color:#8a8a93;max-width:420px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -3401,6 +3450,91 @@ TT_POSE.love.noBody=1;
 /* use the new poses in the right places */
 TT_ARC.find(g=>g.id==='flappy').m='fly';TT_ARC.find(g=>g.id==='piano').m='piano';TT_ARC.find(g=>g.id==='goal').m='kick';
 TT_MIS.find(g=>g.id==='catch').m='jump';TT_MIS.find(g=>g.id==='match').m='think';TT_MIS.find(g=>g.id==='tidy').m='wash';
+/* ===================== v5 RENDERED WARDROBE (room art + rendered hats) ===================== */
+/* rendered hats: box in the wave pose's own pixels, placed on other poses by their head anchor */
+var TT_HATART={cap:[40.5,-31,221.5,176.5],mohb:[111.5,-41,92,141.5],mohg:[111,19.5,86,68.5],bowh:[73,13.5,158.5,85],afro:[17.5,-29,277.5,208],santa:[35,-33.5,271,169]};
+Object.assign(TP_WEAR,{w_cap:{img:'cap'},w_mohb:{img:'mohb'},w_mohg:{img:'mohg'},w_bowh:{img:'bowh'},w_afro:{img:'afro'},w_santa:{img:'santa'}});
+function ttHatImg(pk,s,ox,oy,key){const P=TT_POSE[pk],A=TT_POSE.wave.top,B=P.top,b=TT_HATART[key];if(!B||!b)return'';const r=B[2]/A[2];
+  const hx=B[0]+(b[0]-A[0])*r,hy=B[1]+(b[1]-A[1])*r;
+  return`<image href="img/wardrobe/hat-${key}.webp?v=1" x="${(ox+hx*s).toFixed(2)}" y="${(oy+hy*s).toFixed(2)}" width="${(b[2]*r*s).toFixed(2)}" height="${(b[3]*r*s).toFixed(2)}" preserveAspectRatio="none"/>`}
+const _tpB3=tpBuddy3;
+tpBuddy3=function(mood,outfit,o){const out=_tpB3(mood,outfit,o),W=tpMix(outfit);if(!W.img)return out;
+  const pk=TT_MOODPOSE[mood]||'thumbs',P=TT_POSE[pk];if(!P||P.noTop)return out;
+  const s=Math.min(120/P.w,132/P.h),ox=(120-P.w*s)/2,oy=128-P.h*s;
+  return out.replace(/<\/svg>$/,ttHatImg(pk,s,ox,oy,W.img)+'</svg>')};
+/* preload the art so swiping hats never flashes */
+['room','hat-cap','hat-mohb','hat-mohg','hat-bowh','hat-afro','hat-santa','coin'].forEach(n=>{const i=new Image();i.src=`img/wardrobe/${n}.webp?v=1`});
+
+const TT_COINIMG='<img src="img/wardrobe/coin.webp?v=1" alt="coins">';
+const TT_WTABS=[['body','Outfits'],['hat','Hats'],['face','Glasses'],['fur','Colors'],['looks','Looks']];
+function ttLooks(){const a=tpGet('looks',[]);return Array.isArray(a)?a:[]}
+function ttFavs(){const a=tpGet('wfav',[]);return Array.isArray(a)?a:[]}
+function ttLookKey(l){return['hat','face','body','fur'].map(k=>l[k]||'none').join('|')}
+/* lay the 720x1280 room out on any phone: room scaled to the screen width, tabs pinned to the top,
+   item card pinned to the bottom, Tappy's area centered between them; extra ceiling/floor art fills any gap */
+function ttWFit(){const el=$('ttwr');if(!el)return;const st=el.querySelector('.tt-wst');if(!st)return;
+  const pb=el.querySelector('.tt-wsb'),pt=el.querySelector('.tt-wst0');const sb=pb?pb.offsetHeight:0,stp=pt?pt.offsetHeight:0;
+  const W=el.clientWidth,H=el.clientHeight-sb,s=Math.min((H-stp-14)/1262,W/660),ox=(W-720*s)/2;
+  const tabT=stp+4,aTop=tabT+84*s,aBot=H-10-214*s;
+  let oy=(aTop+aBot)/2-576*s;oy=Math.max(oy,aTop-92*s);
+  el.style.backgroundSize=`${720*s}px ${2000*s}px`;el.style.backgroundPosition=`${ox}px ${oy-300*s}px`;
+  st.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
+  st.style.setProperty('--cl',Math.max(0,-ox/s)+'px');st.style.setProperty('--ct','0px');
+  st.style.setProperty('--tt',((tabT-oy)/s)+'px');st.style.setProperty('--ctop',((H-10-207*s-oy)/s)+'px')}
+addEventListener('resize',()=>ttWFit());
+
+ttWardrobe=function(cat){ttFanClose();document.querySelectorAll('.tt-sheet,.tt-ov').forEach(e=>e.remove());const S=tpStats(),w=ttWardGet();
+  TW={cat:cat||'hat',sel:{...w},seen0:+tpGet('wardSeen',1)||1,look:0};tpSet0('wardSeen',S.level);
+  const el=document.createElement('div');el.className='tt-ov tt-wr v5';el.id='ttwr';el.setAttribute('role','dialog');el.setAttribute('aria-label','Wardrobe');
+  el.innerHTML=`<i class="tt-wsb" style="position:absolute;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);visibility:hidden"></i><i class="tt-wst0" style="position:absolute;left:0;top:0;width:1px;height:env(safe-area-inset-top);visibility:hidden"></i><div class="tt-wst">
+  <nav class="tt-wtabs" aria-label="Wardrobe sections">${TT_WTABS.map(([c,n])=>`<button class="tt-wtab t-${c}" data-act="ttwcat" data-v="${c}">${n}</button>`).join('')}</nav>
+  <div class="tt-wcnt"><span class="tt-wpill"><span id="ttwstar">${(KD.kid&&KD.kid.stars)||0}</span><i>⭐</i></span><span class="tt-wpill"><span class="tt-coinv">${ttFmt(ttCoins())}</span>${TT_COINIMG}</span></div>
+  <button class="tt-wx" data-act="ttwclose" aria-label="Close wardrobe">${TT_IC.x}</button>
+  <button class="tt-wfav" id="ttwfav" data-act="ttwfav" aria-label="Favorite">🤍</button>
+  <button class="tt-wrnd" data-act="ttwrnd"><span>🪄</span>Randomize outfit</button>
+  ${TT_WCAT.map(([c,n,ic])=>`<button class="tt-wcat c-${c}" data-act="ttwcat" data-v="${c}" aria-label="${n}">${ic}<span>${n}</span></button>`).join('')}
+  <button class="tt-wrpet" id="ttwrpet" data-act="ttwpet" aria-label="Tap ${esc(TP_NAME)}"></button>
+  <button class="tt-wsave" data-act="ttwsave">Save Look</button>
+  <div class="tt-wrcard" id="ttwrcard"></div></div>`;
+  document.body.appendChild(el);ttWFit();requestAnimationFrame(ttWFit);ttWRender();
+  const pet=el.querySelector('#ttwrpet');let sx=null;pet.addEventListener('pointerdown',e=>{sx=e.clientX});pet.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){pet._sw=1;ttWStep(dx<0?1:-1)}})};
+
+const _ttWRender=ttWRender;
+ttWRender=function(hop){const el=$('ttwr');if(!el||!TW)return;
+  el.querySelectorAll('.tt-wtab').forEach(b=>{const on=b.dataset.v===TW.cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const fav=$('ttwfav');
+  if(TW.cat==='looks'){const L=ttLooks(),n=L.length,pet=$('ttwrpet');
+    el.querySelectorAll('.tt-wcat').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed',false)});
+    if(fav){fav.style.visibility='hidden'}
+    if(!n){pet.innerHTML=tpBuddy('wave',ttOutfitOf(ttWardGet(),tpStats().level),{skin:ttWardGet().fur});
+      $('ttwrcard').innerHTML=`<div class="tt-card"><div class="g"><b>No saved looks yet</b><span class="tt-wempty">Dress ${esc(TP_NAME)} up, then tap Save Look.</span></div></div>`;return}
+    TW.look=Math.min(TW.look,n-1);const lk=L[TW.look],cur=ttLookKey(ttWardGet())===ttLookKey(lk),L2=tpStats().level;
+    pet.innerHTML=tpBuddy('wave',ttOutfitOf(lk,L2),{skin:lk.fur});if(hop){pet.classList.remove('hop');void pet.offsetWidth;pet.classList.add('hop')}
+    $('ttwrcard').innerHTML=`<div class="tt-card"><button class="tt-arr" data-act="ttwprev" aria-label="Previous">${TT_CHEV('l')}</button><div class="g"><b>Look ${TW.look+1}</b>${cur?'<span class="tt-cb on">WEARING ✓</span>':'<button class="tt-cb" data-act="ttwact">WEAR</button>'}<small>${TW.look+1} of ${n}</small></div><button class="tt-arr" data-act="ttwnext" aria-label="Next">${TT_CHEV('r')}</button></div>`;
+    el.querySelectorAll('.tt-coinv').forEach(e=>e.textContent=ttFmt(ttCoins()));return}
+  _ttWRender(hop);
+  if(fav){fav.style.visibility='';const id=TW.sel[TW.cat],on=id&&id!=='none'&&ttFavs().includes(TW.cat+':'+id);fav.classList.toggle('on',!!on);fav.textContent=on?'💖':'🤍';fav.setAttribute('aria-pressed',!!on);fav.setAttribute('aria-label',on?'Remove from favorites':'Add to favorites')}
+  const pet=$('ttwrpet');if(pet&&!pet.classList.contains('myst')){const sel=TW.sel,outfit=['hat','face','body'].map(k=>sel[k]).filter(x=>x&&x!=='none').join('+')||'none';pet.innerHTML=tpBuddy('wave',outfit,{skin:sel.fur,eye:ttEyeC(sel.eyes)})}
+  const c=$('ttwrcard');if(c)c.innerHTML=c.innerHTML.replace(/ ?🪙/g,TT_COINIMG)};
+
+const _ttWStep=ttWStep;
+ttWStep=function(d){if(TW&&TW.cat==='looks'){const n=ttLooks().length;if(!n)return;TW.look=(TW.look+d+n)%n;tpTone(d>0?880:740,'sine',.07);ttWRender(true);return}_ttWStep(d)};
+const _ttwcat=KACT.ttwcat;
+KACT.ttwcat=(b,id,v)=>{if(!TW)return;if(v==='looks'){const L=tpStats().level,w=ttWardGet(),pc=TW.cat;if(pc!=='looks'&&!ttOwnedIt(ttWFind(pc,TW.sel[pc]),L))TW.sel[pc]=w[pc];TW.cat='looks';TW.look=0;tpTone(660,'triangle',.06);ttWRender(true);return}
+  if(TW.cat==='looks'){TW.cat=v;TW.sel={...ttWardGet()};tpTone(660,'triangle',.06);ttWRender(true);return}_ttwcat(b,id,v)};
+const _ttwact=KACT.ttwact;
+KACT.ttwact=()=>{if(!TW)return;if(TW.cat!=='looks'){_ttwact();return}const lk=ttLooks()[TW.look];if(!lk)return;
+  ['hat','face','body','fur'].forEach(k=>{const id=lk[k]||'none';const it=k==='fur'?ttWFind('fur',id):(id==='none'?{lv:1,price:0}:ttWFind(k,id));if(id==='none'||ttOwnedIt(it,tpStats().level))ttEquip(k,id)});
+  TW.sel={...ttWardGet()};tpChime();ttWRender(true)};
+KACT.ttwsave=()=>{if(!TW)return;const w=ttWardGet(),lk={hat:w.hat||'none',face:w.face||'none',body:w.body||'none',fur:w.fur||'blue'};
+  let L=ttLooks().filter(x=>ttLookKey(x)!==ttLookKey(lk));L.unshift(lk);L=L.slice(0,12);tpSet0('looks',L);tpChime();
+  const p=$('ttwrpet');if(p){for(let k=0;k<6;k++){const s=document.createElement('i');s.className='tp-spark';s.style.cssText=`background:${['#FFD84D','#FF5A47','#1FB65A','#7C5CFF','#ff9fc4','#32ade6'][k]};--x:${Math.cos(k)*120}px;--y:${Math.sin(k)*120-40}px`;p.appendChild(s);setTimeout(()=>s.remove(),1100)}}
+  toast('Look saved! Find it under Looks.')};
+KACT.ttwfav=()=>{if(!TW||TW.cat==='looks')return;const id=TW.sel[TW.cat];if(!id||id==='none')return;const k=TW.cat+':'+id;let F=ttFavs();const on=F.includes(k);F=on?F.filter(x=>x!==k):[...F,k];tpSet0('wfav',F);tpTone(on?520:1047,'sine',.09);ttWRender()};
+KACT.ttwrnd=()=>{if(!TW)return;const L=tpStats().level,F=ttFavs(),pick=a=>a[Math.floor(Math.random()*a.length)];
+  ['hat','face','body','fur'].forEach(c=>{const own=ttWItems(c).filter(it=>ttOwnedIt(it,L));if(!own.length)return;const fv=own.filter(it=>F.includes(c+':'+it.id));const it=fv.length&&Math.random()<.6?pick(fv):pick(own);ttEquip(c,it.id)});
+  TW.sel={...ttWardGet()};if(TW.cat==='looks')TW.cat='hat';tpTone(784,'triangle',.08);tpTone(1175,'triangle',.1,.08);ttWRender(true)};
+
 
 }
 </script>
