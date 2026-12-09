@@ -10,9 +10,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Tapsolutely · Tap it. Know it.</title>
-<meta name="description" content="NFC stickers and a free app. Stick one where the chore happens, tap it, and everyone knows it's done.">
+<meta name="description" content="NFC chore stickers and a family app. Kids tap when it's done, earn stars toward rewards you choose, and you stop asking.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Geist:wght@400;500;600;700&display=swap">
 <style>
 
 /* VOICE: a shipped, premium iOS app — quiet, precise, reassuring; delight saved for the check-off
@@ -397,247 +398,236 @@ body.kid .tabs .tab.on{color:#7c3aed}
 .packcta>svg:first-child{color:var(--brand);flex:none}.packcta span{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.packcta b{font-size:16px}.packcta small{font-size:13px;color:var(--mute)}.packcta>svg:last-child{color:var(--mute)}
 
 /* ===== homepage (signed-out) ===== */
-
-#lp{--ink:#0b0b12;--mute:#5d5d6b;--brand:#2f5bff;--brand2:#6d5dfc;--line:rgba(11,11,18,.1);--card:#fff;--soft:#eef0ff;--soft2:#f6f6fb;
---serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif}
-#lp *{box-sizing:border-box;margin:0;padding:0}
-#lp{font:16px/1.5 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-#lp a{color:inherit;text-decoration:none}
-#lp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#lp svg{display:block;flex:none}
-#lp .l-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-#lp h1,#lp h2,#lp h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08}
-#lp h2{font-size:clamp(30px,7.4vw,48px)}
-#lp h3{font-size:clamp(26px,6.4vw,36px)}
-#lp .l-lead{color:var(--mute);font-size:15px;line-height:1.6;max-width:520px}
-#lp .l-pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
-#lp .l-pill:hover{background:var(--ink);color:#fff}
-#lp .l-pill.l-solid{background:var(--ink);color:#fff}
-#lp .l-pill.l-solid:hover{background:#2a2a36}
-#lp .l-pill.l-white{background:#fff;color:var(--ink);border-color:#fff}
-#lp .l-pill.l-big{padding:14px 24px;font-size:16px}
-#lp .l-hdr{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .25s,box-shadow .25s}
-#lp .l-hdr.l-sc{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}
-#lp .l-hdr .l-wrap{display:flex;align-items:center;justify-content:space-between;height:64px;padding-top:env(safe-area-inset-top)}
-#lp .l-logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.02em}
-#lp .l-mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(47,91,255,.35)}
-#lp .l-hdr-r{display:flex;align-items:center;gap:10px}
-#lp .l-hdr-r .l-pill{padding:7px 14px;font-size:13px;display:none}
-#lp .l-burger{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
-#lp .l-burger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;margin:3.5px 0;transition:transform .3s}
-@media(min-width:700px){#lp .l-hdr-r .l-pill{display:inline-flex}}
-#lp .l-menu{position:fixed;inset:0;z-index:50;background:#0b0b12;color:#fff;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .28s,transform .32s cubic-bezier(.2,.9,.25,1),visibility 0s .32s}
-#lp .l-menu.l-open{opacity:1;visibility:visible;transform:none;transition:opacity .28s,transform .32s cubic-bezier(.2,.9,.25,1)}
-#lp .l-menu-top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:env(safe-area-inset-top) 20px 0;flex:none}
-#lp .l-menu-top .l-pill{padding:7px 14px;font-size:13px}
-#lp .l-mx{width:44px;height:44px;display:grid;place-items:center;color:#fff}
-#lp .l-menu-body{flex:1;overflow-y:auto;padding:8px 20px calc(28px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto}
-#lp .l-acct{background:#1b1b26;border-radius:20px;padding:18px;margin:6px 0 26px}
-#lp .l-acct p{font-size:13px;color:#a6a6b8;margin-bottom:12px}
-#lp .l-acct .l-who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-#lp .l-acct .l-who b{display:block;font-size:17px}
-#lp .l-acct .l-who small{color:#a6a6b8;font-size:13px}
-#lp .l-acct .l-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center}
-#lp .l-login{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:17px}
-#lp .l-signup{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:14px;border:1.5px solid #3a3a4a;color:#fff;font-weight:600;font-size:15px;margin-top:10px}
-#lp .l-kidlink{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:14px;color:#ffd43b;font-weight:600}
-#lp .l-mg{margin-bottom:24px}
-#lp .l-mg h6{font-size:12px;font-weight:600;color:#8a8a9c;margin-bottom:6px;letter-spacing:.02em}
-#lp .l-mg a{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:17px;color:#f1f1f6}
-#lp .l-mg a:hover{color:#9db0ff}
-#lp .l-soon{font-size:11px;font-weight:600;color:#9db0ff;background:rgba(101,131,255,.16);border-radius:999px;padding:3px 9px}
-#lp .l-menu-foot{font-size:12px;color:#6d6d80;text-align:center;padding-top:8px}
-#lp .l-menu .l-mg,#lp .l-menu .l-acct{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-#lp .l-menu.l-open .l-mg,#lp .l-menu.l-open .l-acct{opacity:1;transform:none}
-#lp .l-menu.l-open .l-acct{transition-delay:.05s}
-#lp .l-menu.l-open .l-mg:nth-of-type(2){transition-delay:.1s}
-#lp .l-menu.l-open .l-mg:nth-of-type(3){transition-delay:.14s}
-#lp .l-menu.l-open .l-mg:nth-of-type(4){transition-delay:.18s}
-#lp .l-hero{background:radial-gradient(120% 70% at 50% 0%,#dfe3ff 0%,#eef0ff 45%,#fff 100%);padding:108px 0 30px;text-align:center;overflow:hidden}
-#lp .l-badge{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;margin-bottom:18px}
-#lp .l-badge i{color:var(--brand)}
-#lp .l-hero h1{font-size:clamp(46px,13vw,86px);margin-bottom:16px}
-#lp .l-hero .l-lead{margin:0 auto 10px;font-size:16px}
-#lp .l-avail{font-size:12px;color:var(--mute);margin:14px 0 6px}
-#lp .l-devs{display:flex;justify-content:center;gap:16px;color:var(--ink);margin-bottom:22px;opacity:.85}
-#lp .l-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#lp .l-stage{position:relative;height:520px;margin-top:38px}
-#lp .l-phone{position:absolute;left:50%;top:0;width:250px;height:510px;margin-left:-125px;background:#0b0b12;border-radius:42px;padding:9px;box-shadow:0 30px 60px -20px rgba(30,40,120,.35),0 0 0 1px rgba(0,0,0,.05)}
-#lp .l-scr{width:100%;height:100%;background:#f2f2f7;border-radius:34px;overflow:hidden;position:relative;text-align:left;font-size:11px}
-#lp .l-notch{position:absolute;top:8px;left:50%;width:74px;height:21px;margin-left:-37px;background:#0b0b12;border-radius:12px;z-index:2}
-#lp .l-sb{display:flex;justify-content:space-between;padding:12px 20px 0;font-weight:600;font-size:10px}
-#lp .l-ap{padding:14px 13px}
-#lp .l-ap .l-hi{font-size:21px;font-weight:700;letter-spacing:-.02em}
-#lp .l-ap .l-sub{color:#6c6c73;font-size:10px;margin-bottom:10px}
-#lp .l-ring{background:#fff;border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;margin-bottom:9px}
-#lp .l-ring svg{transform:rotate(-90deg)}
-#lp .l-ring b{font-size:13px;display:block}
-#lp .l-ring small{color:#6c6c73;font-size:10px}
-#lp .l-rows{background:#fff;border-radius:14px;overflow:hidden}
-#lp .l-rw{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(60,60,67,.1)}
-#lp .l-rw:last-child{border:0}
-#lp .l-tl{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
-#lp .l-rw .l-g{flex:1}
-#lp .l-rw b{display:block;font-size:11px}
-#lp .l-rw small{color:#6c6c73;font-size:9.5px}
-#lp .l-st{font-size:9px;font-weight:700;border-radius:999px;padding:3px 7px}
-#lp .l-st.l-ok{background:rgba(52,199,89,.15);color:#178a43}
-#lp .l-st.l-due{background:rgba(47,91,255,.1);color:#2f5bff}
-#lp .l-st.l-late{background:rgba(255,59,48,.12);color:#d92419}
-#lp .l-coin{position:absolute;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9ebf5 70%);box-shadow:0 18px 40px -12px rgba(20,30,90,.35),inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;left:calc(50% - 200px);top:250px}
-#lp .l-coin .l-in{width:80px;height:80px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-#lp .l-coin::after,#lp .l-coin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--brand);opacity:0;animation:lprip 2.6s infinite}
-#lp .l-coin::before{animation-delay:1.3s}
-@keyframes lprip{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.6);opacity:0}}
-#lp .l-toast{position:absolute;left:calc(50% + 40px);top:110px;background:#fff;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px -10px rgba(20,30,90,.3);text-align:left;width:210px;animation:lpfl 5s ease-in-out infinite}
-#lp .l-toast b{display:block;font-size:13px}
-#lp .l-toast small{font-size:11.5px;color:var(--mute)}
-#lp .l-toast .l-ok{width:30px;height:30px;border-radius:50%;background:#34c759;color:#fff;display:grid;place-items:center}
-@keyframes lpfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media(max-width:560px){#lp .l-stage{height:560px}
-#lp .l-coin{left:auto;right:-6px;top:56px;width:92px;height:92px}
-#lp .l-coin .l-in{width:62px;height:62px}
-#lp .l-toast{left:50%;margin-left:-110px;top:452px;width:220px}}
-#lp .l-facts{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 6px;justify-content:center}
-#lp .l-facts::-webkit-scrollbar{display:none}
-#lp .l-fact{flex:none;display:flex;align-items:center;gap:8px;background:var(--soft2);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600}
-#lp .l-fact i{color:var(--brand)}
-@media(max-width:700px){#lp .l-facts{justify-content:flex-start}}
-#lp .l-sec{padding:76px 0}
-#lp .l-sec.l-tint{background:linear-gradient(180deg,#fff,#f1f2ff 30%,#f1f2ff 70%,#fff)}
-#lp .l-head{margin-bottom:34px}
-#lp .l-head .l-lead{margin-top:12px}
-#lp .l-feat{display:grid;gap:26px;align-items:center;margin-bottom:72px}
-#lp .l-feat:last-child{margin-bottom:0}
-@media(min-width:820px){#lp .l-feat{grid-template-columns:1fr 1fr;gap:60px}
-#lp .l-feat.l-rev .l-vis{order:2}}
-#lp .l-vis{border-radius:26px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden;padding:26px}
-#lp .l-feat h3{margin-bottom:14px}
-#lp .l-feat .l-lead{margin-bottom:20px}
-#lp .l-v1{background:linear-gradient(160deg,#e4e8ff,#f6f2ff)}
-#lp .l-v2{background:linear-gradient(160deg,#ffe4ec,#fff4f2)}
-#lp .l-v3{background:linear-gradient(160deg,#fff1cf,#fff9ec)}
-#lp .l-v4{background:linear-gradient(160deg,#dcf5e6,#f1fbf4)}
-#lp .l-v5{background:linear-gradient(160deg,#e0f2ff,#f3f8ff)}
-#lp .l-mc{background:#fff;border-radius:18px;box-shadow:0 14px 34px -14px rgba(20,30,90,.25);padding:14px 16px;width:100%;max-width:300px}
-#lp .l-mc+.l-mc{margin-top:12px}
-#lp .l-mrow{display:flex;align-items:center;gap:11px}
-#lp .l-mrow b{display:block;font-size:14px}
-#lp .l-mrow small{display:block;color:var(--mute);font-size:12.5px}
-#lp .l-ti{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
-#lp .l-stack{width:100%;display:flex;flex-direction:column;align-items:center}
-#lp .l-bub{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 26px -12px rgba(20,30,90,.25);width:100%;max-width:300px;margin-top:10px;font-size:13px}
-#lp .l-bub b{display:block}
-#lp .l-bub small{color:var(--mute)}
-#lp .l-bub .l-ti{width:30px;height:30px;border-radius:9px}
-#lp .l-when{margin-left:auto;font-size:11px;color:var(--mute);white-space:nowrap}
-#lp .l-codebox{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
-#lp .l-codebox span{width:44px;height:54px;border-radius:14px;background:#fff7e8;display:grid;place-items:center;font:800 24px ui-rounded,"SF Pro Rounded",Nunito,var(--sans);color:#3a2300}
-#lp .l-kidt{font:800 18px ui-rounded,"SF Pro Rounded",Nunito,var(--sans);text-align:center}
-#lp .l-bar{height:10px;border-radius:99px;background:#f1ece0;overflow:hidden;margin-top:8px}
-#lp .l-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd43b,#ff9f0a)}
-#lp .l-ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
-#lp .l-ph2 div{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden}
-#lp .l-ph2 svg{position:absolute;inset:0;width:100%;height:100%}
-#lp .l-ph2 small{z-index:1;position:absolute;left:7px;top:7px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px}
-#lp .l-bef{background:repeating-linear-gradient(45deg,#c9c2b5 0 6px,#d6cfc2 6px 12px)}
-#lp .l-aft{background:linear-gradient(160deg,#f4f1ea,#e9e4da)}
-#lp .l-aft::after{content:"";position:absolute;inset:30% 22%;border-radius:8px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.08)}
-#lp .l-btns{display:flex;gap:8px}
-#lp .l-btns span{flex:1;text-align:center;border-radius:10px;padding:9px;font-weight:700;font-size:13px}
-#lp .l-ins .l-r{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
-#lp .l-ins .l-r span{width:54px}
-#lp .l-ins .l-r div{flex:1;height:12px;border-radius:99px;background:#eef0f6;overflow:hidden}
-#lp .l-ins .l-r div i{display:block;height:100%;border-radius:99px}
-#lp .l-ins .l-r em{font-style:normal;color:var(--mute);width:22px;text-align:right}
-#lp .l-steps{display:grid;gap:14px}
-@media(min-width:820px){#lp .l-steps{grid-template-columns:repeat(3,1fr)}}
-#lp .l-step{background:var(--soft2);border-radius:22px;padding:24px}
-#lp .l-step .l-n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:16px}
-#lp .l-step h4{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:6px}
-#lp .l-step p{color:var(--mute);font-size:14.5px}
-#lp .l-car-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
-#lp .l-arrows{display:flex;gap:6px;flex:none}
-#lp .l-arrows button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
-#lp .l-arrows button:hover{border-color:var(--ink)}
-#lp .l-car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 20px 10px;scroll-padding:0 20px}
-#lp .l-car::-webkit-scrollbar{display:none}
-@media(min-width:1120px){#lp .l-car{padding-left:calc((100vw - 1080px)/2 + 20px);scroll-padding-left:calc((100vw - 1080px)/2 + 20px)}}
-#lp .l-spot{flex:none;width:240px;scroll-snap-align:start;border-radius:22px;padding:20px;min-height:230px;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden}
-#lp .l-spot .l-ti{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22)}
-#lp .l-spot h5{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:auto;line-height:1.1}
-#lp .l-spot p{font-size:13.5px;opacity:.9;margin-top:6px}
-#lp .l-plans{display:grid;gap:14px}
-@media(min-width:860px){#lp .l-plans{grid-template-columns:repeat(3,1fr)}}
-#lp .l-plan{border:1.5px solid var(--line);border-radius:24px;padding:24px;background:#fff;display:flex;flex-direction:column}
-#lp .l-plan.l-hot{border-color:var(--ink);box-shadow:0 20px 40px -24px rgba(20,30,90,.35)}
-#lp .l-plan .l-tg{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:10px;min-height:18px}
-#lp .l-plan h4{font-family:var(--serif);font-weight:400;font-size:28px}
-#lp .l-plan .l-pr{font-size:15px;color:var(--mute);margin:6px 0 16px}
-#lp .l-plan .l-pr b{font-size:30px;color:var(--ink);font-weight:700;letter-spacing:-.02em}
-#lp .l-plan ul{list-style:none;margin-bottom:22px;flex:1}
-#lp .l-plan li{display:flex;gap:9px;font-size:14.5px;padding:6px 0}
-#lp .l-plan li i{color:var(--brand);margin-top:2px}
-#lp .l-plan .l-pill{justify-content:center}
-#lp .l-note{display:flex;gap:8px;align-items:flex-start;background:#fff6e5;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4;margin:-8px 0 18px}
-#lp .l-note svg{margin-top:1px}
-#lp .l-pack{margin-top:14px;display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:24px;padding:20px 22px;flex-wrap:wrap}
-#lp .l-pack .l-ti{width:50px;height:50px;border-radius:50%;background:var(--brand)}
-#lp .l-pack .l-g{flex:1;min-width:180px}
-#lp .l-pack b{font-size:17px;display:block}
-#lp .l-pack small{color:#b9b9c9;font-size:14px}
-#lp .l-biz{background:#0b0b12;color:#fff;border-radius:32px;padding:44px 22px;margin:0 12px}
-@media(min-width:820px){#lp .l-biz{padding:64px 56px;margin:0 auto;max-width:1120px}}
-#lp .l-biz .l-lead{color:#b9b9c9}
-#lp .l-dev{display:inline-flex;font-size:12px;font-weight:700;color:#9db0ff;background:rgba(101,131,255,.16);border-radius:999px;padding:5px 12px;margin-bottom:16px}
-#lp .l-ind{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0}
-@media(min-width:820px){#lp .l-ind{grid-template-columns:repeat(4,1fr)}}
-#lp .l-ind>*{background:#1b1b26;border-radius:18px;padding:16px;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:12px}
-#lp .l-ind .l-ti{width:38px;height:38px}
-#lp .l-roles{display:grid;gap:10px;margin-bottom:28px}
-@media(min-width:820px){#lp .l-roles{grid-template-columns:repeat(3,1fr)}}
-#lp .l-roles div{border:1px solid #2a2a38;border-radius:18px;padding:16px}
-#lp .l-roles b{display:block;margin-bottom:4px}
-#lp .l-roles small{color:#a6a6b8;font-size:13.5px}
-#lp .l-faq{max-width:760px}
-#lp details{border-bottom:1px solid var(--line)}
-#lp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:16px;cursor:pointer}
+#lp{display:none}
+#lp [id]{scroll-margin-top:84px}
+#lp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#lp img{max-width:100%}
+#lp h4{margin:0}
+#lp .n-acct{display:block;width:100%;margin-top:12px;text-align:center;font-weight:600;font-size:15px;color:var(--b);text-decoration:underline;text-underline-offset:3px}
+#lp .n-foot button{display:block;color:#b9bdc7;margin-bottom:9px;font-size:15px;text-align:left}
+#lp .n-foot button:hover{color:#fff}
+#lp .n-nav .n-login{font-weight:600;font-size:15px}
+#lp{color-scheme:light;--y:#FFD84D;--y2:#FFF3C4;--b:#0A6CFF;--bh:#0058e0;--k:#0d0f14;--m:#4f5562;--l:#e8e4d6;--w:#fff}
+#lp *{box-sizing:border-box;min-width:0}
+#lp{margin:0;background:var(--w);color:var(--k);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#lp a{color:inherit}
+#lp h1,#lp h2,#lp h3{margin:0;font-family:Fredoka,Geist,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1}
+#lp p{margin:0}
+#lp .n-pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+#lp .n-wrap{max-width:1200px;margin:0 auto}
+#lp .n-sec{padding-block:clamp(72px,10vw,128px)}
+#lp h2{font-size:clamp(38px,5vw,66px)}
+#lp .n-sub{color:var(--m);font-size:clamp(17px,1.5vw,20px);max-width:34em;margin-top:18px}
+#lp .n-pill{display:inline-block;background:var(--b);color:#fff;padding:0 .2em .04em;border-radius:.22em;transform:rotate(-2deg)}
+#lp .n-pill.y{background:var(--y);color:var(--k)}
+#lp .n-btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:999px;background:var(--b);color:#fff;font:600 19px Fredoka,Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;box-shadow:0 5px 0 #0046b8;transition:transform .12s,box-shadow .12s}
+#lp .n-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #0046b8}
+#lp .n-btn.dk{background:var(--k);box-shadow:0 5px 0 #000}
+#lp .n-btn:focus-visible,#lp .n-tab:focus-visible,#lp summary:focus-visible{outline:3px solid var(--k);outline-offset:4px}
+#lp .n-tl{font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+#lp .n-ph{position:relative;container-type:inline-size}
+#lp .n-rim{border-radius:16.6cqw;padding:1.25cqw;background:linear-gradient(140deg,#62666e 0%,#2b2e34 28%,#4d5159 50%,#1f2125 74%,#3d4148 100%);box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.2),0 3cqw 6cqw -2cqw rgba(0,0,0,.35),0 14cqw 22cqw -8cqw rgba(40,30,0,.45)}
+#lp .n-ph.lt .n-rim{background:linear-gradient(140deg,#fbfbfc 0%,#c9ccd3 30%,#eef0f3 52%,#b7bbc3 76%,#e3e5e9 100%);box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.7),0 3cqw 6cqw -2cqw rgba(0,0,0,.25),0 14cqw 22cqw -8cqw rgba(40,30,0,.4)}
+#lp .n-bez{background:#000;border-radius:15.4cqw;padding:3.1cqw}
+#lp .n-scr{position:relative;border-radius:12.4cqw;overflow:hidden;background:#f2f2f7}
+#lp .n-scr img{display:block;width:100%;height:auto}
+#lp .n-di{position:absolute;top:2.2cqw;left:50%;transform:translateX(-50%);width:28cqw;height:8.2cqw;border-radius:9cqw;background:#000}
+#lp .n-hi{position:absolute;bottom:1.7cqw;left:50%;transform:translateX(-50%);width:33cqw;height:1.25cqw;border-radius:1cqw;background:rgba(0,0,0,.8)}
+#lp .n-shn{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 34%);pointer-events:none}
+#lp .n-ky{position:absolute;width:1.3cqw;border-radius:.7cqw;background:linear-gradient(90deg,#1c1e22,#5d626a 55%,#2a2d33)}
+#lp .n-ph.lt .n-ky{background:linear-gradient(90deg,#a9adb5,#f4f5f7 55%,#bfc2c9)}
+#lp .n-ky.a{left:-.8cqw;top:17%;height:5.5%}
+#lp .n-ky.u{left:-.8cqw;top:26%;height:10%}
+#lp .n-ky.d{left:-.8cqw;top:38.5%;height:10%}
+#lp .n-ky.p{right:-.8cqw;top:29%;height:15%}
+#lp .n-ky.c{right:-.6cqw;top:57%;height:8%;width:1cqw}
+#lp .n-bar{background:var(--k);color:#fff;font-size:14px;text-align:center;padding-block:10px;font-weight:500}
+#lp nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--y);border-bottom:2px solid var(--k)}
+#lp .n-nav{display:flex;align-items:center;gap:30px;height:70px}
+#lp .n-logo{display:flex;align-items:center;gap:10px;font:700 23px Fredoka,Geist,sans-serif;text-decoration:none}
+#lp .n-logo svg{width:32px;height:32px}
+#lp .n-links{display:flex;gap:26px;font-weight:600;font-size:15px;margin-left:10px}
+#lp .n-links a{text-decoration:none}
+#lp .n-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#lp .n-nav .n-right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:600}
+#lp .n-nav .n-login{text-decoration:none}
+#lp .n-nav .n-btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 3px 0 #000}
+#lp .n-hero{background:var(--y);overflow:hidden}
+#lp .n-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px)}
+#lp h1{font-size:clamp(54px,7vw,100px);line-height:.95}
+#lp .n-hero .n-sub{color:#3b3a33;margin-top:24px}
+#lp .n-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
+#lp .n-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:28px;padding-bottom:clamp(48px,6vw,88px)}
+#lp .n-meta span{background:rgba(255,255,255,.65);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+#lp .n-art{position:relative;height:clamp(520px,52vw,660px);align-self:end}
+#lp .n-art .n-ph{position:absolute;width:clamp(220px,21vw,280px)}
+#lp .n-art .n-p1{left:4%;bottom:-70px;transform:rotate(-7deg)}
+#lp .n-art .n-p2{right:2%;bottom:-24px;transform:rotate(6deg)}
+#lp .n-art .n-stk{position:absolute;width:clamp(100px,10vw,132px);left:calc(50% - 66px);top:-1%;z-index:3;transform:rotate(-10deg);filter:drop-shadow(0 16px 20px rgba(0,0,0,.25))}
+#lp .n-badge{position:absolute;z-index:4;background:#fff;border-radius:999px;padding:10px 18px;font:600 17px Fredoka,Geist,sans-serif;box-shadow:0 10px 24px rgba(60,45,0,.18);white-space:nowrap}
+#lp .n-bd1{left:0;top:13%;transform:rotate(-4deg)}
+#lp .n-bd2{right:-3%;top:21%;transform:rotate(4deg)}
+@media(prefers-reduced-motion:no-preference){#lp .n-stk.wob{animation:lp-wob 3.2s ease-in-out infinite}
+@keyframes lp-wob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-4deg) translateY(-8px)}}}
+#lp .n-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+#lp .n-st{border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+#lp .n-st .n-pic{position:relative;height:300px;overflow:hidden}
+#lp .n-st .n-pic svg{position:absolute;inset:0;width:100%;height:100%}
+#lp .n-st .n-pic .n-ph{position:absolute;width:62%;left:19%;top:26px}
+#lp .n-st .n-tx{padding:26px 28px 30px}
+#lp .n-st h3{font-size:28px}
+#lp .n-st p{margin-top:8px}
+#lp .n-s1{background:var(--b);color:#fff}
+#lp .n-s1 p{color:#dbe8ff}
+#lp .n-s2{background:var(--y)}
+#lp .n-s2 p{color:#4a4630}
+#lp .n-s3{background:var(--k);color:#fff}
+#lp .n-s3 p{color:#b9bdc7}
+#lp .n-qs{background:var(--b);color:#fff}
+#lp .n-qs .n-sub{color:#d6e5ff}
+#lp .n-qg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+#lp .n-qa{display:grid;gap:14px}
+#lp .n-qa div{background:#fff;color:var(--k);border-radius:24px 24px 24px 8px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+#lp .n-qa div:nth-child(even){transform:rotate(.8deg)}
+#lp .n-qa div:nth-child(odd){transform:rotate(-.6deg)}
+#lp .n-qa q{font:600 clamp(20px,2.1vw,27px)/1.15 Fredoka,Geist,sans-serif;quotes:none}
+#lp .n-qa span{background:var(--y);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+#lp .n-fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start;margin-top:52px}
+#lp .n-tabs{display:grid;gap:12px}
+#lp .n-tab{all:unset;cursor:pointer;display:block;border:2px solid var(--k);border-radius:22px;padding:18px 22px;background:#fff;transition:background .15s}
+#lp .n-tab b{font:600 22px Fredoka,Geist,sans-serif}
+#lp .n-tab p{color:var(--m);margin-top:6px;display:none}
+#lp .n-tab[aria-selected=true]{background:var(--y);box-shadow:0 5px 0 var(--k)}
+#lp .n-tab[aria-selected=true] p{display:block;color:#3b3a33}
+#lp .n-fs{display:flex;justify-content:center;background:var(--y2);border-radius:36px;padding:48px 20px 0;overflow:hidden;height:640px}
+#lp .n-fs .n-ph{width:min(300px,80%);transform:rotate(3deg);margin-top:6px}
+#lp .n-fdesc{display:none;color:var(--m);margin-top:14px}
+#lp .n-cmpw{background:var(--y2)}
+#lp .n-cmp{margin-top:44px;overflow-x:auto;background:#fff;border:2px solid var(--k);border-radius:28px}
+#lp table{width:100%;border-collapse:collapse;min-width:560px}
+#lp th,#lp td{text-align:left;padding:20px 22px;border-bottom:1.5px solid var(--l);vertical-align:top}
+#lp tr:last-child td{border-bottom:0}
+#lp th{font:600 18px Fredoka,Geist,sans-serif}
+#lp th.us{color:var(--b)}
+#lp td:first-child{font-weight:600;width:28%}
+#lp td{color:var(--m)}
+#lp td.us{color:var(--k);font-weight:500}
+#lp td.us::before{content:"✓ ";color:var(--b);font-weight:700}
+#lp .n-shop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+#lp .n-gm{background:var(--y);border-radius:32px;aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center}
+#lp .n-gm>svg{width:86%;height:86%}
+#lp .n-gm .n-ph{width:44%;transform:rotate(-3deg)}
+#lp .n-thumbs{display:flex;gap:12px;margin-top:12px}
+#lp .n-thumbs button{all:unset;cursor:pointer;width:84px;height:84px;border-radius:18px;background:var(--y2);border:2px solid transparent;overflow:hidden;display:grid;place-items:center}
+#lp .n-thumbs button[aria-pressed=true]{border-color:var(--k)}
+#lp .n-thumbs img{width:58%;border-radius:6px}
+#lp .n-thumbs svg{width:82%}
+#lp .n-box h2{font-size:clamp(34px,3.4vw,46px)}
+#lp .n-price{font:700 34px Fredoka,Geist,sans-serif;margin-top:12px}
+#lp .n-price small{font:500 16px Geist,sans-serif;color:var(--m)}
+#lp .n-inc{color:var(--m);margin-top:4px}
+#lp .n-choose{margin-top:28px;font-weight:600;font-size:15px}
+#lp .n-opt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;border:2px solid var(--l);border-radius:20px;padding:18px;margin-top:10px;cursor:pointer;background:#fff}
+#lp .n-opt:has(input:checked){border-color:var(--k);background:var(--y2)}
+#lp .n-opt input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--b)}
+#lp .n-opt b{display:block;font:600 19px Fredoka,Geist,sans-serif}
+#lp .n-opt small{display:block;color:var(--m);font-size:15px;margin-top:4px;line-height:1.45}
+#lp .n-opt .n-pp{font-weight:700;white-space:nowrap}
+#lp .n-cyc{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+#lp .n-cyc button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--l)}
+#lp .n-cyc button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+#lp .n-sum{margin-top:20px;border-top:2px dashed var(--l);padding-top:16px;display:grid;gap:8px}
+#lp .n-sum div{display:flex;justify-content:space-between;gap:16px}
+#lp .n-sum div span:last-child{font-weight:700;white-space:nowrap}
+#lp .n-sum .n-then{color:var(--m);font-size:15px}
+#lp .n-box .n-btn{width:100%;margin-top:22px;min-height:62px;font-size:21px}
+#lp .n-fine{color:var(--m);font-size:14px;margin-top:16px}
+#lp .n-need{display:flex;gap:12px;align-items:center;margin-top:22px;max-width:34em;background:rgba(255,255,255,.7);border-radius:18px;padding:12px 16px;font-size:15px;font-weight:500;color:#2b2a24}
+#lp .n-need svg{width:34px;height:34px;flex:none}
+#lp .n-stp{font:600 15px Geist,sans-serif;color:var(--b);margin-bottom:8px}
+#lp .n-trial{position:relative;margin-top:28px;background:var(--b);color:#fff;border-radius:24px;padding:20px 118px 22px 22px;box-shadow:0 5px 0 #0046b8}
+#lp .n-trial .n-stp2{font:600 14px Geist,sans-serif;color:#cfe0ff;margin:0}
+#lp .n-trial b{display:block;font:700 clamp(26px,2.6vw,32px)/1.05 Fredoka,Geist,sans-serif;margin-top:6px}
+#lp .n-trial small{display:block;font-size:15px;color:#e1ecff;margin-top:8px;line-height:1.45}
+#lp .n-tbadge{position:absolute;right:16px;top:50%;margin-top:-46px;width:92px;height:92px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;text-align:center;font:700 19px/1.05 Fredoka,Geist,sans-serif;box-shadow:0 4px 0 #c99a00;transform:rotate(8deg)}
+#lp .n-sum .n-free span:last-child{color:#fff;background:#1a9e4b;border-radius:999px;padding:1px 10px;font-size:14px}
+#lp .n-sum .n-tot{font-size:18px;font-weight:700;border-top:1px solid var(--l);padding-top:8px}
+#lp .n-req{margin-top:16px;background:var(--y);border-radius:16px;padding:14px 16px;font-weight:600;font-size:15px;line-height:1.45}
+#lp .n-incl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:15px}
+#lp .n-incl li::before{content:"✓  ";color:var(--b);font-weight:700}
+#lp .n-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#lp .n-trust div{background:var(--y2);border-radius:22px;padding:22px}
+#lp .n-trust b{display:block;font:600 20px Fredoka,Geist,sans-serif}
+#lp .n-trust span{color:#4a4630;font-size:15px}
+#lp .n-fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,90px)}
+#lp details{border:2px solid var(--k);border-radius:20px;margin-bottom:12px;background:#fff}
+#lp details[open]{background:var(--y2)}
+#lp summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;font:600 20px Fredoka,Geist,sans-serif}
 #lp summary::-webkit-details-marker{display:none}
-#lp summary svg{transition:transform .25s}
-#lp details[open] summary svg{transform:rotate(180deg)}
-#lp details p{color:var(--mute);font-size:15px;padding:0 0 20px;max-width:640px}
-#lp .l-cta{text-align:center;padding:84px 0 40px}
-#lp .l-cta .l-lead{margin:14px auto 26px}
-#lp .l-foot{background:linear-gradient(180deg,#fff 0%,#e4e6ff 18%,#b9bdff 100%);padding:70px 0 calc(30px + env(safe-area-inset-bottom))}
-#lp .l-foot .l-tagline{font-family:var(--serif);font-size:30px;line-height:1.1;margin:18px 0 10px;max-width:380px}
-#lp .l-fcols{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin:40px 0}
-@media(min-width:820px){#lp .l-fcols{grid-template-columns:repeat(4,1fr)}}
-#lp .l-fcols h6{font-size:14px;font-weight:700;margin-bottom:10px}
-#lp .l-fcols a{display:block;font-size:14px;color:#3a3a4c;padding:4px 0}
-#lp .l-fcols a:hover{color:var(--ink)}
-#lp .l-fcols a.l-pill{padding:8px 16px;color:var(--ink)}
-#lp .l-fbot{border-top:1px solid rgba(11,11,18,.12);padding-top:20px;font-size:12px;color:#4a4a5e;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-#lp .l-fbot a{text-decoration:underline}
-#lp .l-rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.25,1)}
-#lp .l-rv.l-in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){#lp .l-rv{opacity:1;transform:none}
-#lp .l-coin::after,#lp .l-coin::before,#lp .l-toast{animation:none}}
+#lp summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+#lp details[open] summary::after{content:"−"}
+#lp details p{color:#3b3a33;padding:0 22px 20px;max-width:40em}
+#lp .n-end{background:var(--y);text-align:center;position:relative;overflow:hidden}
+#lp .n-end h2{font-size:clamp(42px,6vw,80px);max-width:12em;margin:0 auto}
+#lp .n-end .n-sub{color:#3b3a33;margin:18px auto 0}
+#lp .n-end .n-ctas{justify-content:center}
+#lp .n-end .n-stk{position:absolute;width:150px;opacity:.95;filter:drop-shadow(0 14px 18px rgba(0,0,0,.2))}
+#lp .n-end .n-e1{left:4%;top:18%;transform:rotate(-14deg)}
+#lp .n-end .n-e2{right:5%;bottom:14%;transform:rotate(12deg);width:110px}
+#lp footer{background:var(--k);color:#fff;padding-block:56px}
+#lp .n-foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px;font-size:15px}
+#lp .n-foot h4{margin:0 0 14px;font:600 17px Fredoka,Geist,sans-serif}
+#lp .n-foot a{display:block;color:#b9bdc7;text-decoration:none;margin-bottom:9px}
+#lp .n-foot a:hover{color:#fff}
+#lp .n-foot a.logo{display:flex;color:#fff;margin:0}
+#lp .n-foot p{color:#b9bdc7;margin-top:14px;max-width:22em}
+#lp .n-copy{color:#8b909b;font-size:14px;margin-top:40px}
+#lp .n-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:2px solid var(--k);display:none;align-items:center;justify-content:space-between;gap:14px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .25s}
+#lp .n-sticky.on{transform:none}
+#lp .n-sticky b{display:block;font:600 17px Fredoka,Geist,sans-serif}
+#lp .n-sticky span{color:var(--m);font-size:14px}
+#lp .n-sticky .n-btn{min-height:48px;padding:0 22px;font-size:17px;box-shadow:0 3px 0 #0046b8}
+@media(max-width:980px){#lp .n-links{display:none}
+#lp .n-hg,#lp .n-qg,#lp .n-fg,#lp .n-shop,#lp .n-fq{grid-template-columns:minmax(0,1fr)}
+#lp .n-art{height:560px;max-width:620px;width:100%;margin:0 auto}
+#lp .n-steps{grid-template-columns:minmax(0,1fr)}
+#lp .n-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#lp .n-st .n-pic{height:auto;min-height:300px}
+#lp .n-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lp .n-foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lp .n-foot>div:first-child{grid-column:1/-1}
+#lp .n-tabs{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+#lp .n-tab{flex:none;padding:10px 16px;border-radius:999px;scroll-snap-align:start}
+#lp .n-tab b{font-size:17px}
+#lp .n-tab p{display:none!important}
+#lp .n-tab[aria-selected=true]{box-shadow:0 3px 0 var(--k)}
+#lp .n-fdesc{display:block}
+#lp .n-fg{margin-top:28px;gap:20px}
+#lp .n-fs{height:560px}}
+@media(max-width:700px){#lp .n-sticky{display:flex}
+#lp .n-nav .n-login{display:none}
+#lp .n-nav .n-btn{display:none}
+#lp .n-art{height:470px}
+#lp .n-art .n-ph{width:190px}
+#lp .n-art .n-p1{left:-2%;bottom:-60px}
+#lp .n-art .n-p2{right:-2%}
+#lp .n-art .n-stk{width:84px;left:calc(50% - 42px);top:4%}
+#lp .n-badge{font-size:14px;padding:8px 13px}
+#lp .n-bd2{top:2%;right:0}
+#lp .n-ctas .n-btn{width:100%}
+#lp .n-st{display:flex}
+#lp .n-qa div{flex-direction:column;align-items:flex-start;gap:10px}
+#lp .n-qa span{white-space:normal}
+#lp .n-trust{grid-template-columns:minmax(0,1fr)}
+#lp .n-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lp .n-thumbs button{width:70px;height:70px}
+#lp .n-end .n-stk{width:80px}
+#lp .n-end .n-e2{width:64px}
+#lp .n-fs{height:520px;border-radius:28px}}
 body.lplock{overflow:hidden}
-#lp{display:none;color-scheme:light;background:#fff;min-height:100vh}
 body.lpon #lp{display:block}
 body.lpon #root,body.lpon #tabbar{display:none!important}
 body.lpon{background:#fff}
-#lp .l-login,#lp .l-signup{cursor:pointer;font-family:inherit}
-#lp button.l-pill{font-family:inherit;cursor:pointer}
-#lp button.l-kidlink{width:100%}
-.lpback{display:inline-flex;align-items:center;gap:2px;color:var(--brand);font-weight:600;font-size:16px;margin:0 0 6px -4px;align-self:flex-start;min-height:40px}
-
-#lp .l-indb{transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}
-#lp .l-indb:hover{background:#252534}
-#lp .l-indb:active{transform:scale(.97)}
-#lp .l-go.l-cs{color:#8a8a9c}
-#lp .l-go{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#9db0ff;margin-top:-4px}
-
 
 /* ---- kids: Tappy, levels, games ---- */
 .tabs.k4>div{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -790,256 +780,189 @@ body.tp-lock{overflow:hidden}
 <body>
 <div id="root"></div>
 <div id="lp" aria-hidden="true">
-<header class="l-hdr" id="lp-hdr"><div class="l-wrap">
-  <a class="l-logo" href="#lp-top"><span class="l-mark"><i data-i="check" data-s="17" data-w="3.2"></i></span>tapsolutely</a>
-  <div class="l-hdr-r">
-    <a class="l-pill l-solid" href="#lp-plans">Get stickers</a>
-    <button class="l-burger" id="lp-open" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-  </div>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lp-logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#0A6CFF"/><path d="M71.6 49.8 A24 24 0 1 1 56.2 31.4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M36 54 L46 64 L76 27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="lp-sticker" viewBox="0 0 120 120"><defs><radialGradient id="lp-sg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a8bff"/><stop offset=".6" stop-color="#0A6CFF"/><stop offset="1" stop-color="#0050cc"/></radialGradient><linearGradient id="lp-gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="52" fill="url(#lp-sg)"/><path d="M84 60 A24 24 0 1 1 68.6 37.6" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><path d="M48 63 L57 72 L84 40" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="60" r="52" fill="url(#lp-gl)"/></symbol>
+ <symbol id="lp-pack" viewBox="0 0 400 400"><defs><filter id="lp-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3c2d00" flood-opacity=".25"/></filter><filter id="lp-sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0a2864" flood-opacity=".3"/></filter></defs><g filter="url(#lp-sh)"><rect x="70" y="52" width="260" height="296" rx="22" fill="#fff"/></g><g filter="url(#lp-sh2)"><use href="#lp-sticker" x="98" y="80" width="62" height="62"/><use href="#lp-sticker" x="169" y="80" width="62" height="62"/><use href="#lp-sticker" x="240" y="80" width="62" height="62"/><use href="#lp-sticker" x="98" y="152" width="62" height="62"/><use href="#lp-sticker" x="169" y="152" width="62" height="62"/><use href="#lp-sticker" x="240" y="152" width="62" height="62"/></g><line x1="98" y1="242" x2="302" y2="242" stroke="#e8e4d6" stroke-width="1.5"/><use href="#lp-logo" x="98" y="262" width="26" height="26"/><text x="132" y="281" font-family="Fredoka,Geist,sans-serif" font-weight="700" font-size="19" fill="#0d0f14">Tapsolutely</text><text x="98" y="316" font-family="Geist,sans-serif" font-size="13" fill="#4f5562">Starter pack · 6 NFC chore stickers</text></symbol>
+</svg>
 
-<nav class="l-menu" id="lp-menu" aria-label="Menu" aria-hidden="true">
-  <div class="l-menu-top">
-    <a class="l-pill l-white" href="#lp-plans" data-close>Get stickers</a>
-    <button class="l-mx" id="lp-close" aria-label="Close menu"><i data-i="x" data-s="26"></i></button>
-  </div>
-  <div class="l-menu-body">
-    <div class="l-acct">
-      <div class="l-who"><span class="l-av"><i data-i="user" data-s="20"></i></span><span><b>Your account</b><small>Home, family and business</small></span></div>
-      <button type="button" class="l-login" data-act="lplogin"><i data-i="lock" data-s="18" data-w="2.4"></i>Log in</button>
-      <button type="button" class="l-signup" data-act="lpsignup">Create a free account</button>
-      <button type="button" class="l-kidlink" data-act="lpkid"><i data-i="smile" data-s="17" data-w="2.4"></i>I'm a kid, I have a code</button>
-    </div>
-    <div class="l-mg"><h6>Tapsolutely</h6>
-      <a href="#lp-how" data-close>How it works</a>
-      <a href="#lp-features" data-close>Features</a>
-      <a href="#lp-plans" data-close>Plans &amp; pricing</a>
-      <a href="demo/home/">Try the home demo</a>
-      <a href="demo/caregiver.html">Try the Caregiver demo</a>
-    </div>
-    <div class="l-mg"><h6>For your business</h6>
-      <a href="demo/restaurants.html">Restaurants &amp; bars <span class="l-soon">See demo</span></a>
-      <a href="demo/cleaning.html">Cleaning companies <span class="l-soon">See demo</span></a>
-      <a href="demo/gyms.html">Gyms &amp; fitness <span class="l-soon">See demo</span></a>
-      <a href="demo/retail.html">Retail stores <span class="l-soon">See demo</span></a>
-      <a href="demo/hoa.html">HOAs &amp; apartments <span class="l-soon">See demo</span></a>
-      <a href="demo/security.html">Security companies <span class="l-soon">See demo</span></a>
-      <a href="demo/airbnb.html">Airbnb &amp; rental hosts <span class="l-soon">See demo</span></a>
-    </div>
-    <div class="l-mg"><h6>Help</h6>
-      <a href="#lp-faq" data-close>FAQ</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </div>
-    <p class="l-menu-foot">© 2026 Tapsolutely · tapsolutely.com</p>
-  </div>
+<div class="n-bar n-pad">Start with the $24.99 sticker pack (free US shipping). Then the Family app is free for 7 days.</div>
+<nav class="n-pad" aria-label="Main">
+ <div class="n-wrap n-nav">
+  <a class="n-logo" href="#lp-top"><svg aria-hidden="true"><use href="#lp-logo"/></svg>Tapsolutely</a>
+  <div class="n-links"><a href="#lp-how">How it works</a><a href="#lp-features">Family plan</a><a href="#lp-compare">Why a sticker</a><a href="#lp-faq">FAQ</a></div>
+  <div class="n-right"><button type="button" class="n-login" data-act="lplogin">Log in</button><a class="n-btn n-dk" href="#lp-shop">Shop · $24.99</a></div>
+ </div>
 </nav>
 
-<div id="lp-top">
-<section class="l-hero">
-  <div class="l-wrap">
-    <div class="l-badge"><i data-i="nfc" data-s="18" data-w="2.2"></i>NFC stickers + a free app</div>
-    <h1>Tap it.<br>Know it.</h1>
-    <p class="l-lead">Stick one where the chore happens. One tap logs who did it and when, so nobody has to ask "did anyone feed the dog?"</p>
-    <p class="l-avail">Works on iPhone, Android and the web. Nothing to download.</p>
-    <div class="l-ctas">
-      <a class="l-pill l-solid l-big" href="#lp-plans">Get the starter pack</a>
-      <a class="l-pill l-big" href="demo/home/">Try the demo</a>
-    </div>
-    <div class="l-stage">
-      <div class="l-phone"><div class="l-scr"><div class="l-notch"></div>
-        <div class="l-sb"><span>9:41</span><span>100%</span></div>
-        <div class="l-ap">
-          <div class="l-hi">Good morning</div><div class="l-sub">The Rivera home · Thursday</div>
-          <div class="l-ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" stroke="#e5e5ea" stroke-width="5" fill="none"/><circle cx="22" cy="22" r="18" stroke="#34c759" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="56"/></svg><span><b>3 of 6 done</b><small>3 still to do today</small></span></div>
-          <div class="l-rows">
-            <div class="l-rw"><span class="l-tl" style="background:#ff9500"><i data-i="paw" data-s="14"></i></span><span class="l-g"><b>Feed Max</b><small>Mia · 7:42 AM</small></span><span class="l-st l-ok">Done</span></div>
-            <div class="l-rw"><span class="l-tl" style="background:#ff2d55"><i data-i="pill" data-s="14"></i></span><span class="l-g"><b>Mom's meds</b><small>Dana · 8:02 AM</small></span><span class="l-st l-ok">Done</span></div>
-            <div class="l-rw"><span class="l-tl" style="background:#5856d6"><i data-i="tooth" data-s="14"></i></span><span class="l-g"><b>Brush teeth</b><small>Leo · 7:30 AM</small></span><span class="l-st l-ok">Done</span></div>
-            <div class="l-rw"><span class="l-tl" style="background:#34c759"><i data-i="leaf" data-s="14"></i></span><span class="l-g"><b>Water plants</b><small>Every 3 days</small></span><span class="l-st l-late">Missed</span></div>
-            <div class="l-rw"><span class="l-tl" style="background:#8e8e93"><i data-i="trash" data-s="14"></i></span><span class="l-g"><b>Trash out</b><small>Due by 8 PM</small></span><span class="l-st l-due">Today</span></div>
-            <div class="l-rw"><span class="l-tl" style="background:#2f6bff"><i data-i="door" data-s="14"></i></span><span class="l-g"><b>Lock front door</b><small>Nightly</small></span><span class="l-st l-due">Tonight</span></div>
-          </div>
-        </div>
-      </div></div>
-      <div class="l-coin"><div class="l-in"><i data-i="nfc" data-s="34" data-w="2"></i></div></div>
-      <div class="l-toast"><span class="l-ok"><i data-i="check" data-s="17" data-w="3"></i></span><span><b>Fed Max</b><small>Logged by Mia · just now</small></span></div>
-    </div>
+<header class="n-hero n-pad" id="lp-top">
+ <div class="n-wrap n-hg">
+  <div>
+   <h1>Kids tap. <span class="n-pill">Chores</span> get done.</h1>
+   <p class="n-sub">Stick one where the chore happens. Kids tap it when it's done, earn stars toward rewards you pick, and you finally stop asking.</p>
+   <div class="n-ctas" id="lp-heroCta"><a class="n-btn" href="#lp-shop">Get the starter pack · $24.99</a><a class="n-tl" href="demo/home/">Try the live demo</a></div>
+   <p class="n-need"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lp-sticker"/></svg><span>Tapsolutely works by tapping our stickers, so every family starts with the sticker pack. The 7-day free trial is for the app.</span></p>
+   <div class="n-meta"><span style="background:var(--b);color:#fff">Family app free for 7 days</span><span>6 stickers</span><span>Free US shipping</span><span>iPhone and Android</span><span>No batteries</span></div>
   </div>
-  <div class="l-facts">
-    <span class="l-fact"><i data-i="bolt" data-s="17"></i>No battery ever needed</span>
-    <span class="l-fact"><i data-i="nfc" data-s="17"></i>iPhone &amp; Android</span>
-    <span class="l-fact"><i data-i="fam" data-s="17"></i>The whole family sees it</span>
-    <span class="l-fact"><i data-i="shield" data-s="17"></i>No ads, no selling data</span>
+  <div class="n-art" role="img" aria-label="Two phones showing the real Tapsolutely app: Mia's kid view with 14 stars, and the parent home screen with 5 of 7 chores done. A blue Tapsolutely sticker sits between them.">
+   <span class="n-badge n-bd1">★ +2 stars for Mia</span>
+   <span class="n-badge n-bd2">Alex fed the dog · 7:25 AM</span>
+   <svg class="n-stk n-wob" viewBox="0 0 120 120" aria-hidden="true"><use href="#lp-sticker"/></svg>
+   <div class="n-ph n-lt n-p1"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img src="img/lp/app-kid.jpg" alt="" width="860" height="1864"><i class="n-di"></i><i class="n-hi"></i><i class="n-shn"></i></div></div></div><i class="n-ky n-a"></i><i class="n-ky n-u"></i><i class="n-ky n-d"></i><i class="n-ky n-p"></i><i class="n-ky n-c"></i></div>
+   <div class="n-ph n-p2"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img src="img/lp/app-home.jpg" alt="" width="860" height="1864"><i class="n-di"></i><i class="n-hi"></i><i class="n-shn"></i></div></div></div><i class="n-ky n-a"></i><i class="n-ky n-u"></i><i class="n-ky n-d"></i><i class="n-ky n-p"></i><i class="n-ky n-c"></i></div>
   </div>
+ </div>
+</header>
+
+<section class="n-sec n-pad" id="lp-how">
+ <div class="n-wrap">
+  <h2>Three seconds. <span class="n-pill n-y">No guessing.</span></h2>
+  <p class="n-sub">Each sticker is tied to one chore. The phone powers it during the tap, so there's nothing to charge and nothing to download.</p>
+  <div class="n-steps">
+   <div class="n-st n-s1"><div class="n-pic"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#lp-pack" x="40" y="-30" width="320" height="320"/></svg></div><div class="n-tx"><h3>Stick it</h3><p>On the dog bowl, the sink, the backpack hook. Six stickers cover most homes.</p></div></div>
+   <div class="n-st n-s2"><div class="n-pic"><div class="n-ph n-lt"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img src="img/lp/app-kid.jpg" alt="Mia's chores: Make your bed, Feed the dog, Clean your room" loading="lazy"><i class="n-di"></i><i class="n-shn"></i></div></div></div></div></div><div class="n-tx"><h3>Tap it</h3><p>Hold a phone to the sticker when the job's done. It's checked off, by name.</p></div></div>
+   <div class="n-st n-s3"><div class="n-pic"><div class="n-ph"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img src="img/lp/app-history.jpg" alt="History: Alex fed the dog at 7:25 AM" loading="lazy"><i class="n-di"></i><i class="n-shn"></i></div></div></div></div></div><div class="n-tx"><h3>Know it</h3><p>Every tap is logged with who and when, so the whole house sees it's done.</p></div></div>
+  </div>
+ </div>
 </section>
 
-<section class="l-sec" id="lp-how"><div class="l-wrap">
-  <div class="l-head l-rv"><h2>Three seconds.<br>No more guessing.</h2><p class="l-lead">No setup headaches. Each sticker is tied to one chore, so a tap is all it takes.</p></div>
-  <div class="l-steps">
-    <div class="l-step l-rv"><div class="l-n">1</div><h4>Stick it</h4><p>Put a sticker on the dog bowl, the pill box, the front door. Wherever the job happens.</p></div>
-    <div class="l-step l-rv"><div class="l-n">2</div><h4>Tap it</h4><p>Hold your phone to it when you're done. It logs who did it and the exact time.</p></div>
-    <div class="l-step l-rv"><div class="l-n">3</div><h4>Know it</h4><p>Everyone in the home sees it's done. If something's missed, the right people get a heads up.</p></div>
+<section class="n-sec n-pad n-qs">
+ <div class="n-wrap n-qg">
+  <div>
+   <h2>You're not the house's reminder app.</h2>
+   <p class="n-sub">Someone in every family carries the list and asks the same questions all day. With a sticker on each chore, the answer is already there.</p>
   </div>
-</div></section>
-
-<section class="l-sec l-tint" id="lp-features"><div class="l-wrap">
-  <div class="l-feat l-rv">
-    <div class="l-vis l-v1"><div class="l-stack">
-      <div class="l-mc"><div class="l-mrow"><span class="l-ti" style="background:#ff9500"><i data-i="paw" data-s="20"></i></span><span><b>Feed Max</b><small>Morning and evening</small></span></div></div>
-      <div class="l-bub"><span class="l-ti" style="background:#34c759;color:#fff"><i data-i="check" data-s="16" data-w="3"></i></span><span><b>Mia fed Max</b><small>Tapped at 7:42 AM</small></span><span class="l-when">now</span></div>
-      <div class="l-bub"><span class="l-ti" style="background:#2f6bff;color:#fff"><i data-i="lock" data-s="15"></i></span><span><b>Already logged</b><small>Dad tapped again. No double feeding.</small></span><span class="l-when">8:10</span></div>
-    </div></div>
-    <div><h3>One tap. Logged.</h3><p class="l-lead">No typing, no checklists to update. A tap logs the chore, the person and the time, and tells you if someone already did it.</p><a class="l-pill" href="demo/home/">See how tapping works</a></div>
+  <div class="n-qa">
+   <div><q>Did anyone feed the dog?</q><span>Alex · 7:25 AM</span></div>
+   <div><q>Is the front door locked?</q><span>You · 10:40 PM</span></div>
+   <div><q>Did you clean your room?</q><span>Mia sent before and after photos</span></div>
+   <div><q>Can I have screen time?</q><span>Mia asked to spend 10 stars</span></div>
   </div>
-  <div class="l-feat l-rev l-rv">
-    <div class="l-vis l-v2"><div class="l-stack">
-      <div class="l-mc"><div class="l-mrow"><span class="l-ti" style="background:#ff2d55"><i data-i="pill" data-s="20"></i></span><span><b>Mom's evening pills</b><small>Due 8:00 PM · Critical</small></span></div></div>
-      <div class="l-bub"><span class="l-ti" style="background:#ff9500;color:#fff"><i data-i="bell" data-s="15"></i></span><span><b>Reminder sent to Mom</b><small>"Time for your evening pills"</small></span><span class="l-when">8:00</span></div>
-      <div class="l-bub"><span class="l-ti" style="background:#ff3b30;color:#fff"><i data-i="warn" data-s="15"></i></span><span><b>Not tapped after 10 min</b><small>Alert sent to Dana and Leo</small></span><span class="l-when">8:10</span></div>
-    </div></div>
-    <div><h3>Meds, without the "did she take them?"</h3><p class="l-lead">With the Caregiver plan, the person gets a reminder when it's time. If the sticker still isn't tapped 10 minutes later, family gets alerted. You pick which stickers are critical.</p><a class="l-pill" href="demo/caregiver.html">See the Caregiver demo</a></div>
-  </div>
-  <div class="l-feat l-rv">
-    <div class="l-vis l-v3"><div class="l-stack">
-      <div class="l-mc" style="text-align:center"><div class="l-kidt">Hi! Type your code</div><div class="l-codebox"><span>4</span><span>2</span><span>7</span><span>•</span></div></div>
-      <div class="l-mc"><div class="l-mrow"><span class="l-ti" style="background:#ffb800"><i data-i="star" data-s="19"></i></span><span style="flex:1"><b>Mia · 38 points</b><small>Pick Friday dinner at 50</small><div class="l-bar"><i style="width:76%"></i></div></span></div></div>
-    </div></div>
-    <div><h3>Kids get their own app</h3><p class="l-lead">No email needed. You make their profile, they type a code. Chores earn points toward rewards you choose, like picking Friday dinner.</p><a class="l-pill" href="#lp-plans">See the Family plan</a></div>
-  </div>
-  <div class="l-feat l-rev l-rv">
-    <div class="l-vis l-v4"><div class="l-stack"><div class="l-mc">
-      <div class="l-mrow"><span class="l-ti" style="background:#30b0c7"><i data-i="camera" data-s="19"></i></span><span><b>Leo cleaned his room</b><small>Wants 15 points</small></span></div>
-      <div class="l-ph2"><div><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-label="Messy room"><rect width="120" height="120" fill="#efe2cf"/><rect y="84" width="120" height="36" fill="#d8b78e"/><rect y="83" width="120" height="2" fill="#c9a77c"/>
-<rect x="74" y="14" width="34" height="28" rx="3" fill="#bfe3ff" stroke="#fff" stroke-width="3"/><line x1="91" y1="14" x2="91" y2="42" stroke="#fff" stroke-width="2"/><line x1="74" y1="28" x2="108" y2="28" stroke="#fff" stroke-width="2"/>
-<rect x="8" y="66" width="58" height="22" rx="3" fill="#a0714f"/><rect x="6" y="52" width="8" height="38" rx="3" fill="#8a5d3e"/><rect x="10" y="64" width="54" height="8" rx="3" fill="#fff"/>
-<g transform="rotate(14 50 26)"><rect x="40" y="18" width="20" height="16" rx="2" fill="#fff" stroke="#8a5d3e" stroke-width="2.5"/><circle cx="50" cy="27" r="4" fill="#ffb800"/></g>
-<path d="M14 66 Q24 56 34 64 T52 60 Q62 62 66 70 L66 80 Q50 86 38 78 Q26 86 14 78 Z" fill="#5b8def"/><path d="M22 66 Q30 72 40 66" stroke="#3f6fd1" stroke-width="2" fill="none"/>
-<ellipse cx="80" cy="98" rx="11" ry="5" fill="#fff" transform="rotate(-18 80 98)"/>
-<path d="M18 96 l10 -4 l4 4 l8 -2 l2 8 l-22 4 z" fill="#ff4d4d"/>
-<path d="M50 104 l14 2 l-1 6 l-8 -1 l-1 5 l-6 -1 z" fill="#2c5aa0"/>
-<rect x="92" y="90" width="10" height="10" rx="1.5" fill="#34c759" transform="rotate(20 97 95)"/><rect x="102" y="104" width="9" height="9" rx="1.5" fill="#ffb800" transform="rotate(-12 106 108)"/><rect x="86" y="108" width="9" height="9" rx="1.5" fill="#ff2d55" transform="rotate(35 90 112)"/>
-<circle cx="40" cy="112" r="5" fill="#ff9500"/><path d="M36 110 q4 2 8 0" stroke="#fff" stroke-width="1.3" fill="none"/>
-<rect x="66" y="88" width="14" height="4" rx="1" fill="#7c3aed" transform="rotate(-25 73 90)"/><rect x="104" y="86" width="12" height="4" rx="1" fill="#30b0c7" transform="rotate(30 110 88)"/>
-<path d="M8 104 q4 -6 8 0 q-4 4 -8 0" fill="#8e8e93"/>
-<g fill="#9a8f80" opacity=".55"><circle cx="64" cy="96" r="1.5"/><circle cx="12" cy="90" r="1.2"/><circle cx="114" cy="118" r="1.4"/></g></svg><small>Before</small></div><div><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-label="Clean room"><rect width="120" height="120" fill="#f4ecdf"/><rect y="84" width="120" height="36" fill="#e3c79f"/><rect y="83" width="120" height="2" fill="#c9a77c"/>
-<rect x="74" y="14" width="34" height="28" rx="3" fill="#bfe3ff" stroke="#fff" stroke-width="3"/><line x1="91" y1="14" x2="91" y2="42" stroke="#fff" stroke-width="2"/><line x1="74" y1="28" x2="108" y2="28" stroke="#fff" stroke-width="2"/>
-<rect x="8" y="66" width="58" height="22" rx="3" fill="#a0714f"/><rect x="6" y="52" width="8" height="38" rx="3" fill="#8a5d3e"/><rect x="10" y="64" width="54" height="8" rx="3" fill="#fff"/>
-<rect x="40" y="18" width="20" height="16" rx="2" fill="#fff" stroke="#8a5d3e" stroke-width="2.5"/><circle cx="50" cy="27" r="4" fill="#ffb800"/>
-<rect x="16" y="58" width="16" height="9" rx="4" fill="#fff" stroke="#e6e6ee"/>
-<path d="M12 66 H66 V80 Q39 84 12 80 Z" fill="#5b8def"/><rect x="12" y="66" width="54" height="5" fill="#86a9f5"/>
-<ellipse cx="62" cy="104" rx="30" ry="8" fill="#ffd6e0"/><ellipse cx="62" cy="104" rx="22" ry="5" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
-<rect x="86" y="62" width="26" height="24" rx="2" fill="#a0714f"/><rect x="86" y="73" width="26" height="2" fill="#8a5d3e"/>
-<rect x="89" y="64" width="3" height="9" fill="#ff2d55"/><rect x="93" y="65" width="3" height="8" fill="#34c759"/><rect x="97" y="64" width="3" height="9" fill="#2f6bff"/><rect x="101" y="66" width="3" height="7" fill="#ffb800"/>
-<rect x="90" y="77" width="18" height="8" rx="1.5" fill="#ffb800"/><circle cx="96" cy="76" r="3" fill="#ff9500"/><rect x="100" y="73" width="5" height="5" rx="1" fill="#34c759"/>
-<rect x="104" y="48" width="8" height="10" rx="1.5" fill="#d0743c"/><path d="M108 48 q-6 -8 -2 -12 q2 6 2 12 q0 -8 5 -11 q0 8 -5 11" fill="#34c759"/>
-<g fill="#ffd43b"><path d="M20 98 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z"/><path d="M104 96 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 z"/><path d="M68 46 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 z"/></g></svg><small>After</small></div></div>
-      <div class="l-btns"><span style="background:#f2f2f7">Not yet</span><span style="background:#34c759;color:#fff">Approve</span></div>
-    </div></div></div>
-    <div><h3>Photo proof you approve</h3><p class="l-lead">For the bigger jobs, kids snap a before and after. You approve it before the points count.</p><a class="l-pill" href="demo/photo/">Try it in the demo</a></div>
-  </div>
-  <div class="l-feat l-rv">
-    <div class="l-vis l-v5"><div class="l-stack"><div class="l-mc l-ins">
-      <div class="l-mrow"><span class="l-ti" style="background:#5856d6"><i data-i="chart" data-s="19"></i></span><span><b>Who does what</b><small>This week</small></span></div>
-      <div class="l-r"><span>Dana</span><div><i style="width:86%;background:#2f6bff"></i></div><em>24</em></div>
-      <div class="l-r"><span>Mia</span><div><i style="width:64%;background:#ff9500"></i></div><em>18</em></div>
-      <div class="l-r"><span>Leo</span><div><i style="width:46%;background:#34c759"></i></div><em>13</em></div>
-      <div class="l-r"><span>Marco</span><div><i style="width:29%;background:#ff2d55"></i></div><em>8</em></div>
-    </div></div></div>
-    <div><h3>See who really does what</h3><p class="l-lead">Streaks, missed tasks and a fair look at who's carrying the load. Settle the argument with facts.</p><a class="l-pill" href="demo/home/">See the insights</a></div>
-  </div>
-</div></section>
-
-<section class="l-sec" style="padding-bottom:40px"><div class="l-wrap l-car-h l-rv"><div><h2>Where people stick them</h2><p class="l-lead" style="margin-top:10px">Six stickers cover most homes.</p></div><div class="l-arrows"><button data-car="-1" aria-label="Previous"><i data-i="back" data-s="18"></i></button><button data-car="1" aria-label="Next"><i data-i="chev" data-s="18"></i></button></div></div>
-  <div class="l-car" id="lp-car">
-    <div class="l-spot" style="background:linear-gradient(160deg,#ff9f0a,#ff7a00)"><span class="l-ti"><i data-i="paw" data-s="24"></i></span><h5>The dog bowl</h5><p>Fed, and nobody feeds him twice.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#ff4d73,#e0245e)"><span class="l-ti"><i data-i="pill" data-s="24"></i></span><h5>The pill box</h5><p>Know meds were taken, from anywhere.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#4a74ff,#2f5bff)"><span class="l-ti"><i data-i="door" data-s="24"></i></span><h5>The front door</h5><p>Locked for the night. Confirmed.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#3ccf6a,#1fa651)"><span class="l-ti"><i data-i="leaf" data-s="24"></i></span><h5>The plants</h5><p>Watered every 3 days, not every day.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#6e6e78,#45454f)"><span class="l-ti"><i data-i="trash" data-s="24"></i></span><h5>Trash day</h5><p>Out by 8 PM, or someone gets a nudge.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#7c6cff,#5856d6)"><span class="l-ti"><i data-i="tooth" data-s="24"></i></span><h5>The bathroom</h5><p>Teeth brushed, with points for the kids.</p></div>
-    <div class="l-spot" style="background:linear-gradient(160deg,#36c0d6,#1d98ad)"><span class="l-ti"><i data-i="shirt" data-s="24"></i></span><h5>The laundry</h5><p>Moved to the dryer before it smells.</p></div>
-  </div>
+ </div>
 </section>
 
-<section class="l-sec" id="lp-plans"><div class="l-wrap">
-  <div class="l-head l-rv"><h2>Start free.<br>Upgrade when it clicks.</h2><p class="l-lead">Plans are for the app. Stickers are sold separately in packs. Every paid plan has a 7-day free trial, cancel anytime.</p></div>
-  <div class="l-plans">
-    <div class="l-plan l-rv"><div class="l-tg">The app, for one small home</div><h4>Free app</h4><div class="l-pr"><b>$0</b> for the app, forever</div>
-      <ul><li><i data-i="check" data-s="17" data-w="2.6"></i>Connect up to 6 of your stickers</li><li><i data-i="check" data-s="17" data-w="2.6"></i>2 people</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Tap history and reminders</li></ul>
-      <p class="l-note"><i data-i="tag" data-s="16"></i>Stickers aren't included. Get the 6&#8209;pack below for $24.99.</p>
-      <button type="button" class="l-pill" data-act="lpsignup">Start free</button></div>
-    <div class="l-plan l-hot l-rv"><div class="l-tg">For parents and kids</div><h4>Family</h4><div class="l-pr"><b>$5.99</b> /month · or $49.99/yr</div>
-      <ul><li><i data-i="check" data-s="17" data-w="2.6"></i>Kid accounts with their own app</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Photo proof you approve</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Points and rewards you set</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Connect unlimited stickers, up to 8 people</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Insights and who-does-what</li></ul>
-      <button type="button" class="l-pill l-solid" data-act="lpsignup">Try Family free</button></div>
-    <div class="l-plan l-rv"><div class="l-tg" style="color:#e0245e">For a loved one who needs extra help</div><h4>Caregiver</h4><div class="l-pr"><b>$7.99</b> /month · or $69.99/yr</div>
-      <ul><li><i data-i="check" data-s="17" data-w="2.6"></i>Reminders on their phone when it's due</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Family alerted if it's missed</li><li><i data-i="check" data-s="17" data-w="2.6"></i>You choose what's critical</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Connect unlimited stickers, up to 8 people</li><li><i data-i="check" data-s="17" data-w="2.6"></i>Missed-task history</li></ul>
-      <button type="button" class="l-pill" data-act="lpsignup">Try Caregiver free</button></div>
+<section class="n-sec n-pad" id="lp-features">
+ <div class="n-wrap">
+  <h2>Built for <span class="n-pill">kids</span> and the grown-ups.</h2>
+  <p class="n-sub">The Family plan gives kids their own app and gives you the last word.</p>
+  <div class="n-fg">
+   <div>
+    <div class="n-tabs" role="tablist" aria-label="Family plan features">
+     <button class="n-tab" role="tab" aria-selected="true"><b>Kids get their own app</b><p>No email or phone number. You add each kid, and they sign in with your family code and a PIN. They only see their own chores and stars.</p></button>
+     <button class="n-tab" role="tab" aria-selected="false"><b>Photo proof you approve</b><p>For bigger jobs, kids send a before and after. Stars only count once a grown-up approves, or you send it back.</p></button>
+     <button class="n-tab" role="tab" aria-selected="false"><b>Rewards you set</b><p>You decide what each chore is worth and what stars buy: 30 minutes of screen time, picking dinner, movie night.</p></button>
+     <button class="n-tab" role="tab" aria-selected="false"><b>Who does what</b><p>Streaks, on-time rates and a fair look at who's carrying the load this week.</p></button>
+     <button class="n-tab" role="tab" aria-selected="false"><b>A history you can trust</b><p>Chores only get checked off when someone taps the sticker. Search every tap by chore or person.</p></button>
+    </div>
+    <p class="n-fdesc" id="lp-fdesc"></p>
+   </div>
+   <div class="n-fs"><div class="n-ph" id="lp-fph"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img id="lp-fimg" src="img/lp/app-kid.jpg" alt="Kid view" width="860" height="1864"><i class="n-di"></i><i class="n-hi"></i><i class="n-shn"></i></div></div></div><i class="n-ky n-a"></i><i class="n-ky n-u"></i><i class="n-ky n-d"></i><i class="n-ky n-p"></i><i class="n-ky n-c"></i></div></div>
   </div>
-  <div class="l-pack l-rv"><span class="l-ti"><i data-i="tag" data-s="24"></i></span><span class="l-g"><b>Starter pack · 6 stickers</b><small>$24.99 · free US shipping · needed for every plan, including Free</small></span><a class="l-pill l-white" href="#lp-plans" data-stk>Get stickers</a></div>
-</div></section>
-
-<section class="l-sec" id="lp-business" style="padding-top:20px">
-  <div class="l-biz l-rv">
-    <span class="l-dev">In development</span>
-    <h2>Tapsolutely for business</h2>
-    <p class="l-lead" style="margin-top:12px">The same tap, built for teams. Prove the work got done, on time, at every location. Tap an industry to see its demo.</p>
-    <div class="l-ind">
-      <a class="l-indb" href="demo/restaurants.html"><span class="l-ti" style="background:#ea580c"><i data-i="bowl" data-s="19"></i></span>Restaurants &amp; bars<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/cleaning.html"><span class="l-ti" style="background:#0ea5e9"><i data-i="sparkle" data-s="19"></i></span>Cleaning companies<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/gyms.html"><span class="l-ti" style="background:#16a34a"><i data-i="dumbbell" data-s="19"></i></span>Gyms &amp; fitness<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/retail.html"><span class="l-ti" style="background:#7c3aed"><i data-i="gift" data-s="19"></i></span>Retail stores<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/hoa.html"><span class="l-ti" style="background:#2f5bff"><i data-i="building" data-s="19"></i></span>HOAs &amp; apartments<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/security.html"><span class="l-ti" style="background:#475569"><i data-i="shield" data-s="19"></i></span>Security companies<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <a class="l-indb" href="demo/airbnb.html"><span class="l-ti" style="background:#e0457b"><i data-i="key" data-s="19"></i></span>Airbnb &amp; rental hosts<span class="l-go">See demo <i data-i="chev" data-s="13" data-w="2.6"></i></span></a>
-      <div style="background:transparent;border:1px dashed #3a3a4a;color:#a6a6b8"><span class="l-ti" style="background:#2a2a38"><i data-i="plus" data-s="19"></i></span>More coming</div>
-    </div>
-    <div class="l-roles">
-      <div><b>Owners</b><small>Every location at a glance, with proof for inspections and clients.</small></div>
-      <div><b>Managers</b><small>Today's tasks, who's on shift and what's been missed.</small></div>
-      <div><b>Staff</b><small>Sign in with a team code. Only their own tasks, nothing else.</small></div>
-    </div>
-    <div class="l-ctas" style="justify-content:flex-start">
-      <button type="button" class="l-pill l-big" style="border-color:#fff;color:#fff" data-act="lpsignup">Join early access</button>
-    </div>
-  </div>
+ </div>
 </section>
 
-<section class="l-sec" id="lp-faq"><div class="l-wrap">
-  <div class="l-head l-rv"><h2>Questions</h2></div>
-  <div class="l-faq l-rv">
-    <details><summary>Do I need to download an app?<i data-i="chev2" data-s="20"></i></summary><p>No. Tapsolutely runs in your phone's browser. Tap a sticker and it opens right away. You can add it to your home screen so it works like an app.</p></details>
-    <details><summary>Does it work on iPhone and Android?<i data-i="chev2" data-s="20"></i></summary><p>Yes. Any phone with NFC works, which is nearly every iPhone from the last several years and most Android phones. On iPhone, just hold the top of the phone near the sticker.</p></details>
-    <details><summary>Do the stickers need batteries or charging?<i data-i="chev2" data-s="20"></i></summary><p>Never. The sticker gets its power from your phone during the tap, so it keeps working for years.</p></details>
-    <details><summary>Can my kids use it without an email or phone number?<i data-i="chev2" data-s="20"></i></summary><p>Yes. On the Family plan, you create their profile and they sign in with a code. They only see their own chores and points.</p></details>
-    <details><summary>Are the stickers free?<i data-i="chev2" data-s="20"></i></summary><p>No. The app has a free plan, but stickers are sold separately. The starter pack is 6 stickers for $24.99 with free US shipping. The free plan lets you connect up to 6 of them; paid plans let you connect as many as you want.</p></details>
-    <details><summary>Will the stickers work on metal?<i data-i="chev2" data-s="20"></i></summary><p>Regular stickers don't read well stuck straight onto metal, like a fridge door. Put them on a plastic or wood spot nearby instead.</p></details>
-    <details><summary>Is my family's data private?<i data-i="chev2" data-s="20"></i></summary><p>Yes. There are no ads, and we never sell your data. Only people you invite to your home can see it. You can delete your account and everything in it at any time.</p></details>
-    <details><summary>When is the business version coming?<i data-i="chev2" data-s="20"></i></summary><p>We're building it now, starting with gyms, restaurants, cleaning companies, retail, HOAs, security companies and rental hosts. Join early access and we'll reach out first.</p></details>
+<section class="n-sec n-pad n-cmpw" id="lp-compare">
+ <div class="n-wrap">
+  <h2>Why a sticker beats a chart.</h2>
+  <p class="n-sub">A chart on the fridge needs someone to remember to mark it. A tap happens right where the job gets done.</p>
+  <div class="n-cmp">
+   <table>
+    <thead><tr><th scope="col"></th><th scope="col" class="n-us">Tapsolutely</th><th scope="col">Fridge chart and reminders</th></tr></thead>
+    <tbody>
+     <tr><td>Who did it, and when</td><td class="n-us">Logged on every tap, with the time</td><td>Whoever had the marker</td></tr>
+     <tr><td>Feeding the dog twice</td><td class="n-us">The app shows it's already done</td><td>Happens</td></tr>
+     <tr><td>Reminders</td><td class="n-us">Automatic nudges when something's due</td><td>You, again</td></tr>
+     <tr><td>Kids' motivation</td><td class="n-us">Stars toward rewards you pick</td><td>Gold stars, if someone remembers</td></tr>
+     <tr><td>Bigger jobs</td><td class="n-us">Before and after photos you approve</td><td>Take their word for it</td></tr>
+     <tr><td>Checking from work</td><td class="n-us">Open the app on your phone</td><td>Call home and ask</td></tr>
+    </tbody>
+   </table>
   </div>
-</div></section>
+ </div>
+</section>
 
-<section class="l-cta"><div class="l-wrap l-rv">
-  <h2>Never wonder<br>"did anyone…?" again</h2>
-  <p class="l-lead">Grab a sticker pack, then use the free app with up to 6 of them. Your whole home, on the same page.</p>
-  <a class="l-pill l-solid l-big" href="#lp-plans">Get the starter pack</a>
-  <p class="l-avail" style="margin-top:14px">Works on iPhone, Android and the web</p>
-</div></section>
-</div>
-
-<footer class="l-foot"><div class="l-wrap">
-  <a class="l-logo" href="#lp-top"><span class="l-mark"><i data-i="check" data-s="17" data-w="3.2"></i></span>tapsolutely</a>
-  <p class="l-tagline">Tap it. Know it.</p>
-  <p class="l-lead" style="color:#3a3a4c">NFC stickers and an app that show your household's chores, meds and routines got done.</p>
-  <div class="l-fcols">
-    <div><h6>Product</h6><a href="#lp-how">How it works</a><a href="#lp-features">Features</a><a href="#lp-plans">Plans &amp; pricing</a><a href="demo/home/">Home demo</a></div>
-    <div><h6>For business</h6><a href="demo/restaurants.html">Restaurants</a><a href="demo/cleaning.html">Cleaning</a><a href="demo/gyms.html">Gyms</a><a href="demo/retail.html">Retail</a><a href="demo/hoa.html">HOAs</a><a href="demo/security.html">Security</a><a href="demo/airbnb.html">Rental hosts</a></div>
-    <div><h6>Help</h6><a href="#lp-faq">FAQ</a><a href="support.html">Support</a></div>
-    <div><h6>Get Tapsolutely</h6><a class="l-pill" style="display:inline-flex;margin-top:4px" href="#lp-plans" data-stk>Get stickers</a></div>
+<section class="n-sec n-pad" id="lp-shop">
+ <div class="n-wrap n-shop">
+  <div>
+   <div class="n-gm" id="lp-gmain"><svg viewBox="0 0 400 400" aria-label="Tapsolutely starter pack: six blue NFC stickers on a card"><use href="#lp-pack"/></svg></div>
+   <div class="n-thumbs" role="group" aria-label="Product images">
+    <button aria-pressed="true" data-g="pack" aria-label="Starter pack"><svg viewBox="0 0 400 400"><use href="#lp-pack"/></svg></button>
+    <button aria-pressed="false" data-g="app-home" aria-label="Parent app"><img src="img/lp/app-home.jpg" alt=""></button>
+    <button aria-pressed="false" data-g="app-kid" aria-label="Kid app"><img src="img/lp/app-kid.jpg" alt=""></button>
+    <button aria-pressed="false" data-g="app-family" aria-label="Family and rewards"><img src="img/lp/app-family.jpg" alt=""></button>
+   </div>
   </div>
-  <div class="l-fbot"><span>© 2026 Tapsolutely</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
-</div></footer>
+  <div class="n-box">
+   <p class="n-stp">Step 1 · Required</p>
+   <h2>The Starter Pack</h2>
+   <div class="n-price">$24.99 <small>one-time</small></div>
+   <p class="n-inc">6 NFC chore stickers · free US shipping</p>
+   <div class="n-req">You need these stickers to use Tapsolutely. Chores only get checked off by tapping them. The free trial is for the app, not the stickers.</div>
+   <div class="n-trial"><span class="n-tbadge">7 days<br>FREE</span><p class="n-stp2">Step 2 · The Family app</p><b>Try it free for 7 days</b><small>Pay $0 for the app today. Cancel anytime in your first week and you won't pay for it.</small></div>
+   <p class="n-choose">After your free week, pick how you pay</p>
+   <label class="n-opt"><input type="radio" name="plan" id="lp-pM" value="monthly" checked><span><b>Monthly</b><small>$5.99 a month after your free week. Cancel anytime.</small></span><span class="n-pp">$5.99/mo</span></label>
+   <label class="n-opt"><input type="radio" name="plan" id="lp-pY" value="yearly"><span><b>Yearly</b><small>$49.99 a year after your free week. Save 30%.</small></span><span class="n-pp">$49.99/yr</span></label>
+   <ul class="n-incl"><li>Kid accounts with their own app</li><li>Stars and rewards you set</li><li>Photo proof you approve</li><li>Insights on who does what</li><li>Up to 8 people, as many stickers as you buy</li></ul>
+   <div class="n-sum">
+    <div><span>Starter pack</span><span>$24.99</span></div>
+    <div class="n-free"><span>Family app, first 7 days</span><span>FREE</span></div>
+    <div class="n-tot"><span>Due today</span><span>$24.99</span></div>
+    <div class="n-then"><span id="lp-thenL">After your free week</span><span id="lp-thenR">$5.99/mo</span></div>
+   </div>
+   <a class="n-btn" data-stk href="#lp-shop">Get the starter pack · $24.99</a>
+   <button type="button" class="n-acct" data-act="lpsignup">Got your stickers? Create your account and start your free week</button>
+   <p class="n-fine">Stickers are a one-time purchase. The Family app renews until you cancel in Settings.</p>
+  </div>
+ </div>
+</section>
+
+<section class="n-pad" style="padding-bottom:clamp(72px,10vw,128px)">
+ <div class="n-wrap n-trust">
+  <div><b>Free US shipping</b><span>On every starter pack</span></div>
+  <div><b>7 days free</b><span>On the Family plan. Cancel anytime.</span></div>
+  <div><b>Private by default</b><span>No ads. We never sell your data.</span></div>
+  <div><b>Yours to delete</b><span>Remove your account and every tap, any time</span></div>
+ </div>
+</section>
+
+<section class="n-sec n-pad" id="lp-faq" style="padding-top:0">
+ <div class="n-wrap n-fq">
+  <div><h2>Questions?</h2><p class="n-sub">Still wondering about something? <a class="n-tl" href="support.html">Message us</a>.</p></div>
+  <div>
+   <details open><summary>Do I need the stickers?</summary><p>Yes. Chores only get checked off when someone taps a Tapsolutely sticker, so every family needs a starter pack. The 7-day free trial is for the Family app. The stickers are a one-time $24.99. Want a look first? Try the <a class="n-tl" href="demo/home/">live demo</a>.</p></details>
+   <details><summary>What does it cost to start?</summary><p>$24.99 for the starter pack of 6 stickers, with free US shipping. Then the Family app is $5.99 a month or $49.99 a year, and your first 7 days are free. Cancel anytime in Settings.</p></details>
+   <details><summary>Do we need to download an app?</summary><p>No. Tapsolutely runs in your phone's browser. Tap a sticker and it opens right away. Add it to your home screen and it works like an app.</p></details>
+   <details><summary>Does it work on iPhone and Android?</summary><p>Yes. Nearly every iPhone from the last several years and most Android phones can read NFC. On iPhone, hold the top of the phone near the sticker.</p></details>
+   <details><summary>Can my kids use it without an email?</summary><p>Yes. On the Family plan you add each kid, and they sign in with your family code and a 4-digit PIN. They only see their own chores and stars.</p></details>
+   <details><summary>Can someone check a chore off without doing it?</summary><p>Chores only get checked off when someone taps the sticker. For bigger jobs on the Family plan, kids send photos and you approve them before stars count.</p></details>
+   <details><summary>Do the stickers need batteries?</summary><p>Never. The sticker is powered by the phone during the tap, so it keeps working for years.</p></details>
+   <details><summary>Will a sticker work on the fridge?</summary><p>Stickers don't read well stuck straight onto metal. Put them on a plastic or wood spot nearby instead.</p></details>
+   <details><summary>Is our family's data private?</summary><p>Yes. No ads, and we never sell your data. Only people you invite can see your home, and you can delete your account and everything in it at any time.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="n-sec n-pad n-end">
+ <svg class="n-stk n-e1" viewBox="0 0 120 120" aria-hidden="true"><use href="#lp-sticker"/></svg>
+ <svg class="n-stk n-e2" viewBox="0 0 120 120" aria-hidden="true"><use href="#lp-sticker"/></svg>
+ <div class="n-wrap">
+  <h2>Never ask "did anyone feed the dog?" again.</h2>
+  <p class="n-sub">Six stickers, one family app, and a house that knows what's done.</p>
+  <div class="n-ctas"><a class="n-btn" href="#lp-shop">Get the starter pack · $24.99</a></div>
+ </div>
+</section>
+
+<footer class="n-pad">
+ <div class="n-wrap n-foot">
+  <div><a class="n-logo" href="#lp-top"><svg aria-hidden="true"><use href="#lp-logo"/></svg>Tapsolutely</a><p>Tap it. Know it. NFC chore stickers and a family app.</p></div>
+  <div><h4>Shop</h4><a href="#lp-shop">Starter pack</a><a href="#lp-features">Family plan</a><a href="demo/home/">Live demo</a></div>
+  <div><h4>Account</h4><button type="button" data-act="lplogin">Log in</button><button type="button" data-act="lpsignup">Create an account</button><button type="button" data-act="lpkid">Kids sign in</button><a href="support.html">Support</a></div>
+  <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete.html">Delete account</a></div>
+ </div>
+ <p class="n-wrap n-copy">© 2026 Tapsolutely · App screens show the demo's sample family.</p>
+</footer>
+
+<div class="n-sticky" id="lp-sticky" aria-hidden="true"><div><b>Starter pack</b><span>6 stickers · free shipping</span></div><a class="n-btn" href="#lp-shop" tabindex="-1">$24.99 · Shop</a></div>
 </div>
 <nav class="tabs" aria-label="Main" id="tabbar" hidden><div id="tabs"></div></nav>
 <div class="back" id="back" data-act="close"></div>
@@ -2013,18 +1936,26 @@ KACT.playsave=async(b,id,v)=>{const n=$('pe-n');if(n)PE.goal=n.value;b.disabled=
 </script>
 <script>
 (function(){
-  const L=document.getElementById('lp'),LPP=window.__lpP||{};
-  L.querySelectorAll('i[data-i]').forEach(e=>{const s=e.dataset.s||22,w=e.dataset.w||2,n=e.dataset.i==='chev2'?'<path d="m6 9 6 6 6-6"/>':(LPP[e.dataset.i]||'');e.outerHTML=`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n}</svg>`});
+  const L=document.getElementById('lp');
   const su=window.__lpStk?window.__lpStk():'';L.querySelectorAll('[data-stk]').forEach(a=>{if(su)a.href=su});
-  const menu=document.getElementById('lp-menu'),ob=document.getElementById('lp-open');
-  window.lpMenu=o=>{menu.classList.toggle('l-open',o);menu.setAttribute('aria-hidden',!o);ob.setAttribute('aria-expanded',o);document.body.classList.toggle('lplock',o)};
-  ob.onclick=()=>lpMenu(true);document.getElementById('lp-close').onclick=()=>lpMenu(false);
-  menu.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',()=>lpMenu(false)));
-  addEventListener('keydown',e=>{if(e.key==='Escape')lpMenu(false)});
-  const hdr=document.getElementById('lp-hdr');const sc=()=>hdr.classList.toggle('l-sc',scrollY>20);addEventListener('scroll',sc,{passive:true});sc();
-  const car=document.getElementById('lp-car');L.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>car.scrollBy({left:+b.dataset.car*254,behavior:'smooth'}));
-  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('l-in');io.unobserve(x.target)}}),{threshold:.12}):null;
-  L.querySelectorAll('.l-rv').forEach(el=>io?io.observe(el):el.classList.add('l-in'));
+  window.lpMenu=o=>{document.body.classList.toggle('lplock',false)};
+
+const PH=s=>'<div class="n-ph"><div class="n-rim"><div class="n-bez"><div class="n-scr"><img src="img/lp/'+s+'.jpg" alt=""><i class="n-di"></i><i class="n-hi"></i><i class="n-shn"></i></div></div></div><i class="n-ky n-a"></i><i class="n-ky n-u"></i><i class="n-ky n-d"></i><i class="n-ky n-p"></i><i class="n-ky n-c"></i></div>';
+const F=[['app-kid','Kid view'],['app-approvals','Waiting for you: photos and reward requests'],['app-family','Family: kids, stars and rewards'],['app-insights','Insights: streaks and who does what'],['app-history','History of every tap']];
+const tabs=[...document.querySelectorAll('.n-tab')],img=document.getElementById('lp-fimg'),fd=document.getElementById('lp-fdesc');
+const pick=i=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));img.src='img/lp/'+F[i][0]+'.jpg';img.alt=F[i][1];fd.textContent=tabs[i].querySelector('p').textContent};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();pick(n)}})});
+pick(0);
+const gm=document.getElementById('lp-gmain'),th=[...document.querySelectorAll('.n-thumbs button')];
+th.forEach(b=>b.addEventListener('click',()=>{th.forEach(x=>x.setAttribute('aria-pressed',x===b));const g=b.dataset.g;gm.innerHTML=g==='pack'?'<svg viewBox="0 0 400 400" aria-label="Tapsolutely starter pack"><use href="#lp-pack"/></svg>':PH(g)}));
+const pm=document.getElementById('lp-pM'),py=document.getElementById('lp-pY'),tr=document.getElementById('lp-thenR');
+const upd=()=>{tr.textContent=py.checked?'$49.99/yr':'$5.99/mo'};
+[pm,py].forEach(r=>r.addEventListener('change',upd));upd();
+const st=document.getElementById('lp-sticky'),hc=document.getElementById('lp-heroCta'),shop=document.getElementById('lp-shop');let a=false,b=false;
+const so=()=>st.classList.toggle('n-on',a&&!b);
+const io1=new IntersectionObserver(e=>{a=!e[0].isIntersecting;so()});io1.observe(hc);
+const io2=new IntersectionObserver(e=>{b=e[0].isIntersecting;so()},{threshold:.15});io2.observe(shop);
+
 })();
 </script>
 </body>
