@@ -393,9 +393,156 @@ body.kid .tabs .tab.on{color:#7c3aed}
 .btn.red{background:var(--red)}
 .packcta{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--sep)}
 .packcta>svg:first-child{color:var(--brand);flex:none}.packcta span{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.packcta b{font-size:16px}.packcta small{font-size:13px;color:var(--mute)}.packcta>svg:last-child{color:var(--mute)}
+
+/* ---- kids: Tappy, levels, games ---- */
+.tabs.k4>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tpk{padding-top:calc(14px + env(safe-area-inset-top))}
+.tp-hero{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:center;border-radius:28px;padding:14px 16px 12px;color:#fff;background:linear-gradient(150deg,#2D86FF,#0A6CFF 55%,#0050D0);box-shadow:0 6px 0 #0040a8}
+.tp-hero small{display:block;text-align:right;font-size:12px;font-weight:700;opacity:.9;margin-top:4px}
+.tp-pet{all:unset;cursor:pointer;display:block;position:relative;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.tp-pet .tp-bud{width:112px;height:120px;display:block}
+.tp-pet.big .tp-bud{width:150px;height:162px;margin:0 auto}
+.tp-pet.big{width:150px;margin:0 auto}
+.tp-pet:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}
+.tp-pet.jump .tp-bud{animation:tpjump .55s cubic-bezier(.3,1.6,.5,1)}
+.tp-hero .tp-pet,.tp-me .tp-pet,.tp-save .mini{animation:tpbob 2.6s ease-in-out infinite}
+.tp-bub{background:#fff;color:#16181d;border-radius:18px 18px 18px 4px;padding:10px 12px;font-weight:800;font-size:16px;line-height:1.25}
+.tp-lvl{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:14px}
+.tp-lvl>span{background:#FFD84D;color:#16181d;border-radius:999px;padding:2px 10px;flex:none}
+.tp-lvl i{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.tp-lvl i b{display:block;height:100%;background:#FFD84D;border-radius:9px}
+.tp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tp-stats>div{background:var(--card);border-radius:18px;padding:10px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-stats b{display:block;font-size:20px;font-weight:800;line-height:1}
+.tp-stats small{font-size:12px;color:var(--mute);font-weight:700}
+.tp-st{color:#f5a300;display:grid}
+.tp-sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 4px 4px}
+.tp-sec h2{margin:0;font-size:22px;font-weight:800}
+.tp-sec span{font-size:13px;color:var(--mute);font-weight:700;text-align:right}
+.tp-m .g b{display:block;font-size:18px}
+.tp-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tp-m .g{min-width:0}
+.tp-chips span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:#fff3c4;color:#7a5b00}
+.tp-chips span.tpx{background:#efeaff;color:#5b3fd6}.tp-chips span.tpc{background:#e8f1ff;color:#0a55d6}
+.tp-m.done{opacity:.7}.tp-m.done .g b{text-decoration:line-through;text-decoration-thickness:2px}
+.tp-teaser{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;margin-top:14px;background:linear-gradient(150deg,#8f75ff,#5b3fd6);color:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 4px 0 #4a2fc0}
+.tp-teaser b{display:block;font-size:17px;font-weight:800}.tp-teaser small{font-size:13px;font-weight:700;opacity:.9}
+.tp-tix{background:var(--card);border-radius:22px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-tix b{display:block;font-size:19px;font-weight:800}.tp-tix small{font-size:13px;color:var(--mute);font-weight:700}
+.tp-tix .tk{display:flex;gap:2px;flex:none}
+.tp-gc{border-radius:26px;padding:16px;color:#fff;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:12px;box-shadow:0 5px 0 rgba(0,0,0,.18);overflow:hidden}
+.tp-gc .art{width:92px;height:92px;position:relative;display:grid;place-items:center}
+.tp-gc .art .tp-bud{width:76px;height:82px}
+.tp-gc .art .f1,.tp-gc .art .f2{position:absolute;width:22px;height:22px}.tp-gc .f1{left:0;top:4px}.tp-gc .f2{right:2px;top:20px;width:16px;height:16px}
+.tp-gc .mc{position:absolute;width:42px;height:56px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#ff9f1c;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tp-gc .mc.a1{left:0;top:16px;transform:rotate(-12deg)}.tp-gc .mc.b{left:25px;top:20px;background:#2f6bff;color:#fff;z-index:1}.tp-gc .mc.a2{left:50px;top:14px;transform:rotate(12deg)}
+.tp-gc .ms{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#FF5A47;left:2px;top:6px;box-shadow:0 3px 0 rgba(0,0,0,.18)}.tp-gc .ms svg{width:30px;height:30px}.tp-gc .ms.m2{left:38px;top:38px;color:#b07a43}
+.tp-gc h3{margin:0;font-size:22px;font-weight:800}
+.tp-gc p{margin:2px 0 0;font-size:13px;font-weight:700;line-height:1.35;opacity:.92}
+.tp-gc small{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:999px}
+.tp-play{all:unset;cursor:pointer;grid-column:1/-1;text-align:center;background:#FFD84D;color:#16181d;border-radius:999px;padding:12px;font-weight:800;font-size:17px;margin-top:8px;box-shadow:0 4px 0 #c99a00}
+.tp-play[disabled]{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;cursor:default}
+.tp-bank{display:flex;align-items:center;gap:14px;border-radius:28px;padding:18px;color:#fff;background:linear-gradient(150deg,#8f75ff,#7C5CFF 60%,#5b3fd6);box-shadow:0 6px 0 #4a2fc0}
+.tp-bank b{display:block;font-size:46px;font-weight:800;line-height:1}.tp-bank small{font-size:15px;font-weight:700;opacity:.9}
+.tp-save{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;background:var(--card);border-radius:22px;padding:14px;margin-top:12px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-save b{font-size:17px;font-weight:800}
+.tp-save i{display:block;height:16px;border-radius:9px;background:var(--fill2);overflow:hidden;margin:8px 0 6px}
+.tp-save i b{display:block;height:100%;background:linear-gradient(90deg,#FFD84D,#ffb800);border-radius:9px}
+.tp-save small{font-size:13px;color:var(--mute);font-weight:700}
+.tp-save .mini .tp-bud{width:70px;height:76px}
+.tp-rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tp-rc{background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-rc b{font-size:16px;font-weight:800;line-height:1.2;min-height:2.4em}
+.tp-rc .sb,.tp-rc .kst{align-self:stretch;text-align:center;justify-content:center}
+.tp-me{background:var(--card);border-radius:28px;padding:14px;text-align:center;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-me .tp-bub{background:#e8f1ff;margin:4px 0 8px}
+.tp-me h2{margin:2px 0 0;font-size:24px;font-weight:800}
+.tp-me small{font-size:14px;color:var(--mute);font-weight:700}
+.tp-closet{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
+.tp-closet button{all:unset;cursor:pointer;flex:none;width:72px;border-radius:18px;background:var(--card);border:2.5px solid var(--fill2);padding:8px 4px;text-align:center;font-size:12px;font-weight:800}
+.tp-closet .tp-bud{width:42px;height:46px;display:block;margin:0 auto 2px}
+.tp-closet button[aria-pressed=true]{border-color:#2f6bff;background:light-dark(#e8f1ff,#14264d)}
+.tp-closet button[disabled]{opacity:.45;cursor:default}
+.tp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:22px;padding:12px;margin-top:10px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-week div{text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
+.tp-week i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--fill2)}
+.tp-week i.on{background:#ffe7c2}.tp-week i svg{width:22px;height:22px}
+.tp-bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.tp-bdg>div{background:var(--card);border-radius:20px;padding:12px 6px;text-align:center;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-bdg b{display:block;font-size:13px;font-weight:800;line-height:1.15;margin-top:4px}
+.tp-bdg small{font-size:11px;color:var(--mute);font-weight:700}
+.tp-bdg .lock svg{filter:grayscale(1);opacity:.35}
+.tp-heart{position:absolute;top:18%;pointer-events:none;animation:tprise 1.1s ease-out both}
+.tp-party{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2D86FF,#0A50D0 70%)}
+.tp-party .tp-bud,.tg-end .tp-bud{width:170px;height:184px;animation:tphop .7s ease-in-out infinite alternate}
+.tp-party h2,.tg-end h2{margin:10px 0 0;font-size:32px;font-weight:800;line-height:1.08;max-width:12em}
+.tp-gain{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.tp-gain span{background:#fff;color:#16181d;border-radius:999px;padding:8px 16px;font-weight:800;font-size:20px;animation:tppop .5s cubic-bezier(.3,1.6,.5,1) both}
+.tp-gain span+span{animation-delay:.15s}
+.tp-party p,.tg-end p{font-size:16px;font-weight:700;opacity:.92;margin:12px 0 0;max-width:19em}
+.tp-party .kbtn,.tg-end .kbtn{max-width:280px;margin-top:22px;background:#FFD84D;color:#16181d}
+.tg-end .kbtn.g{margin-top:12px;background:rgba(255,255,255,.18);color:#fff}
+.tg-end .kbtn[disabled]{opacity:.5}
+.tp-cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tpfall linear forwards}
+body.tp-lock{overflow:hidden}
+.tp-game{position:fixed;inset:0;z-index:190;display:flex;flex-direction:column;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
+.tg-head{display:flex;align-items:center;gap:8px;padding:6px 14px 10px}
+.tg-head b{font-size:21px;font-weight:800;margin-right:auto}
+.tg-x{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 2px 0 light-dark(rgba(0,0,0,.08),rgba(0,0,0,.45))}
+.tg-pill{background:var(--card);border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg-pill.sc{background:#FFD84D;color:#16181d}
+.tg-area{flex:1;position:relative;overflow:hidden;margin:0 10px;border-radius:26px;touch-action:none;user-select:none;-webkit-user-select:none;max-width:560px;width:calc(100% - 20px);align-self:center}
+.tg-area.sky{background:linear-gradient(180deg,#bfe0ff,#e9f4ff 72%,#cdeccf 72%,#b6e3b9)}
+.tg-hint{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:14px;font-weight:800;color:#2b4a7a;pointer-events:none}
+.tg-tap{position:absolute;left:0;bottom:18px;width:76px;pointer-events:none}.tg-tap .tp-bud{width:76px;height:82px;display:block}
+.tg-fall{position:absolute;left:0;top:0;width:32px;height:32px;pointer-events:none}.tg-fall svg{width:32px;height:32px}
+.tg-fall.star{color:#f5b400}.tg-fall.gold{color:#ff8a00;filter:drop-shadow(0 0 6px #ffd84d)}.tg-fall.sock{color:#7b8190}
+.tg-pop{position:absolute;font-weight:800;font-size:24px;color:#1a9e4b;pointer-events:none;margin-left:-12px;animation:tprise .7s ease-out forwards}
+.tg-pop.bad{color:#FF5A47}
+.tg-area.felt{background:#2f9e6b;padding:12px}
+.tg-mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;height:100%}
+.tg-card{position:relative;perspective:700px;padding:0;background:none}
+.tg-card .tgf{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;color:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tg-card .tgb{background:#2f6bff}
+.tg-card .tgfr{transform:rotateY(180deg)}
+.tg-card.up .tgb{transform:rotateY(180deg)}.tg-card.up .tgfr{transform:rotateY(0)}
+.tg-card.got .tgfr{box-shadow:0 0 0 4px #FFD84D,0 3px 0 rgba(0,0,0,.2)}
+.tg-area.room{background:repeating-linear-gradient(90deg,#e8c99a 0 46px,#deba86 46px 48px);padding:14px}
+.tg-tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;height:100%}
+.tg-spot{border-radius:50%;background:rgba(80,50,0,.1);display:grid;place-items:center;aspect-ratio:1;align-self:center;justify-self:center;width:min(88%,96px);padding:0;overflow:hidden}
+.tg-mess{width:84%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;color:#FF5A47;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:tppop .2s cubic-bezier(.3,1.6,.5,1)}
+.tg-mess svg{width:58%;height:58%}.tg-mess.toy{color:#7C5CFF}.tg-mess.crumbs{color:#b07a43}
+.tg-spark{color:#fff;display:grid;animation:tppop .25s}
+.tg-end{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 50% 35%,#8f75ff,#4a2fc0 75%)}
+@keyframes tpbob{50%{transform:translateY(-5px)}}
+@keyframes tpjump{30%{transform:translateY(-22px) scale(1.06,.94)}65%{transform:translateY(0) scale(.94,1.06)}}
+@keyframes tprise{from{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}to{transform:translateY(-60px) scale(1.1);opacity:0}}
+@keyframes tphop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+@keyframes tppop{from{transform:scale(0)}}
+@keyframes tpfall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.tp-hero .tp-pet,.tp-me .tp-pet,.tp-save .mini,.tp-party .tp-bud,.tg-end .tp-bud,.tp-gain span,.tp-pet.jump .tp-bud{animation:none!important}}
+.tp-bonus{display:flex;align-items:center;gap:12px;margin-top:10px;background:#FFD84D;color:#16181d;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #e0b700}
+.tp-bonus.got{background:#d8f5e2;box-shadow:0 4px 0 #9fdcb5}
+.tp-bonus .tp-st{color:#16181d}.tp-bonus.got .tp-st{color:#1a9e4b}
+.tp-bonus b{display:block;font-size:16px;font-weight:800}.tp-bonus small{font-size:13px;font-weight:700;opacity:.75}
+.tp-bonus .dots{display:flex;gap:5px;margin-left:auto;flex:none}
+.tp-bonus .dots i{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.15)}
+.tp-bonus .dots i.on{background:#1FB65A;box-shadow:inset 0 0 0 2px #fff}
+.tp-team{background:var(--card);border-radius:22px;padding:14px;margin-top:10px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.45))}
+.tp-team b{font-size:17px;font-weight:800}.tp-team small{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-top:2px}
+.tp-team .tpbar{display:flex;height:16px;border-radius:9px;background:var(--fill2);overflow:hidden;margin-top:10px}
+.tp-team .tpbar i{display:block;height:100%}
+.tp-team .leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;font-weight:700;color:var(--mute)}
+.tp-team .leg span{display:flex;align-items:center;gap:5px}.tp-team .leg i{width:10px;height:10px;border-radius:50%}
+.tp-gcap{display:flex;align-items:center;gap:6px;margin:12px 6px 0;font-size:15px;font-weight:700;color:#f5a300}
+.tp-gcap span{color:var(--fg,inherit)}
+.tp-chips span{flex:none}
+.tp-stats>div{padding:10px 6px;gap:6px}
+.tp-stats small{white-space:nowrap;font-size:11px}
+.tp-stats svg{flex:none}
 </style>
 </head>
-<body><div id="demobar" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;display:flex;align-items:center;gap:8px;background:rgba(20,20,28,.92);color:#fff;font:600 12.5px Inter,-apple-system,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap">Demo · sample data<a href="../../" style="color:#0b0b12;background:#fff;border-radius:999px;padding:5px 10px;text-decoration:none;font-weight:700">Get Tapsolutely</a><button type="button" aria-label="Hide demo banner" onclick="this.parentNode.remove()" style="width:28px;height:28px;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:700 15px Inter,sans-serif;line-height:1;cursor:pointer">×</button></div>
+<body><div id="demobar" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;display:flex;align-items:center;gap:8px;background:rgba(20,20,28,.92);color:#fff;font:600 12.5px Inter,-apple-system,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap">Demo · sample data<button type="button" onclick="window.demoSwitch&&demoSwitch(this)" style="border:0;cursor:pointer;color:#fff;background:#7c3aed;border-radius:999px;padding:5px 10px;font:700 12.5px Inter,-apple-system,sans-serif">Try the kid's side</button><a href="../../" style="color:#0b0b12;background:#fff;border-radius:999px;padding:5px 10px;text-decoration:none;font-weight:700">Get Tapsolutely</a><button type="button" aria-label="Hide demo banner" onclick="this.parentNode.remove()" style="width:28px;height:28px;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:700 15px Inter,sans-serif;line-height:1;cursor:pointer">×</button></div>
 <div id="root"></div>
 <nav class="tabs" aria-label="Main" id="tabbar" hidden><div id="tabs"></div></nav>
 <div class="back" id="back" data-act="close"></div>
@@ -993,6 +1140,7 @@ async function loadKids(hid){
       q(sb.from('chore_subs').select('id,chore_id,kid_id,created_at,before_at,after_at,stars,status,note,reviewed_by,reviewed_at').eq('household_id',hid).gte('created_at',since).order('created_at',{ascending:false})),
       q(sb.from('rewards').select('*').eq('household_id',hid).order('cost')),
       q(sb.from('reward_reqs').select('*').eq('household_id',hid).eq('status','pending'))]);
+    try{FP=await q(sb.rpc('family_play_get',{p_household:hid}))}catch(e){FP=null}
     const need=SUBS.filter(s=>s.status==='pending'&&!PH[s.id]).map(s=>s.id);
     if(need.length){const rows=await q(sb.from('chore_subs').select('id,before_photo,after_photo').in('id',need));rows.forEach(r=>PH[r.id]={b:r.before_photo,a:r.after_photo})}
   }catch(e){console.warn('kids',e)}
@@ -1012,6 +1160,7 @@ function kidsSection(){
   ${KIDS.length?KIDS.map(k=>{const cs=choresToday(k.id,CH,SUBS).map(c=>[c,choreState(c,SUBS)]),dn=cs.filter(x=>x[1].k==='done').length;return`<button class="kcard" data-act="kid" data-id="${esc(k.id)}"><div class="top2">${kav(k,44)}<div class="g"><b>${esc(k.name)}</b><small>${dn} of ${cs.length} chores done today</small></div><span class="starp">${starI(14)}${k.stars}</span>${ic('chev',16)}</div><div class="meter" style="--a:${esc(k.color)}"><i style="width:${cs.length?dn/cs.length*100:0}%"></i></div><div class="chips">${cs.map(([c,s])=>`<span class="${s.k}">${s.k==='done'?ic('check',12,3):s.k==='wait'?ic('clock',12):s.k==='redo'?ic('undo',12):''}${esc(c.name)}</span>`).join('')||'<span>No chores yet</span>'}</div></button>`}).join(''):`<div class="group"><div class="r">${ktile('baby','#af52de','',20)}<div class="g"><b>Add your first kid</b><small>They get their own kid-friendly app. You approve their chores with before and after photos.</small></div></div></div>`}
   <div class="sec"><h2>Rewards</h2>${adult?`<button class="link" data-act="rwedit">${ic('plus',17)}Add</button>`:''}</div>
   <div class="group">${RW.map(r=>`<button class="r" data-act="rwedit" data-id="${esc(r.id)}">${ktile(r.icon,'#ff9500','s',17)}<div class="g"><b>${esc(r.name)}</b></div><span class="starp">${starI(13)}${r.cost}</span>${ic('chev',16)}</button>`).join('')||`<div class="empty">Kids spend their stars on these. Try "Pick Friday dinner" for 50 stars.</div>`}</div>
+  ${kidsPlayHtml()}
   ${KIDS.length?`<div class="group" style="margin-top:12px"><button class="r" data-act="kidhow">${ktile('smile','#ff9500','s',17)}<div class="g"><b>How kids sign in</b><small>Family code ${esc(H.invite_code)} + their PIN</small></div>${ic('chev',16)}</button></div>`:''}`}
 
 /* ---------- parent sheets ---------- */
@@ -1061,7 +1210,7 @@ Object.assign(SH,{
 /* ---------- kid sign-in + kid app ---------- */
 function saveKid(){try{KID?localStorage.setItem('knowd-kid',JSON.stringify(KID)):localStorage.removeItem('knowd-kid')}catch(e){}}
 function loadKidSession(){try{return JSON.parse(localStorage.getItem('knowd-kid')||'null')}catch(e){return null}}
-async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));if(screen==='kid')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
+async function loadKidState(){if(!KID)return;try{KD=await q(sb.rpc('kid_state',{p_token:KID.token}));await tpLoadPlay();if(screen==='kid')render()}catch(e){if(String(e.message).includes('KID_SIGNED_OUT')){KID=null;KD=null;saveKid();screen='auth';render();toast('Please sign in again')}}}
 function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v="${to}">${ic('back',22)}Back</button>`,err=`<p class="err" style="text-align:center">${esc(KA.err)}</p>`;
   if(KA.step==='code')return`<div class="auth kidauthw">${back('auth')}<div class="kidhead"><div class="kidmk">${ic('smile',44,2.4)}</div><h1>Hi there!</h1><p>Type your family code. A grown-up can find it in their Tapsolutely app.</p></div>
     <form id="kidcodef" novalidate><input class="codein" id="kc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" value="${esc(KA.code)}" aria-label="Family code">${err}<button class="kbtn" style="margin-top:18px" type="submit">Next ${ic('chev',22,3)}</button></form></div>`;
@@ -1072,19 +1221,43 @@ function vKidAuth(){const back=to=>`<button class="abk" data-act="kback" data-v=
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="kpin" data-v="${n}">${n}</button>`).join('')}<span></span><button data-act="kpin" data-v="0">0</button><button class="e" data-act="kpin" data-v="del" aria-label="Delete">${ic('back',24)}</button></div></div>`}
 function vKid(){if(!KD)return vLoading();const k=KD.kid;
   if(!KD.enabled)return`<div class="kapp"><div class="kidhead">${kav(k,84)}<h1>Hi ${esc(k.name)}!</h1><p>Your family's Tapsolutely Family plan is paused right now. Ask a grown-up to turn it back on.</p></div><button class="kbtn g" data-act="kout">Sign out</button></div>`;
-  const page={chores:kChores,rewards:kRewards,me:kMe}[KS.tab]();
-  return`<div class="kapp"><header class="khead">${kav(k,52)}<div class="g"><h1>Hi ${esc(k.name)}!</h1><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small></div><span class="stars" aria-label="${k.stars} stars">${starI(19)}${k.stars}</span></header>${page}</div>
-  <nav class="tabs k3" aria-label="Tabs"><div>${[['chores','list2','Chores'],['rewards','gift','Rewards'],['me','smile','Me']].map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${ic(t[1],26,2.3)}${t[2]}</button>`).join('')}</div></nav>`}
-function kChores(){const L2=choresToday(KD.kid.id,KD.chores.map(c=>({...c,kid_id:KD.kid.id})),KD.subs).map(c=>[c,choreState(c,KD.subs)]),done=L2.filter(x=>x[1].k==='done').length,ord={redo:0,todo:1,wait:2,done:3};L2.sort((a,b)=>ord[a[1].k]-ord[b[1].k]);
-  const msg=!L2.length?'No chores today. Enjoy!':done===L2.length?'You did everything! Amazing!':done?'Keep going, you\'re doing great!':'Let\'s get started!',lab={todo:'Start',wait:'Checking…',done:'Done!',redo:'Try again'};
-  return`<section class="kprog"><b>${done} of ${L2.length} done</b><span>${msg}</span><div class="kbar"><i style="width:${L2.length?done/L2.length*100:0}%"></i></div></section>
-  ${L2.map(([c,s])=>`<button class="kc ${s.k==='done'?'done':''}" data-act="kchore" data-id="${esc(c.id)}">${ktile(c.icon,c.color,'',24)}<div class="g"><b>${esc(c.name)}</b><small>${starI(14)} ${c.stars} · ${ic('camera',14)} ${c.proof==='ba'?'before + after':'after photo'}</small></div><span class="kst ${s.k}">${lab[s.k]}</span></button>`).join('')||'<div class="empty">Nothing here yet. A grown-up can add chores for you.</div>'}`}
-function kRewards(){const k=KD.kid;return`<div class="rw" style="justify-content:center;flex-direction:column;padding:22px"><div class="kbig">${starI(46)}${k.stars}</div><span style="font-weight:800;color:var(--mute)">stars to spend</span></div>
-  <div class="ksec">Rewards</div>${KD.rewards.map(r=>{const p=KD.reqs.find(x=>x.reward_id===r.id&&x.status==='pending'),can=k.stars>=r.cost;return`<div class="rw">${ktile(r.icon,'#ff9500','',22)}<div class="g"><b>${esc(r.name)}</b><span class="starp">${starI(13)}${r.cost}</span>${!can&&!p?`<div class="meter" style="--a:#ffa94d;margin-top:8px"><i style="width:${Math.min(100,k.stars/r.cost*100)}%"></i></div>`:''}</div>${p?'<span class="kst wait">Asked!</span>':can?`<button class="sb p" data-act="kask" data-id="${esc(r.id)}">Ask for it</button>`:`<span class="kst" style="background:var(--fill2);color:var(--mute)">${r.cost-k.stars} more</span>`}</div>`}).join('')||'<div class="empty">No rewards yet. Ask a grown-up to add some!</div>'}`}
-function kMe(){const k=KD.kid,wk=KD.subs.filter(s=>s.status==='approved'&&Date.parse(s.reviewed_at||s.created_at)>=sow()).length,ch=id=>KD.chores.find(c=>c.id===id);
-  return`<div class="rw" style="flex-direction:column;text-align:center;padding:22px">${kav(k,84)}<b style="font-size:24px">${esc(k.name)}</b><span style="color:var(--mute);font-weight:700">${esc(KD.home)}</span></div>
-  <div class="row2"><div class="rw" style="flex-direction:column;margin:0"><div class="kbig" style="font-size:36px">${wk}</div><span style="font-weight:800;color:var(--mute)">done this week</span></div><div class="rw" style="flex-direction:column;margin:0"><div class="kbig" style="font-size:36px">${starI(28)}${k.stars}</div><span style="font-weight:800;color:var(--mute)">stars</span></div></div>
-  <div class="ksec">Recent</div>${KD.subs.slice(0,10).map(s=>{const c=ch(s.chore_id);if(!c)return'';return`<div class="rw">${ktile(c.icon,c.color,'s',17)}<div class="g"><b style="font-size:16px">${esc(c.name)}</b><small style="color:var(--mute);font-weight:700">${s.status==='returned'&&s.note?'“'+esc(s.note)+'”':dayName(Date.parse(s.created_at))}</small></div><span class="kst ${s.status==='approved'?'done':s.status==='pending'?'wait':'redo'}">${s.status==='approved'?'+'+s.stars+' ★':s.status==='pending'?'Checking':'Try again'}</span></div>`}).join('')||'<div class="empty">Your finished chores show up here.</div>'}
+  if(!KD._tp){KD._tp=1;setTimeout(tpCheck,350)}
+  if(!['chores','games','rewards','me'].includes(KS.tab))KS.tab='chores';
+  const page={chores:kChores,games:kGames,rewards:kRewards,me:kMe}[KS.tab]();
+  const tabs=[['chores',ic('list2',26,2.3),'Today'],['games',TP_GAMEI,'Games'],['rewards',ic('gift',26,2.3),'Rewards'],['me',ic('smile',26,2.3),'Me']];
+  return`<div class="kapp tpk">${page}</div>
+  <nav class="tabs k4" aria-label="Tabs"><div>${tabs.map(t=>`<button class="tab ${KS.tab===t[0]?'on':''}" data-act="ktab" data-v="${t[0]}">${t[1]}${t[2]}</button>`).join('')}</div></nav>`}
+function kChores(){const k=KD.kid,S=tpStats(),L2=choresToday(k.id,KD.chores.map(c=>({...c,kid_id:k.id})),KD.subs).map(c=>[c,choreState(c,KD.subs)]),done=L2.filter(x=>x[1].k==='done').length,sent=L2.filter(x=>x[1].k!=='todo'&&x[1].k!=='redo').length,ord={redo:0,todo:1,wait:2,done:3};L2.sort((a,b)=>ord[a[1].k]-ord[b[1].k]);
+  const left=L2.filter(x=>x[1].k==='todo'||x[1].k==='redo').length;
+  const msg=!L2.length?`No missions today, ${k.name}. Tap me!`:left===0?(done===L2.length?`Every mission done. You rock, ${k.name}!`:'All sent! Your grown-ups are checking.'):`Hi ${k.name}! ${left} mission${left>1?'s':''} left. Let's go!`;
+  const lab={todo:'Go',wait:'Checking',done:'Done',redo:'Try again'};
+  return`<section class="tp-hero"><button class="tp-pet" data-act="kpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy(left===0&&L2.length?'wow':'happy',S.outfit)}</button><div class="g"><div class="tp-bub" id="tpbub">${esc(msg)}</div><div class="tp-lvl"><span>Level ${S.level}</span><i><b style="width:${S.xp}%"></b></i></div><small>${S.xp} / 100 XP</small></div></section>
+  <div class="tp-stats"><div>${TP_FLAME}<span><b>${S.streak}</b><small>${S.streak===1?'day':'days'} in a row</small></span></div><div><span class="tp-st">${starI(26)}</span><span><b>${k.stars}</b><small>stars</small></span></div><div>${tpRing(L2.length?sent/L2.length:0)}<span><b>${sent}/${L2.length}</b><small>today</small></span></div></div>
+  <div class="tp-sec"><h2>Today's missions</h2><span>1 sent = 1 game ticket</span></div>
+  ${tpBonusHtml()}
+  ${L2.map(([c,s])=>`<button class="kc tp-m ${s.k==='done'?'done':''}" data-act="kchore" data-id="${esc(c.id)}">${ktile(c.icon,c.color,'',26)}<div class="g"><b>${esc(c.name)}</b><span class="tp-chips"><span>${starI(12)} ${c.stars}</span><span class="tpx">+10 XP</span><span class="tpc">${ic('camera',12)} ${c.proof==='ba'?'2 photos':'photo'}</span></span></div><span class="kst ${s.k}">${lab[s.k]}</span></button>`).join('')||'<div class="empty">Nothing here yet. A grown-up can add chores for you.</div>'}
+  <button class="tp-teaser" data-act="ktab" data-v="games">${TP_TICKET}<span><b>${S.tickets} game ticket${S.tickets===1?'':'s'} ready</b><small>${S.limit?'Win games to earn stars':'Play Star Catch, Sticker Match or Tidy Up!'}</small></span></button>
+  ${tpTeamHtml()}`}
+function kGames(){const S=tpStats();
+  const tk=S.tickets>0?Array.from({length:Math.min(S.tickets,5)},()=>TP_TICKET).join(''):'<small>None yet</small>';
+  return`<div class="tp-sec" style="margin-top:6px"><h2>Games</h2></div>
+  <div class="tp-tix"><div><b>${S.tickets} game ticket${S.tickets===1?'':'s'}</b><small>Every mission you send gets you a ticket. Each game costs 1.</small></div><div class="tk">${tk}</div></div>
+  ${S.limit===null?'':S.limit?`<div class="tp-gcap">${starI(18)}<span>Stars won from games today: <b>${Math.min(S.gstars,S.limit)} of ${S.limit}</b></span></div>`:`<div class="tp-gcap"><span>Games earn XP for ${esc(TP_NAME)}</span></div>`}
+  ${TP_GAMES.map(g=>`<div class="tp-gc" style="background:${g.c}"><div class="art">${tpGameArt(g.id)}</div><div class="g"><h3>${g.t}</h3><p>${g.d}</p><small>${g.goal}${S.limit?' a star':''}</small></div><button class="tp-play" data-act="kgame" data-v="${g.id}" ${S.tickets<1?'disabled':''}>${S.tickets<1?'Send a mission to play':'Play · 1 ticket'}</button></div>`).join('')}`}
+function kRewards(){const k=KD.kid,S=tpStats(),sorted=[...KD.rewards].sort((a,b)=>a.cost-b.cost),goal=sorted.find(r=>r.cost>k.stars)||sorted[sorted.length-1];
+  const jar=Array.from({length:Math.min(k.stars,25)},(_,i)=>`<g transform="translate(${13+(i%5)*11} ${80-Math.floor(i/5)*11})">${TP_STARP}</g>`).join('');
+  return`<section class="tp-bank"><svg viewBox="0 0 84 100" width="84" height="100" aria-hidden="true"><rect x="18" y="4" width="48" height="12" rx="5" fill="#FFD84D"/><path d="M14 20h56c4 0 6 3 6 7v57c0 6-4 10-10 10H18c-6 0-10-4-10-10V27c0-4 2-7 6-7z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3"/>${jar}</svg><span><b>${k.stars}</b><small>stars to spend</small></span></section>
+  ${goal?`<div class="tp-save"><span class="g"><b>${k.stars>=goal.cost?'You can get':'Saving for'} ${esc(goal.name)}</b><i><b style="width:${Math.min(100,k.stars/goal.cost*100)}%"></b></i><small>${Math.min(k.stars,goal.cost)} of ${goal.cost} stars${k.stars<goal.cost?' · '+(goal.cost-k.stars)+' to go':''}</small></span><span class="mini">${tpBuddy('happy',S.outfit)}</span></div>`:''}
+  <div class="tp-sec"><h2>Rewards</h2><span>Your grown-ups pick these</span></div>
+  <div class="tp-rg">${KD.rewards.map(r=>{const p=KD.reqs.find(x=>x.reward_id===r.id&&x.status==='pending'),can=k.stars>=r.cost;return`<div class="tp-rc">${ktile(r.icon,'#ff9500','',22)}<b>${esc(r.name)}</b><span class="starp">${starI(13)}${r.cost}</span>${p?'<span class="kst wait">Asked!</span>':can?`<button class="sb p" data-act="kask" data-id="${esc(r.id)}">Ask for it</button>`:`<span class="kst" style="background:var(--fill2);color:var(--mute)">${r.cost-k.stars} more</span>`}</div>`}).join('')||'<div class="empty" style="grid-column:1/-1">No rewards yet. Ask a grown-up to add some!</div>'}</div>`}
+function kMe(){const k=KD.kid,S=tpStats(),ch=id=>KD.chores.find(c=>c.id===id),wk=tpWeek();
+  return`<section class="tp-me"><button class="tp-pet big" data-act="kpet" aria-label="Tap ${esc(TP_NAME)}">${tpBuddy('happy',S.outfit)}</button><div class="tp-bub" id="tpbub" style="display:inline-block">Tap me, ${esc(k.name)}!</div><h2>${esc(k.name)}'s ${esc(TP_NAME)}</h2><small>Level ${S.level} · ${S.xp} / 100 XP to level ${S.level+1}</small>
+  <div class="tp-closet" role="group" aria-label="Outfits">${TP_OUTFITS.map(([o,n,l])=>{const lock=S.level<l;return`<button data-act="koutfit" data-v="${o}" aria-pressed="${S.outfit===o}" ${lock?'disabled':''}>${tpBuddy('happy',o)}<span>${lock?'Level '+l:n}</span></button>`}).join('')}</div></section>
+  <div class="tp-sec"><h2>This week</h2><span>${plural(S.streak,'day')} in a row</span></div>
+  <div class="tp-week">${wk.map(d=>`<div>${d.l}<i class="${d.on?'on':''}">${d.on?TP_FLAME:''}</i></div>`).join('')}</div>
+  <div class="tp-sec"><h2>Badges</h2><span>${S.badges.filter(b=>b.got).length} of ${S.badges.length}</span></div>
+  <div class="tp-bdg">${S.badges.map(b=>`<div class="${b.got?'':'lock'}"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><path d="M25 3l6 5 8-1 2 8 7 4-3 7 3 7-7 4-2 8-8-1-6 5-6-5-8 1-2-8-7-4 3-7-3-7 7-4 2-8 8 1z" fill="${b.c}"/><circle cx="25" cy="25" r="11" fill="#fff"/><g transform="translate(17 17) scale(.67)" fill="${b.c}">${TP_STARPATH}</g></svg><b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>
+  <div class="tp-sec"><h2>Recent</h2></div>${KD.subs.slice(0,8).map(s=>{const c=ch(s.chore_id);if(!c)return'';return`<div class="rw">${ktile(c.icon,c.color,'s',17)}<div class="g"><b style="font-size:16px">${esc(c.name)}</b><small style="color:var(--mute);font-weight:700">${s.status==='returned'&&s.note?'“'+esc(s.note)+'”':dayName(Date.parse(s.created_at))}</small></div><span class="kst ${s.status==='approved'?'done':s.status==='pending'?'wait':'redo'}">${s.status==='approved'?'+'+s.stars+' ★':s.status==='pending'?'Checking':'Try again'}</span></div>`}).join('')||'<div class="empty">Your finished chores show up here.</div>'}
   <button class="kbtn g" style="margin-top:22px" data-act="kout">Sign out</button>`}
 SH.kchore=function(id){const c=KD.chores.find(x=>x.id===id);if(!c)return'';const st=choreState(c,KD.subs),dr=KDRAFT[id]||{};
   const top=`<div class="shd"><div style="display:flex;align-items:center;gap:12px">${ktile(c.icon,c.color,'',22)}<div><h3>${esc(c.name)}</h3><p style="font-weight:700">${starI(13)} ${plural(c.stars,'star')}</p></div></div><button class="x" data-act="close" aria-label="Close">${ic('x',16,2.6)}</button></div>`;
@@ -1114,7 +1287,7 @@ const KACT={
   kshot(b,id,v){KF.slot=v;const c=$('kcam');c.value='';c.click()},
   async ksend(){const c=KD.chores.find(x=>x.id===KF.cid),d=KDRAFT[KF.cid];if(!c||!d||!d.after||KF.sending)return;KF.sending=true;renderSheet();
     try{await q(sb.rpc('kid_submit',{p_token:KID.token,p_chore:c.id,p_before:d.before||null,p_before_at:d.beforet?new Date(d.beforet).toISOString():null,p_after:d.after,p_after_at:new Date(d.aftert||Date.now()).toISOString()}));
-      delete KDRAFT[KF.cid];KF.sending=false;closeSheet();await loadKidState();kidHud('Sent!','Your grown-ups will check your photos soon. Then you get your stars!')}
+      delete KDRAFT[KF.cid];KF.sending=false;closeSheet();await loadKidState();tpSent()}
     catch(e){KF.sending=false;renderSheet();toast('Could not send: '+esc(e.message))}},
   async kask(b,id){b.disabled=true;try{await q(sb.rpc('kid_ask',{p_token:KID.token,p_reward:id}));await loadKidState();const r=KD.rewards.find(x=>x.id===id);kidHud('Asked!',`We told your grown-ups you want ${r?r.name:'this'}.`)}catch(e){b.disabled=false;toast(esc(e.message))}},
   async kout(){try{if(KID)await sb.rpc('kid_logout',{p_token:KID.token})}catch(e){}const n=KD&&KD.kid?KD.kid.name:'';KID=null;KD=null;KDRAFT={};saveKid();closeSheet();screen='auth';authMode='signin';render();if(n)toast('See you later, '+esc(n)+'!')},
@@ -1163,6 +1336,158 @@ document.addEventListener('submit',async ev=>{if(ev.target.id!=='kidcodef')retur
   try{KA.fam=await q(sb.rpc('kid_family',{p_code:c}));KA.step='pick';KA.err='';render()}catch(e){KA.err='Hmm, that code doesn\'t match a family. Check with a grown-up!';render()}});
 document.addEventListener('change',async ev=>{if(ev.target.id!=='kcam')return;const f=ev.target.files&&ev.target.files[0];if(!f)return;
   try{const d=await readPhoto(f);const dr=KDRAFT[KF.cid]=KDRAFT[KF.cid]||{};dr[KF.slot]=d;dr[KF.slot+'t']=Date.now();renderSheet()}catch(e){toast('Couldn\'t read that photo. Try again.')}});
+
+
+/* ================= kids: Tappy, levels, streaks, badges, games ================= */
+const TP_NAME='Tappy';
+const TP_STARPATH='<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/>';
+const TP_STARP='<g transform="scale(.5)" fill="#FFD84D">'+TP_STARPATH+'</g>';
+const TP_FLAME='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF7A1A" d="M12 2c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.6-5.6.2 1.7 1 2.8 2.1 3.3C10.6 7.5 11.2 4.6 12 2z"/><path fill="#FFD84D" d="M12 11.5c.6 1.6 2.6 2.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.3.8-2.2 1.5-2.8.2.8.5 1.2.9 1.4-.2-1.3 0-2.6.2-3.6z"/></svg>';
+const TP_TICKET='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 3h28a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8V5a2 2 0 0 1 2-2z" fill="#FFD84D" stroke="#e0a800" stroke-width="1.5"/><g transform="translate(11 6.5) scale(.5)" fill="#ff8a00">'+TP_STARPATH+'</g></svg>';
+const TP_GAMEI='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.3l-1 3.6a2.5 2.5 0 0 1-4.3 1L14.5 16h-5l-2 1.9a2.5 2.5 0 0 1-4.3-1l-1-3.6A5 5 0 0 1 7 7z"/><path d="M8 10.5v3M6.5 12h3"/></svg>';
+const TP_SOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2h8v9.2l3.2 3.2a3.6 3.6 0 0 1-5.1 5.1L8.6 14A2 2 0 0 1 8 12.6z"/><rect x="8" y="2" width="8" height="3" fill="#fff" opacity=".5"/></svg>';
+const TP_CRUMBS='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="14" r="3"/><circle cx="14" cy="10" r="2.4"/><circle cx="16" cy="17" r="3.2"/><circle cx="9" cy="7" r="1.6"/><circle cx="19" cy="8" r="1.4"/></g></svg>';
+const TP_OUTFITS=[['none','None',1],['hat','Party hat',2],['shades','Shades',3],['cape','Cape',5],['crown','Crown',7]];
+const TP_GAMES=[{id:'catch',t:'Star Catch',d:'Slide '+TP_NAME+' to catch falling stars. Dodge the stinky socks!',goal:'Score 12 to win',c:'linear-gradient(150deg,#2D86FF,#0050D0)'},{id:'match',t:'Sticker Match',d:'Flip the cards and find every chore pair.',goal:'Finish in 16 moves to win',c:'linear-gradient(150deg,#8f75ff,#5b3fd6)'},{id:'tidy',t:'Tidy Up!',d:'Messes pop up all over the room. Tap them fast!',goal:'Clean 12 messes to win',c:'linear-gradient(150deg,#ff8a5c,#FF5A47)'}];
+const tpDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const TP_TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}})();
+async function tpLoadPlay(){if(!KD||!KID)return;try{KD.play=await q(sb.rpc('kid_play_state',{p_token:KID.token,p_tz:TP_TZ}))}catch(e){KD.play=null}}
+function tpWear(o){tpSet('outfit',o);if(KD&&KD.play){KD.play.outfit=o;q(sb.rpc('kid_set_outfit',{p_token:KID.token,p_outfit:o})).catch(()=>{})}}
+function tpDailyChores(){const L=choresToday(KD.kid.id,KD.chores.map(c=>({...c,kid_id:KD.kid.id})),KD.subs).filter(c=>c.repeat==='daily'||(c.repeat==='weekdays'&&isWeekday()));return L.map(c=>({c,done:choreState(c,KD.subs).k==='done'}))}
+function tpBonusHtml(){const P=KD.play;if(!P||!P.bonus)return'';const D=tpDailyChores();if(!D.length)return'';const all=D.every(x=>x.done);
+  return`<div class="tp-bonus ${P.bonus_today?'got':''}"><span class="tp-st">${starI(30)}</span><span class="g"><b>${P.bonus_today?'Daily bonus earned!':'Daily bonus: +'+P.bonus+' ★'}</b><small>${P.bonus_today?'Come back tomorrow for another one':all?'All done! Your bonus is on the way':'Get every daily mission approved today'}</small></span><span class="dots">${D.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')}</span></div>`}
+function tpTeamHtml(){const T=KD.play&&KD.play.team;if(!T)return'';const tot=T.kids.reduce((n,k)=>n+(+k.stars||0),0),done=tot>=T.need;
+  return`<div class="tp-sec"><h2>Family goal</h2><span>${Math.min(tot,T.need)} / ${T.need} ★</span></div><div class="tp-team"><b>${esc(T.name)}</b><small>${done?'Goal reached! Tell your grown-ups.':'Everyone\'s stars count. '+(T.need-tot)+' to go!'}</small><div class="tpbar">${T.kids.map(k=>`<i style="width:${Math.min(100,(+k.stars||0)/T.need*100)}%;background:${esc(k.color)}"></i>`).join('')}</div><div class="leg">${T.kids.map(k=>`<span><i style="background:${esc(k.color)}"></i>${esc(k.name)} ${+k.stars||0}</span>`).join('')}</div></div>`}
+async function tpBonus(){const P=KD&&KD.play;if(!P||!P.bonus||P.bonus_today||document.querySelector('.tp-party,.tp-game'))return;const D=tpDailyChores();if(!D.length||!D.every(x=>x.done))return;
+  try{const r=await q(sb.rpc('kid_claim_bonus',{p_token:KID.token,p_tz:TP_TZ}));if(r&&r.ok){P.bonus_today=true;KD.kid.stars+=r.stars;tpParty({title:'Daily bonus!',gains:['+'+r.stars+' ★'],text:'Every daily mission done today. You are on fire!',btn:'Yay!'});tpLoadPlay()}else if(r&&r.already){P.bonus_today=true;render()}}catch(e){}}
+function tpKey(k){return'tap-kid-'+(KD&&KD.kid?KD.kid.id:'x')+'-'+k}
+function tpGet(k,d){try{const v=localStorage.getItem(tpKey(k));return v==null?d:JSON.parse(v)}catch(e){return d}}
+function tpSet(k,v){try{localStorage.setItem(tpKey(k),JSON.stringify(v))}catch(e){}}
+function tpDays(){return new Set((KD.subs||[]).map(s=>sod(Date.parse(s.created_at))))}
+function tpStats(){const subs=KD.subs||[],ap=subs.filter(s=>s.status==='approved'),days=tpDays();
+  const P=KD.play,xpAll=ap.length*10+(P?(+P.game_xp||0):(+tpGet('gxp',0)||0)),level=1+Math.floor(xpAll/100),xp=xpAll%100;
+  let cur=sod(Date.now()),streak=0;if(!days.has(cur))cur=shiftDay(cur,-1);while(days.has(cur)){streak++;cur=shiftDay(cur,-1)}
+  const today=sod(Date.now()),sent=subs.filter(s=>Date.parse(s.created_at)>=today).length,played=P?(+P.games_today||0):(+tpGet('g-'+tpDay(),0)||0),tickets=Math.max(0,sent-played);
+  let outfit=P&&P.outfit&&P.outfit!=='none'?P.outfit:tpGet('outfit','none');const of=TP_OUTFITS.find(o=>o[0]===outfit);if(!of||of[2]>level)outfit='none';
+  const early=subs.some(s=>new Date(s.created_at).getHours()<8),had=tpGet('badges',[]);
+  const badges=[['First star','Get a chore approved',ap.length>=1,'#FFC23D'],['Early bird','Send one before 8 AM',early,'#FF9F1C'],['3-day streak','3 days in a row',streak>=3,'#FF7A1A'],['Helper','10 chores approved',ap.length>=10,'#7C5CFF'],['Week warrior','7 days in a row',streak>=7,'#0A6CFF'],['Super helper','25 chores approved',ap.length>=25,'#1FB65A']].map(([n,d,g,c])=>({n,d,c,got:g||had.includes(n)}));
+  const now=badges.filter(b=>b.got).map(b=>b.n);if(now.length>had.length)tpSet('badges',now);
+  return{level,xp,streak,tickets,outfit,badges,gstars:P?(+P.game_stars_today||0):0,limit:P?(+P.limit||0):null}}
+function tpWeek(){const days=tpDays(),st=sow();return['M','T','W','T','F','S','S'].map((l,i)=>({l,on:days.has(shiftDay(st,i))}))}
+function tpRing(p){return`<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--fill2)" stroke-width="6"/><circle cx="18" cy="18" r="14" fill="none" stroke="#1FB65A" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(88*p).toFixed(1)} 88" transform="rotate(-90 18 18)"/></svg>`}
+function tpBuddy(mood,outfit){
+  const eyes='<ellipse cx="45" cy="58" rx="10" ry="12.5" fill="#fff"/><ellipse cx="75" cy="58" rx="10" ry="12.5" fill="#fff"/><circle cx="47" cy="61" r="6" fill="#16181d"/><circle cx="77" cy="61" r="6" fill="#16181d"/><circle cx="49" cy="58" r="2.2" fill="#fff"/><circle cx="79" cy="58" r="2.2" fill="#fff"/>';
+  const mouth=mood==='wow'?'<path d="M50 79q10 14 20 0z" fill="#16181d"/><path d="M54 85q6 5 12 0" fill="#ff6b8a"/>':'<path d="M50 79q10 9 20 0" stroke="#16181d" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  const arms=mood==='wow'?'<ellipse cx="13" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(-30 13 46)"/><ellipse cx="107" cy="46" rx="7" ry="13" fill="#0a5ee6" transform="rotate(30 107 46)"/>':'<ellipse cx="14" cy="80" rx="7" ry="12" fill="#0a5ee6" transform="rotate(25 14 80)"/><ellipse cx="106" cy="80" rx="7" ry="12" fill="#0a5ee6" transform="rotate(-25 106 80)"/>';
+  const cape=outfit==='cape'?'<path d="M28 52 Q60 40 92 52 L104 118 Q60 128 16 118Z" fill="#FF5A47"/>':'';
+  const top=outfit==='hat'?'<path d="M60 0 L44 26 L76 26Z" fill="#FFD84D"/><path d="M52 13 L68 13 L72 20 L48 20Z" fill="#FF5A47"/><circle cx="60" cy="1" r="5" fill="#FF5A47"/>':outfit==='crown'?'<path d="M40 27 L42 6 L52 17 L60 2 L68 17 L78 6 L80 27Z" fill="#FFD84D" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="16" r="3" fill="#FF5A47"/>':'';
+  const shades=outfit==='shades'?'<rect x="32" y="50" width="25" height="17" rx="6" fill="#16181d"/><rect x="63" y="50" width="25" height="17" rx="6" fill="#16181d"/><path d="M57 56h6" stroke="#16181d" stroke-width="3"/>':'';
+  return`<svg viewBox="0 -6 120 136" class="tp-bud" aria-hidden="true">${cape}<ellipse cx="60" cy="126" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><ellipse cx="46" cy="118" rx="11" ry="7" fill="#0046b8"/><ellipse cx="74" cy="118" rx="11" ry="7" fill="#0046b8"/>${arms}<circle cx="60" cy="68" r="49" fill="#fff"/><circle cx="60" cy="68" r="44" fill="#1f74ff"/><path d="M60 24a44 44 0 0 1 44 44H16a44 44 0 0 1 44-44z" fill="#3a8bff" opacity=".55"/><path d="M28 50 Q36 30 58 27" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>${eyes}${shades}<ellipse cx="34" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/><ellipse cx="86" cy="76" rx="6" ry="4" fill="#ff8fb1" opacity=".85"/>${mouth}<path d="M52 98 l5 5 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${top}</svg>`}
+function tpGameArt(id){if(id==='catch')return tpBuddy('wow',tpStats().outfit)+'<svg class="f1" viewBox="0 0 24 24" fill="#FFD84D">'+TP_STARPATH+'</svg><svg class="f2" viewBox="0 0 24 24" fill="#FFD84D">'+TP_STARPATH+'</svg>';if(id==='match')return'<span class="mc a1">'+ic('paw',24)+'</span><span class="mc b">'+ic('check',24,3)+'</span><span class="mc a2">'+ic('paw',24)+'</span>';return'<span class="ms">'+TP_SOCK+'</span><span class="ms m2">'+TP_CRUMBS+'</span>'}
+let TPAC=null;
+function tpTone(f,type,dur,at,vol){try{TPAC=TPAC||new(window.AudioContext||window.webkitAudioContext)();const t=TPAC.currentTime+(at||0),o=TPAC.createOscillator(),g=TPAC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.14,t);g.gain.exponentialRampToValueAtTime(.001,t+(dur||.15));o.connect(g);g.connect(TPAC.destination);o.start(t);o.stop(t+(dur||.15)+.02)}catch(e){}}
+function tpChime(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tpTone(f,'triangle',.4,i*.09,.16))}
+function tpClose(){document.querySelectorAll('.tp-party').forEach(e=>e.remove())}
+function tpParty(o){tpClose();tpChime();const el=document.createElement('div');el.className='tp-party';el.setAttribute('role','dialog');el.setAttribute('aria-label',o.title);
+  const cols=['#FFD84D','#FF5A47','#1FB65A','#fff','#7C5CFF','#ff9fc4'];let cf='';
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))for(let i=0;i<44;i++)cf+=`<i class="tp-cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%6]};animation-duration:${(1.6+Math.random()*1.6).toFixed(2)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`;
+  el.innerHTML=cf+`<div class="tp-pb">${tpBuddy('wow',o.outfit||tpStats().outfit)}</div><h2>${esc(o.title)}</h2><div class="tp-gain">${o.gains.map(g=>`<span>${esc(g)}</span>`).join('')}</div><p>${esc(o.text)}</p><button class="kbtn">${esc(o.btn||'Yay!')}</button>`;
+  el.querySelector('button').onclick=()=>{if(o.outfit)tpWear(o.outfit);tpClose();render();if(o.after)setTimeout(o.after,250)};document.body.appendChild(el);setTimeout(()=>{const b=el.querySelector('button');b&&b.focus()},60)}
+function tpCheck(){if(!KD||!KD.kid||screen!=='kid'||document.querySelector('.tp-party,.tp-game'))return;
+  const ap=KD.subs.filter(s=>s.status==='approved'),seen=tpGet('seen',null),S=tpStats(),last=+tpGet('lvl',0)||0;
+  if(seen===null){tpSet('seen',ap.map(s=>s.id).slice(0,400));tpSet('lvl',S.level);return}
+  const fresh=ap.filter(s=>!seen.includes(s.id));tpSet('seen',ap.map(s=>s.id).slice(0,400));
+  const up=last>0&&S.level>last;tpSet('lvl',S.level);if(!fresh.length&&!up){tpBonus();return}
+  const stars=fresh.reduce((n,s)=>n+(s.stars||0),0),c=fresh[0]&&KD.chores.find(x=>x.id===fresh[0].chore_id),unlock=up?TP_OUTFITS.filter(o=>o[2]>last&&o[2]<=S.level).pop():null;
+  tpParty({title:up?`Level ${S.level}!`:fresh.length===1?`${c?c.name:'Mission'}: approved!`:`${fresh.length} missions approved!`,gains:[stars?`+${stars} ★`:'',fresh.length?`+${fresh.length*10} XP`:''].filter(Boolean),
+    text:unlock?`You unlocked the ${unlock[1].toLowerCase()} for ${TP_NAME}!`:`${(fresh[0]&&fresh[0].by)||'Your grown-up'} said yes. ${TP_NAME} is so proud of you!`,btn:unlock?'Wear it!':'Yay!',outfit:unlock?unlock[0]:null,after:tpBonus})}
+function tpSent(){tpParty({title:'Sent!',gains:['+1 game ticket'],text:'Your grown-ups will check your photos. Then you get your stars!',btn:'Yay!'})}
+const TP_LINES=['Hehe, that tickles!','High five!','Boop!','I love missions!','You are my favorite human.','Wheee!','Let\'s get a star!'];let tpLi=0;
+KACT.kpet=b=>{tpTone(880,'sine',.18,0,.14);tpTone(1320,'sine',.2,.08,.12);const o=tpStats().outfit;b.innerHTML=tpBuddy('wow',o);b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');const t=$('tpbub');if(t)t.textContent=TP_LINES[tpLi++%TP_LINES.length];
+  for(let i=0;i<3;i++){const h=document.createElement('span');h.className='tp-heart';h.style.left=(25+Math.random()*50)+'%';h.style.animationDelay=(i*.12)+'s';h.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff5a8a" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';b.appendChild(h);setTimeout(()=>h.remove(),1300)}
+  clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b.querySelectorAll('.tp-bud').forEach(x=>x.remove());b.insertAdjacentHTML('afterbegin',tpBuddy('happy',o))}},1100)};
+KACT.koutfit=(b,id,v)=>{tpWear(v);tpTone(990,'sine',.12);render()};
+KACT.kgame=(b,id,v)=>tpStart(v);
+/* ---- games ---- */
+let TG=null;
+const tgEl=id=>TG&&TG.el.querySelector('#'+id);
+function tgScore(n){TG.score=n;const s=tgEl('tgs');if(s)s.textContent=n}
+function tgPop(A,x,y,t,bad){const q=document.createElement('span');q.className='tg-pop'+(bad?' bad':'');q.textContent=t;q.style.left=x+'px';q.style.top=y+'px';A.appendChild(q);setTimeout(()=>q.remove(),700)}
+function tgCount(sec,fn){let n=sec;const l=tgEl('tgl');l.textContent=n+'s';const iv=setInterval(()=>{if(!TG||TG.over)return;n--;l.textContent=n+'s';if(n<=3&&n>0)tpTone(440,'square',.06,0,.08);if(n<=0){clearInterval(iv);fn()}},1000);TG.timers.push(iv)}
+function tpStart(id){const S=tpStats();if(S.tickets<1){toast('Send a mission to get a game ticket!');return}
+  if(!KD.play)tpSet('g-'+tpDay(),(+tpGet('g-'+tpDay(),0)||0)+1);
+  const g=TP_GAMES.find(x=>x.id===id);if(!g)return;const el=document.createElement('div');el.className='tp-game';el.setAttribute('role','dialog');el.setAttribute('aria-label',g.t);
+  el.innerHTML=`<div class="tg-head"><button class="tg-x" aria-label="Quit game">${ic('x',16,2.8)}</button><b>${g.t}</b><span class="tg-pill" id="tgl"></span><span class="tg-pill sc" id="tgs">0</span></div><div class="tg-area" id="tga"></div>`;
+  document.body.appendChild(el);document.body.classList.add('tp-lock');
+  TG={id,el,score:0,timers:[],raf:0,over:false,ended:false};el.querySelector('.tg-x').onclick=()=>tgStop(true);
+  ({catch:tgCatch,match:tgMatch,tidy:tgTidy})[id]()}
+function tgStop(quit){if(!TG)return;TG.over=true;TG.timers.forEach(t=>{clearInterval(t);clearTimeout(t)});cancelAnimationFrame(TG.raf);if(quit){TG.el.remove();TG=null;document.body.classList.remove('tp-lock');render()}}
+function tgCatch(){const A=tgEl('tga');A.classList.add('sky');A.innerHTML='<div class="tg-hint">Drag to move '+TP_NAME+'</div>';
+  const R=A.getBoundingClientRect(),W=R.width,H=R.height,tp=document.createElement('div');tp.className='tg-tap';tp.innerHTML=tpBuddy('happy',tpStats().outfit);A.appendChild(tp);
+  let tx=W/2;const place=()=>{tp.style.transform=`translateX(${tx-38}px)`};place();
+  const mv=e=>{const r=A.getBoundingClientRect();tx=Math.max(38,Math.min(W-38,e.clientX-r.left));place()};A.addEventListener('pointermove',mv);A.addEventListener('pointerdown',mv);
+  const items=[];
+  TG.timers.push(setInterval(()=>{if(TG.over)return;const k=Math.random(),type=k<.22?'sock':k<.32?'gold':'star',d=document.createElement('div');d.className='tg-fall '+type;d.innerHTML=type==='sock'?TP_SOCK:`<svg viewBox="0 0 24 24" fill="currentColor">${TP_STARPATH}</svg>`;A.appendChild(d);items.push({d,x:22+Math.random()*(W-44),y:-34,v:2.3+Math.random()*1.9,type})},500));
+  let last=performance.now();const loop=t=>{if(!TG||TG.over)return;const dt=Math.min(40,t-last)/16;last=t;
+    for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt;it.d.style.transform=`translate(${it.x-16}px,${it.y}px)`;
+      if(it.y>H-112&&it.y<H-44&&Math.abs(it.x-tx)<42){const p=it.type==='sock'?-2:it.type==='gold'?3:1;tgScore(Math.max(0,TG.score+p));tgPop(A,it.x,H-140,(p>0?'+':'')+p,p<0);tpTone(p>0?(p>1?1320:990):160,p>0?'sine':'square',.14);it.d.remove();items.splice(i,1);continue}
+      if(it.y>H){it.d.remove();items.splice(i,1)}}
+    TG.raf=requestAnimationFrame(loop)};TG.raf=requestAnimationFrame(loop);
+  tgCount(30,()=>tgEnd(TG.score>=12,`You scored ${TG.score}!`,'Score 12 to win'))}
+function tgMatch(){const A=tgEl('tga');A.classList.add('felt');const ic6=[['paw','#ff9f1c'],['bed','#2f6bff'],['tooth','#af52de'],['leaf','#34c759'],['toy','#ff2d55'],['trash','#8e8e93']];
+  const deck=[...ic6,...ic6].sort(()=>Math.random()-.5);let open=[],done=0,moves=0,lock=false;tgEl('tgl').textContent='0 moves';
+  A.innerHTML=`<div class="tg-mgrid">${deck.map(([n,c])=>`<button class="tg-card" data-n="${n}" aria-label="Card"><span class="tgf tgb">${ic('check',30,3)}</span><span class="tgf tgfr" style="background:${c}">${ic(n,34,2.2)}</span></button>`).join('')}</div>`;
+  A.addEventListener('click',e=>{const c=e.target.closest('.tg-card');if(!c||lock||c.classList.contains('up')||!TG||TG.over)return;c.classList.add('up');tpTone(660,'triangle',.08);open.push(c);
+    if(open.length===2){moves++;tgEl('tgl').textContent=moves+' moves';lock=true;const[a,b]=open;
+      if(a.dataset.n===b.dataset.n)setTimeout(()=>{a.classList.add('got');b.classList.add('got');tpTone(1180,'sine',.2);done++;tgScore(done);open=[];lock=false;if(done===6)setTimeout(()=>tgEnd(moves<=16,`All pairs in ${moves} moves!`,'Finish in 16 moves to win'),500)},350);
+      else setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},800)}})}
+function tgTidy(){const A=tgEl('tga');A.classList.add('room');A.innerHTML='<div class="tg-tgrid">'+Array.from({length:12},()=>'<button class="tg-spot" aria-label="Spot"></button>').join('')+'</div>';
+  const spots=[...A.querySelectorAll('.tg-spot')],kinds=[['sock',TP_SOCK],['toy',ic('toy',30,2.2)],['crumbs',TP_CRUMBS]];
+  TG.timers.push(setInterval(()=>{if(TG.over)return;const free=spots.filter(x=>!x.dataset.on);if(!free.length)return;const sp=free[Math.floor(Math.random()*free.length)],k=kinds[Math.floor(Math.random()*3)];sp.dataset.on='1';sp.innerHTML=`<span class="tg-mess ${k[0]}">${k[1]}</span>`;TG.timers.push(setTimeout(()=>{if(sp.dataset.on){delete sp.dataset.on;sp.innerHTML=''}},1150))},520));
+  A.addEventListener('pointerdown',e=>{const sp=e.target.closest('.tg-spot');if(!sp||!sp.dataset.on||!TG||TG.over)return;delete sp.dataset.on;sp.innerHTML='<span class="tg-spark">'+ic('sparkle',34,2.4)+'</span>';setTimeout(()=>{if(!sp.dataset.on)sp.innerHTML=''},280);tgScore(TG.score+1);tpTone(820+TG.score*25,'sine',.1)});
+  tgCount(20,()=>tgEnd(TG.score>=12,`You cleaned ${TG.score} messes!`,'Clean 12 messes to win'))}
+async function tgEnd(win,line,goal){if(!TG||TG.ended)return;tgStop(false);TG.ended=true;const G0=TG;
+  const before=tpStats().level;let gain=win?10:5,star=false,limitHit=false;
+  if(KD.play){try{const r=await q(sb.rpc('kid_game_finish',{p_token:KID.token,p_game:G0.id,p_won:!!win,p_tz:TP_TZ}));gain=+r.xp||gain;star=!!r.star;limitHit=win&&!star;KD.play.game_xp=(+KD.play.game_xp||0)+gain;KD.play.games_today=r.games_today;KD.play.game_stars_today=r.game_stars_today;if(star)KD.kid.stars+=1}
+    catch(e){KD.play.games_today=(+KD.play.games_today||0)+1;gain=0}}
+  else tpSet('gxp',(+tpGet('gxp',0)||0)+gain);
+  if(!G0.el.isConnected)return;
+  const S=tpStats(),up=S.level>before;if(up)tpSet('lvl',S.level);
+  const unlock=up?TP_OUTFITS.filter(o=>o[2]>before&&o[2]<=S.level).pop():null;if(win)tpChime();
+  const msg=unlock?`Level ${S.level}! You unlocked the ${unlock[1].toLowerCase()} for ${TP_NAME}.`:star?`You won a star! ${TP_NAME} is doing a happy dance.`:limitHit?`You won! You already got today's game stars, so ${TP_NAME} got XP instead.`:win?`You won! ${TP_NAME} is doing a happy dance.`:`So close! ${goal}.`;
+  const end=document.createElement('div');end.className='tg-end';
+  end.innerHTML=`${tpBuddy(win?'wow':'happy',unlock?unlock[0]:S.outfit)}<h2>${esc(line)}</h2><div class="tp-gain">${star?'<span>+1 ★</span>':''}${gain?`<span>+${gain} XP</span>`:''}${up?`<span>Level ${S.level}!</span>`:''}</div><p>${esc(msg)}</p><button class="kbtn tg-again" ${S.tickets<1?'disabled':''}>${S.tickets<1?'No tickets left':'Play again · 1 ticket'}</button><button class="kbtn g tg-done">Done</button>`;
+  G0.el.appendChild(end);const id=G0.id;
+  end.querySelector('.tg-again').onclick=()=>{if(tpStats().tickets<1)return;if(unlock)tpWear(unlock[0]);G0.el.remove();TG=null;tpStart(id)};
+  end.querySelector('.tg-done').onclick=()=>{if(unlock)tpWear(unlock[0]);G0.el.remove();TG=null;document.body.classList.remove('tp-lock');render()}}
+/* ---- parent: games and goals ---- */
+let FP=null,PE=null;
+function kidsPlayHtml(){if(!FP||!KIDS.length)return'';const T=FP.team,tot=T?T.kids.reduce((n,k)=>n+(+k.stars||0),0):0,adult=isAdultMe(),tag=adult?'button':'div',act=adult?' data-act="playset"':'';
+  return`<div class="sec"><h2>Games and goals</h2></div><div class="group">
+  <${tag} class="r"${act}>${ktile('star','#ff9500','s',17)}<div class="g"><b>Stars from games</b><small>${FP.limit?`Up to ${plural(FP.limit,'star')} a day per kid`:'Off: games give Tappy XP only'}</small></div>${adult?ic('chev',16):''}</${tag}>
+  <${tag} class="r"${act}>${ktile('sparkle','#af52de','s',17)}<div class="g"><b>Daily bonus</b><small>${FP.bonus?`+${plural(FP.bonus,'star')} when every daily chore is approved`:'Off'}</small></div>${adult?ic('chev',16):''}</${tag}>
+  <${tag} class="r"${act}>${ktile('trophy','#34c759','s',17)}<div class="g"><b>Family goal</b><small>${T?`${esc(T.name)} · ${Math.min(tot,T.need)} of ${T.need} stars${tot>=T.need?' · reached!':''}`:'Not set. Kids work together toward one reward.'}</small>${T?`<div class="meter" style="--a:#34c759;margin-top:8px"><i style="width:${Math.min(100,tot/T.need*100)}%"></i></div>`:''}</div>${adult?ic('chev',16):''}</${tag}></div>`}
+SH.playset=function(){const p=PE;return shd('Games and goals','How kids earn extra stars')+`
+  <p class="sl">Stars kids can win from games each day</p><div class="group fpad"><div class="opts">${[0,1,2,3,5].map(n=>`<button class="${p.limit===n?'on':''}" data-act="pef" data-k="limit" data-v="${n}">${n?n+' ★':'Off'}</button>`).join('')}</div></div>
+  <p class="sl">Every chore they send earns 1 game ticket. Games always give Tappy XP.</p>
+  <p class="sl">Daily bonus</p><div class="group fpad"><div class="opts">${[0,1,2,3,5,10].map(n=>`<button class="${p.bonus===n?'on':''}" data-act="pef" data-k="bonus" data-v="${n}">${n?'+'+n+' ★':'Off'}</button>`).join('')}</div></div>
+  <p class="sl">Paid once a day when every daily chore is approved.</p>
+  <p class="sl">Family goal</p><div class="group"><label class="fr"><span>Reward</span><input class="fi" id="pe-n" placeholder="e.g. Pizza Friday" value="${esc(p.goal)}" maxlength="40"></label></div>
+  <div class="group fpad" style="margin-top:10px"><div class="opts">${[25,50,75,100,150,200].map(n=>`<button class="${p.stars===n?'on':''}" data-act="pef" data-k="stars" data-v="${n}">${n} ★</button>`).join('')}</div></div>
+  <p class="sl">All the kids' stars count toward it. Leave the reward empty to turn it off.</p>
+  <div style="margin-top:18px"><button class="btn" data-act="playsave">Save</button></div>
+  ${FP&&FP.team?`<div style="margin-top:10px"><button class="btn g" data-act="playsave" data-v="new">Save and start counting again</button></div>`:''}`};
+KACT.playset=()=>{PE={limit:FP?+FP.limit:2,bonus:FP?+FP.bonus:0,goal:FP&&FP.team?FP.team.name:'',stars:FP&&FP.team?+FP.team.need:50};openSheet('playset')};
+KACT.pef=(b,id,v)=>{const n=$('pe-n');if(n)PE.goal=n.value;PE[b.dataset.k]=+v;renderSheet()};
+KACT.playsave=async(b,id,v)=>{const n=$('pe-n');if(n)PE.goal=n.value;b.disabled=true;
+  try{FP=await q(sb.rpc('family_play_save',{p_household:H.id,p_limit:PE.limit,p_bonus:PE.bonus,p_goal_name:PE.goal.trim()||null,p_goal_stars:PE.stars,p_new_goal:v==='new'}));closeSheet();refresh();toast('Saved')}
+  catch(e){b.disabled=false;toast('Could not save: '+esc(e.message))}};
+
+
+/* demo only: switch between the parent and kid views */
+window.demoSwitch=async btn=>{try{closeSheet();tpClose&&tpClose();
+  if(screen==='kid'){KID=null;KD=null;screen=H?'app':'auth';render();scrollTo(0,0);btn.textContent="Try the kid's side";return}
+  const r=await q(sb.rpc('kid_login',{p_kid:'k-mia',p_pin:'1234'}));KID={token:r.token,kid:r.kid};KS.tab='chores';KD=null;screen='kid';render();scrollTo(0,0);await loadKidState();btn.textContent='Back to parent view'}catch(e){toast('Could not switch: '+esc(e.message))}};
 
 /* ================= boot ================= */
 (async()=>{
