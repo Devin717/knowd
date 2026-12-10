@@ -1797,6 +1797,17 @@ body.tc-lock{overflow:hidden;overscroll-behavior:none}
 .tt-tcard .row{display:flex;align-items:center;gap:10px}.tt-tcard .skip{all:unset;cursor:pointer;min-width:44px;font-weight:800;color:#8e8e93}
 .tt-tcard .dots{flex:1;display:flex;justify-content:center;gap:5px}.tt-tcard .dots i{width:7px;height:7px;border-radius:50%;background:#ddd6f5}.tt-tcard .dots i.on{background:#7c5cff}
 .tt-tcard .kbtn{width:auto;margin:0;padding:10px 20px}
+/* v6.1 painted kitchen, garden, bathroom, potty */
+.tt.r-kitchen.tt-k2 .tt-tbtop,.tt.r-kitchen.tt-k2 .tt-tbfront,.tt.r-kitchen.tt-k2 .tt-tbhem{display:none}
+.tt.r-kitchen.tt-k2 .tt-dish{box-shadow:0 4px 0 #d5dbe5,0 8px 10px rgba(90,20,10,.35)}
+.tt-ksteam path{animation:ttksteam 2.6s ease-in-out infinite;opacity:0}.tt-ksteam path+path{animation-delay:-1.3s}
+@keyframes ttksteam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-14px)}}
+.tt-leaf{position:absolute;font-size:20px;pointer-events:none;opacity:0;animation:ttleaf 2s ease-in forwards}
+@keyframes ttleaf{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),170px) rotate(220deg)}}
+.tt-apple2{font-size:0;line-height:0}.tt-apple2 img{display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.tt.r-potty.tt-pp .tc-stage{left:calc(50% - 34px * var(--s))}
+.tt.r-potty.tt-pp.sitting .tc-stage{left:calc(50% + 96px * var(--s));bottom:calc((760 - 478) * var(--s) * 1px);transform:translateX(-50%) scale(.74)}
+@media (prefers-reduced-motion:reduce){.tt-ksteam path,.tt-leaf{animation:none}}
 /* ===== v5 rendered wardrobe (room art + rendered hats, laid out on the 720x1280 room) ===== */
 .tt-wr.v5{background:#4a2812 no-repeat;background-image:url(../../img/wardrobe/room.webp?v=1)}
 .tt-wr.v5 .tt-wrbg,.tt-wr.v5>.tt-wrtop{display:none}
@@ -5092,7 +5103,7 @@ function ttPotionFx(v){const pe=$('tcpet'),R=tcRel(),say=t=>tcSay(t);
   return false}
 
 /* ===================== auto-update: reload once when a newer build is live ===================== */
-const TT_BUILD='6.0.0';
+const TT_BUILD='6.1.0';
 setTimeout(()=>{try{if(!/^https?:/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.hostname))return;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===TT_BUILD)return;const k='ttrl-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(()=>{})}catch(e){}},1200);
 
 /* ===================== v6.0 CHORES POWER TAPPY ===================== */
@@ -5275,6 +5286,95 @@ KACT.tttour=(b,id,v)=>{const n=+v;if(n>=TT_TOUR.length){KACT.tttourend();return}
 KACT.tttourend=()=>{document.querySelector('.tt-tour')?.remove();tpSet0('tour',1);tcSay("Let's play!")};
 setInterval(()=>{if(!window.__notour&&screen==='kid'&&KS.tab==='care'&&!tpGet('tour',0)&&$('tcroom')&&TC.mode==='play'&&!document.querySelector('.tt-tour,.tt-gate,.tp-party,.tt-ov,.tt-map')){tpSet0('tour',0.5);setTimeout(()=>ttTour(0),400)}},2000);
 
+/* ===================== v6.1 NEW PAINTED ROOMS: kitchen, garden, bathroom, potty ===================== */
+const TT_PW=760*1080/1920;
+const TT_IPX=(x,y,dx)=>[200-TT_PW/2+(dx||0)+x*760/1280,y*760/1280];
+function ttPaint2(src,dx){dx=dx||0;const x=200-TT_PW/2+dx,im=t=>`<image href="${src}" x="${x.toFixed(2)}" y="0" width="${TT_PW.toFixed(2)}" height="760" preserveAspectRatio="none"${t?` transform="${t}"`:''}/>`;
+  return`<rect x="-800" width="2000" height="760" fill="#1a0f2a"/><g style="filter:blur(5px) brightness(.5)">${im(`translate(${(2*x).toFixed(2)} 0) scale(-1 1)`)}${im(`translate(${(2*(x+TT_PW)).toFixed(2)} 0) scale(-1 1)`)}</g>${im('')}`}
+function ttFgImg(src,dx){const x=200-TT_PW/2+(dx||0);return`<image href="${src}" x="${x.toFixed(2)}" y="0" width="${TT_PW.toFixed(2)}" height="760" preserveAspectRatio="none" style="pointer-events:none"/>`}
+function ttRc(dx){return(a,b,c,d,ex)=>{const[x0,y0]=TT_IPX(a,b,dx),[x1,y1]=TT_IPX(c,d,dx);return`<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(y1-y0).toFixed(1)}" fill="transparent"${ex||''}/>`}}
+const ttK2=()=>typeof TT_BG!=='undefined'&&!!TT_BG.kit&&!!TT_BG.kitfg,ttG2=()=>typeof TT_BG!=='undefined'&&!!TT_BG.gard;
+
+/* --- kitchen: real tablecloth in front of Tappy, plates sit on it --- */
+const TT_KTOP=815;
+function scKitchen5(){const rc=ttRc(0),P=(x,y)=>TT_IPX(x,y);const[a,b]=P(18,180),[c,d]=P(190,590),fw=c-a,fh=d-b;
+  const food=[['🥛',.2,.2],['🧀',.5,.21],['🍓',.78,.21],['🥕',.22,.46],['🍇',.52,.46],['🥚',.8,.47],['🍎',.25,.71],['🥦',.55,.71],['🍋',.8,.72],['🍉',.3,.94],['🧃',.68,.94]];
+  const[px,py]=P(672,338);
+  return{fy:640,bg:`${ttPaint2(TT_BG.kit)}<defs><radialGradient id="k5Gl" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#fffef2"/><stop offset="1" stop-color="#d9efe6"/></radialGradient></defs>
+    <g class="tt-ksteam" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M${px-8} ${py}q-6-9 0-17t0-17"/><path d="M${px+8} ${py}q6-9 0-17t0-17"/></g>
+    <g class="hot" data-act="tchot" data-v="window">${rc(262,90,432,335)}</g>
+    <g class="hot" data-act="tchot" data-v="stove">${rc(525,335,720,630)}</g>
+    <g class="hot" data-act="tchot" data-v="fridge">${rc(4,166,206,602)}
+     <g class="fr-open"><rect x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" rx="12" fill="url(#k5Gl)" stroke="#9fd6c3" stroke-width="3"/>
+      ${[.33,.58,.83].map(k=>`<rect x="${(a+3).toFixed(1)}" y="${(b+fh*k).toFixed(1)}" width="${(fw-6).toFixed(1)}" height="3" rx="1.5" fill="#b9dccf"/>`).join('')}
+      ${food.map(([e,u,v])=>`<text x="${(a+fw*u).toFixed(1)}" y="${(b+fh*v+8).toFixed(1)}" font-size="${(fh*.085).toFixed(1)}" text-anchor="middle">${e}</text>`).join('')}
+      <rect x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" rx="12" fill="#fffde0" opacity=".18"/></g></g>`,
+   fg:ttFgImg(TT_BG.kitfg)}}
+{const _k=TC_SCENES.kitchen;TC_SCENES.kitchen=function(){return ttK2()?scKitchen5():_k()}}
+{const _f=ttKFit;ttKFit=function(){const room=$('tcroom');if(!room||TC.mode!=='kitchen'||!ttK2())return _f.apply(this,arguments);const st=$('tcstage'),tr=$('tctray');if(!st||!tr)return;
+  room.classList.add('tt-k2');const W=room.clientWidth,H=room.clientHeight,s=TC.s||1,tb=Math.round((760-TT_KTOP*760/1280)*s);room.style.setProperty('--tbh',tb+'px');
+  const h=Math.max(140,Math.min((H-tb-96)/0.70,W*.62*136/120,H*.5,400)),w=h*120/136;st.style.width=w.toFixed(1)+'px';st.style.bottom=(tb+20-h*0.30).toFixed(1)+'px';ttArrows()}}
+
+/* --- garden: painted apple tree, apples come off one at a time --- */
+const TT_AP2=[[638,76,82,97],[530,105,91,97],[460,196,90,97],[649,200,71,101],[557,220,95,99],[399,277,87,92],[665,313,55,98],[504,314,93,98],[380,363,86,93],[455,436,80,88]];
+const TT_GFY=548;
+function scGarden3(){const rc=ttRc(0),S=TC.st;if(S.pap==null)S.pap=TT_AP2.length;
+  const ap=TT_AP2.slice(0,S.pap).map(([x,y,w,h],i)=>{const[a,b]=TT_IPX(x,y),k=760/1280;return`<image class="tt-ap2" data-i="${i}" href="../../img/garden/apple${i}.webp?v=1" x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${(w*k).toFixed(1)}" height="${(h*k).toFixed(1)}" preserveAspectRatio="none"/>`}).join('');
+  return{fy:TT_GFY,bg:`${ttPaint2(TT_BG.gard)}
+    <g class="hot" data-act="tchot" data-v="tree">${rc(370,20,720,560)}${rc(560,480,720,800)}<g class="tc-canopy">${ap}</g></g>
+    <g class="hot" data-act="tchot" data-v="flowers">${rc(0,895,480,1195)}</g>`,fg:''}}
+{const _g=TC_SCENES.garden;TC_SCENES.garden=function(){return ttG2()?scGarden3():_g()}}
+function ttTree2(){const room=$('tcroom');if(!room)return;const S=TC.st;if(S.pap==null)S.pap=TT_AP2.length;if(typeof ttSfx==='function')ttSfx('whoosh');
+  const can=room.querySelector('.tc-canopy');if(can){can.classList.remove('shake');void can.getBoundingClientRect();can.classList.add('shake')}tpNoise(.4,.05,2000);
+  for(let i=0;i<5;i++){const[x,y]=tcPt(...TT_IPX(420+Math.random()*280,120+Math.random()*360));tcFx('tt-leaf','🍃',x,y,`animation-delay:${(i*.12).toFixed(2)}s;--dx:${(Math.random()*80-40).toFixed(0)}px`,2200)}
+  if(S.pap>0){S.pap--;const i=S.pap,[x0,y0,w,h]=TT_AP2[i];room.querySelector(`.tt-ap2[data-i="${i}"]`)?.remove();
+    const[sx,sy]=tcPt(...TT_IPX(x0,y0)),[,gy]=tcPt(...TT_IPX(0,TT_GFY*1280/760-20)),k=(TC.s||1)*760/1280,a=tcFx('tc-apple tt-apple2',`<img src="../../img/garden/apple${i}.webp?v=1" alt="" style="width:${(w*k).toFixed(0)}px;height:${(h*k).toFixed(0)}px">`,sx,sy,'',0);
+    if(a){a.dataset.act='tcapple';a.setAttribute('role','button');a.setAttribute('aria-label','Apple');a.animate([{transform:'translateY(0)'},{transform:`translateY(${(gy-sy-h*k*.7).toFixed(0)}px)`}],{duration:650,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'})}
+    tcSay(S.pap?'An apple fell! Tap it so I can eat it!':'That was the last apple! Tap it so I can eat it!')}
+  else tcSay('No more apples. They grow back tomorrow!')}
+function ttWater2(){if(TC.busy)return;const room=$('tcroom');if(!room)return;TC.busy=1;const[x,y]=tcPt(...TT_IPX(250,900));tcFx('tc-can','🚿',x-26,y-40,'',1600);
+  for(let i=0;i<14;i++)tcFx('tc-drop sm','',x-60+Math.random()*100,y+6,`animation-delay:${(i*.06).toFixed(2)}s`,1400);tpNoise(1,.04,2600);
+  setTimeout(()=>{TC.busy=0;const g=Math.min(3,(TC.st.grow||0)+1);TC.st.grow=g;tcSay(g>=3?'Wow! The flowers are so happy!':'Grow, flowers, grow!');tcTemp('joy',1000);tcAdd('fun',3);
+    [[60,1010],[170,1050],[230,950],[310,975],[370,1030]].forEach(([fx,fy],i)=>{const[a,b]=tcPt(...TT_IPX(fx,fy));setTimeout(()=>tcFx('tc-sparkle','✨',a-10,b-14,'',1000),i*120)})},1300)}
+{const _w=KACT.tcwater;KACT.tcwater=function(){return TC.mode==='garden'&&ttG2()?ttWater2():_w.apply(this,arguments)}}
+
+/* --- bathroom: clawfoot tub, Tappy sits in the bubbles --- */
+const TT_BFY=525;
+function scBath4(){const rc=ttRc(0),P=(x,y)=>TT_IPX(x,y),R=ttRng(4);let steam='';for(let i=0;i<6;i++){const[sx,sy]=P(270+R()*290,240+R()*380);steam+=`<ellipse class="tt-steam" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${(20+R()*24).toFixed(0)}" ry="${(14+R()*12).toFixed(0)}" fill="#fff" style="animation-delay:${(R()*5).toFixed(1)}s"/>`}
+  let foam='';for(let i=0;i<14;i++){const[fx,fy]=P(205+i*24+R()*10,712+R()*12);foam+=`<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${(6+R()*8).toFixed(1)}" fill="url(#b4B)"/>`}
+  const[shx,shy]=P(512,112);
+  return{fy:TT_BFY,bg:`<defs><radialGradient id="b4B" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#eaf7ff" stop-opacity=".75"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".55"/></radialGradient><linearGradient id="b3Sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    ${ttPaint2(TT_BG.bath)}
+    <g class="tt-shwr">${Array.from({length:14},(_,i)=>`<line x1="${(shx-20+i*3).toFixed(1)}" y1="${shy}" x2="${(shx-46+i*6.5).toFixed(1)}" y2="${shy+300}" stroke="url(#b3Sh)" stroke-width="1.6" style="animation-delay:${(i*.07).toFixed(2)}s"/>`).join('')}</g>
+    <g class="hot" data-act="tchot" data-v="shower">${rc(440,0,610,135)}</g>
+    <g class="hot" data-act="tchot" data-v="mirror">${rc(72,78,258,358)}</g>
+    <g class="hot" data-act="tchot" data-v="towel">${rc(532,238,648,556)}</g>
+    <g class="hot" data-act="tchot" data-v="faucet">${rc(0,412,90,500)}</g>
+    <g class="tt-steams">${steam}</g>`,
+   fg:`${ttFgImg(TT_BG.bathfg)}<g class="tc-foam">${foam}</g>
+    <g class="hot" data-act="tchot" data-v="duck">${rc(360,668,465,775)}</g>`}}
+{const _b=TC_SCENES.bath;TC_SCENES.bath=function(){return TT_BG.bath&&TT_BG.bathfg?scBath4():_b()}}
+{const _h=ttHyMount;ttHyMount=function(){_h.apply(this,arguments);const room=$('tcroom');if(!room||!TT_BG.bath)return;
+  if(TC.mode==='bath'){const sp=room.querySelector('.tt-h-sponge'),br=room.querySelector('.tt-h-brush');const[a,b]=TT_IPX(518,742),[c,d]=TT_IPX(178,512);if(sp){sp._sx=a;sp._sy=b;sp._r=-4}if(br){br._sx=c;br._sy=d;br._r=0}ttHyPlace()}
+  if(TC.mode==='potty'){const sp=room.querySelector('.tt-h-sponge');const[a,b]=TT_IPX(160,585,TT_PDX);if(sp){sp._sx=a;sp._sy=b;sp._r=-8}ttHyPlace()}}}
+
+/* --- potty room: Tappy really sits on the toilet --- */
+const TT_PDX=-16,TT_PFY=600;
+function scPotty4(){const rc=ttRc(TT_PDX);
+  return{fy:TT_PFY,bg:`${ttPaint2(TT_BG.potty,TT_PDX)}
+    <g class="hot" data-act="tchot" data-v="towel">${rc(250,385,342,688)}${rc(378,452,482,628)}</g>
+    <g class="hot" data-act="tcwash" aria-label="Wash hands">${rc(0,500,258,700)}</g>
+    <g class="hot" data-act="tcpotty" role="button" aria-label="Potty">${rc(445,565,700,925)}</g>
+    <g class="hot" data-act="tcflush" aria-label="Flush">${rc(548,575,720,700)}</g>`,
+   fg:`<g class="tt-pfg">${ttFgImg(TT_BG.pottyfg,TT_PDX)}<g class="hot" data-act="tcpotty">${rc(452,752,668,925)}</g></g>`}}
+{const _p=TC_SCENES.potty;TC_SCENES.potty=function(){return TT_BG.potty&&TT_BG.pottyfg?scPotty4():_p()}}
+{const _p=KACT.tcpotty;KACT.tcpotty=function(){const was=TC.busy,r=_p.apply(this,arguments),room=$('tcroom');
+  if(room&&!was&&TC.busy&&TC.mode==='potty'&&TT_BG.potty){room.classList.add('sitting');const iv=setInterval(()=>{const rm=$('tcroom');if(!rm||!TC.busy||TC.mode!=='potty'){clearInterval(iv);rm&&rm.classList.remove('sitting')}},250)}return r}}
+{const _s=KACT.tchot;KACT.tchot=function(b,id,v){if(TC.mode==='garden'&&ttG2()&&v==='tree')return ttTree2();
+  if(TC.mode==='kitchen'&&ttK2()&&v==='stove'){TC.last=Date.now();for(let i=0;i<5;i++){const[x,y]=tcPt(...TT_IPX(650+Math.random()*44,330));tcFx('tc-steam','',x,y,`animation-delay:${i*.15}s`,1800)}tpNoise(.8,.05,1800);tcSay('Mmm, something smells yummy!');tcTemp('love',1200);return}
+  return _s.apply(this,arguments)}}
+setTimeout(()=>{try{if(ttK2())delete TT_PRO.kitchen}catch(e){}},0);
+
 const TT_POSE={thumbs:{"top": [192, 75, 215], "face": [192, 170, 88], "body": [185, 320, 150], "w": 336, "h": 411},cool:{"top": [140, 70, 230], "face": [150, 160, 95], "body": [110, 320, 120], "noFace": 1, "w": 447, "h": 420},wink:{"top": [155, 75, 225], "face": [158, 175, 90], "body": [130, 330, 140], "w": 396, "h": 423},laptop:{"top": [138, 50, 245], "face": [145, 165, 85], "body": [110, 290, 130], "w": 307, "h": 385},cheer:{"top": [158, 45, 205], "face": [160, 125, 80], "body": [150, 250, 130], "w": 316, "h": 363},clip:{"top": [140, 45, 200], "face": [140, 150, 82], "body": [135, 285, 120], "w": 299, "h": 363},sleep:{"top": [155, 60, 200], "face": [155, 215, 80], "body": [120, 320, 120], "noTop": 1, "w": 306, "h": 379},hey:{"top": [195, 105, 200], "face": [183, 215, 80], "body": [170, 320, 100], "w": 304, "h": 401},detective:{"top": [150, 40, 200], "face": [150, 170, 90], "body": [140, 310, 120], "noTop": 1, "noFace": 1, "noBody": 1, "w": 270, "h": 397},hero:{"top": [165, 20, 230], "face": [168, 105, 95], "body": [195, 250, 140], "w": 338, "h": 394},love:{"top": [155, 55, 240], "face": [150, 160, 85], "body": [165, 290, 130], "noBody": 1, "w": 301, "h": 393},idle:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 280, "h": 393},blink:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 279, "h": 394},sad:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 277, "h": 394},cry:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noFace": 1, "w": 278, "h": 394},aah:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 285, "h": 392},chew:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 281, "h": 393},yawn:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 279, "h": 393},laugh:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 278, "h": 391},wow:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 287, "h": 386},wave:{"top": [148, 50, 225], "face": [148, 150, 85], "body": [150, 290, 140], "w": 287, "h": 386},think:{"top": [140, 50, 225], "face": [142, 150, 88], "body": [140, 300, 140], "w": 274, "h": 385},dizzy:{"top": [142, 50, 235], "face": [145, 160, 88], "body": [145, 290, 140], "w": 276, "h": 384},dance1:{"top": [155, 45, 215], "face": [157, 140, 85], "body": [150, 255, 120], "w": 274, "h": 369},dance2:{"top": [150, 30, 205], "face": [152, 140, 78], "body": [130, 260, 120], "w": 272, "h": 368},jump:{"top": [150, 50, 215], "face": [150, 140, 82], "body": [150, 255, 130], "w": 278, "h": 366},fly:{"top": [158, 60, 230], "face": [180, 150, 72], "body": [130, 240, 120], "noBody": 1, "w": 286, "h": 311},kick:{"top": [137, 45, 210], "face": [142, 140, 85], "body": [120, 260, 120], "w": 290, "h": 383},piano:{"top": [135, 45, 210], "face": [140, 140, 76], "body": [135, 260, 120], "noBody": 1, "w": 262, "h": 390},potty:{"top": [125, 45, 200], "face": [125, 140, 80], "body": [115, 250, 130], "w": 241, "h": 385},bath:{"top": [142, 55, 200], "face": [145, 150, 78], "body": [140, 260, 120], "noBody": 1, "w": 283, "h": 384},brush:{"top": [135, 45, 220], "face": [138, 140, 87], "body": [130, 270, 130], "w": 256, "h": 363},wash:{"top": [128, 45, 205], "face": [128, 140, 82], "body": [128, 250, 120], "noBody": 1, "w": 249, "h": 352},lie:{"top": [0, 0, 1], "face": [0, 0, 1], "body": [0, 0, 1], "noTop": 1, "noFace": 1, "noBody": 1, "w": 282, "h": 215},sit:{"top": [130, 50, 215], "face": [132, 150, 85], "body": [130, 280, 160], "w": 255, "h": 345}};
 const TT_ARTIMG={thumbs:'../../img/tappy/thumbs.webp?v=1',cool:'../../img/tappy/cool.webp?v=1',wink:'../../img/tappy/wink.webp?v=1',laptop:'../../img/tappy/laptop.webp?v=1',cheer:'../../img/tappy/cheer.webp?v=1',clip:'../../img/tappy/clip.webp?v=1',sleep:'../../img/tappy/sleep.webp?v=1',hey:'../../img/tappy/hey.webp?v=1',detective:'../../img/tappy/detective.webp?v=1',hero:'../../img/tappy/hero.webp?v=1',love:'../../img/tappy/love.webp?v=1',idle:'../../img/tappy/idle.webp?v=1',blink:'../../img/tappy/blink.webp?v=1',sad:'../../img/tappy/sad.webp?v=1',cry:'../../img/tappy/cry.webp?v=1',aah:'../../img/tappy/aah.webp?v=1',chew:'../../img/tappy/chew.webp?v=1',yawn:'../../img/tappy/yawn.webp?v=1',laugh:'../../img/tappy/laugh.webp?v=1',wow:'../../img/tappy/wow.webp?v=1',wave:'../../img/tappy/wave.webp?v=1',think:'../../img/tappy/think.webp?v=1',dizzy:'../../img/tappy/dizzy.webp?v=1',dance1:'../../img/tappy/dance1.webp?v=1',dance2:'../../img/tappy/dance2.webp?v=1',jump:'../../img/tappy/jump.webp?v=1',fly:'../../img/tappy/fly.webp?v=1',kick:'../../img/tappy/kick.webp?v=1',piano:'../../img/tappy/piano.webp?v=1',potty:'../../img/tappy/potty.webp?v=1',bath:'../../img/tappy/bath.webp?v=1',brush:'../../img/tappy/brush.webp?v=1',wash:'../../img/tappy/wash.webp?v=1',lie:'../../img/tappy/lie.webp?v=1',sit:'../../img/tappy/sit.webp?v=1'};
 /* ===================== v4 REAL TAPPY ART (from the character sheet) ===================== */
@@ -5315,7 +5415,7 @@ TT_POSE.love.noBody=1;
 TT_ARC.find(g=>g.id==='flappy').m='fly';TT_ARC.find(g=>g.id==='piano').m='piano';TT_ARC.find(g=>g.id==='goal').m='kick';
 TT_MIS.find(g=>g.id==='catch').m='jump';TT_MIS.find(g=>g.id==='match').m='think';TT_MIS.find(g=>g.id==='tidy').m='wash';
 
-const TT_BG={"music":"../../img/bg/music.webp?v=1","ward":"../../img/bg/ward.webp?v=1","bedn":"../../img/bg/bed_night.webp?v=1","beds":"../../img/bg/bed_sleep.webp?v=1","bedd":"../../img/bg/bed_day.webp?v=1","liv":"../../img/bg/living.webp?v=1","jr":"../../img/bg/jr.webp?v=1","bath":"../../img/bg/bath.webp?v=1","bathfg":"../../img/bg/bath_fg.webp?v=1","potty":"../../img/bg/potty.webp?v=1","pottyfg":"../../img/bg/potty_fg.webp?v=1"};
+const TT_BG={"music":"../../img/bg/music.webp?v=1","ward":"../../img/bg/ward.webp?v=1","bedn":"../../img/bg/bed_night.webp?v=1","beds":"../../img/bg/bed_sleep.webp?v=1","bedd":"../../img/bg/bed_day.webp?v=1","liv":"../../img/bg/living.webp?v=1","jr":"../../img/bg/jr.webp?v=1","bath":"../../img/bg/bath2.webp?v=1","bathfg":"../../img/bg/bath2_fg.webp?v=1","potty":"../../img/bg/potty2.webp?v=1","pottyfg":"../../img/bg/potty2_fg.webp?v=1","kit":"../../img/bg/kitchen.webp?v=1","kitfg":"../../img/bg/kitchen_fg.webp?v=1","gard":"../../img/bg/garden.webp?v=1"};
 
 const TT_JRP={"idle":["../../img/jr/idle.webp?v=1",21.09,6.25,63.67,88.28],"content":["../../img/jr/content.webp?v=1",16.02,6.25,63.28,88.28],"sad":["../../img/jr/sad.webp?v=1",11.72,5.86,63.28,88.67],"cry":["../../img/jr/cry.webp?v=1",8.2,5.86,64.06,88.67],"wow":["../../img/jr/wow.webp?v=1",21.09,1.95,63.28,87.89],"giggle":["../../img/jr/giggle.webp?v=1",16.41,1.95,62.5,87.89],"yawn":["../../img/jr/yawn.webp?v=1",12.11,2.34,62.89,87.5],"excited":["../../img/jr/excited.webp?v=1",4.69,2.34,71.48,89.06],"shock":["../../img/jr/shock.webp?v=1",21.09,0.0,63.28,84.38],"dizzy":["../../img/jr/dizzy.webp?v=1",16.41,0.0,62.5,84.38],"think":["../../img/jr/think.webp?v=1",12.5,0.0,87.5,84.38],"wave2":["../../img/jr/wave2.webp?v=1",0.0,0.0,72.27,84.77],"cheer":["../../img/jr/cheer.webp?v=1",9.38,0.0,86.33,80.08],"shy":["../../img/jr/shy.webp?v=1",17.19,0.0,60.94,80.08],"thumbs":["../../img/jr/thumbs.webp?v=1",4.69,0.0,95.31,80.47],"wave":["../../img/jr/wave.webp?v=1",0.0,0.0,73.44,80.47],"jump":["../../img/jr/jump.webp?v=1",13.67,8.2,84.38,89.06],"run":["../../img/jr/run.webp?v=1",15.23,10.16,68.75,87.89],"kick":["../../img/jr/kick.webp?v=1",4.69,10.55,83.2,88.67],"dance":["../../img/jr/dance.webp?v=1",5.08,10.94,82.42,89.06],"piano":["../../img/jr/piano.webp?v=1",20.7,9.38,71.09,85.55],"potty":["../../img/jr/potty.webp?v=1",15.62,8.98,57.03,85.94],"bath":["../../img/jr/bath.webp?v=1",2.73,12.5,84.38,81.64],"brush":["../../img/jr/brush.webp?v=1",8.2,9.38,65.23,84.77],"wash":["../../img/jr/wash.webp?v=1",17.97,3.52,71.09,78.91],"sleep":["../../img/jr/sleep.webp?v=1",1.17,15.62,91.41,59.77],"sit":["../../img/jr/sit.webp?v=1",12.89,5.08,62.89,75.0],"hi":["../../img/jr/hi.webp?v=1",6.64,4.3,65.62,79.69],"hug":["../../img/jr/hug.webp?v=1",8.59,0.0,87.5,77.73],"peek":["../../img/jr/peek.webp?v=1",21.48,0.0,48.05,77.34],"water":["../../img/jr/water.webp?v=1",12.11,0.0,77.73,78.52],"bubbles":["../../img/jr/bubbles.webp?v=1",5.08,0.0,83.59,78.91],"ball":["../../img/jr/ball.webp?v=1",0,0,100,100]};
 
