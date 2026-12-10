@@ -12,6 +12,9 @@ Open `admin.html` (e.g. devin717.github.io/knowd/admin.html). Only accounts on t
 - `config.js`: your Supabase Project URL and publishable/anon key (never the secret/service_role key)
 - `schema.sql`: database tables and security rules. Run once in Supabase → SQL Editor.
 - `admin2.sql`: admin dashboard + customer messaging. Run once after schema.sql.
+- `kids-play.sql`: kids' games, Tappy outfits/XP, daily bonus and family goal.
+- `tappy-controls.sql`: Tappy daily time limit, "chores first", the weekly Tappy report and the family board. Run once after kids-play.sql.
+- `sw.js`: service worker (fast repeat loads, offline pictures). `version.json`: bump with every release so phones reload the newest app.
 - `admin.html`: the admin dashboard
 - `supabase.js`: Supabase client library (v2.115.0)
 - `manifest.webmanifest`, icons: Add to Home Screen support

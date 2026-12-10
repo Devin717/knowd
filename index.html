@@ -1762,6 +1762,40 @@ body.tc-lock{overflow:hidden;overscroll-behavior:none}
 .tt-map2 .tt-mx{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(60,20,140,.35),0 6px 16px rgba(40,10,100,.3)}
 .tt-map2 .tt-mx svg{width:22px;height:22px}
 .tt.r-potty.tt-pp .tc-stage{left:calc(50% - 40px * var(--s))}
+/* v6.0 chores chip */
+.tt-cchip{all:unset;cursor:pointer;position:absolute;z-index:7;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 62px);display:flex;align-items:center;gap:4px;padding:5px 10px 5px 7px;border-radius:999px;background:linear-gradient(#fff,#f1ecff);box-shadow:inset 0 0 0 2.5px #7c5cff,0 3px 0 rgba(60,30,150,.35);font-weight:900;color:#4b2db8;animation:ttcchip 2.4s ease-in-out infinite}
+.tt-cchip span{font-size:16px}.tt-cchip b{font-size:16px}.tt-cchip em{font-style:normal;font-size:12px}
+.tt-cchip.done{animation:none;box-shadow:inset 0 0 0 2.5px #34c759,0 3px 0 rgba(30,120,50,.35);color:#1d7a35}
+@keyframes ttcchip{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+/* v6.0 gate + weekly report */
+.tt-gate{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(40,30,110,.55),rgba(10,8,40,.82));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ttin .3s}
+.tt-gcard{width:min(320px,100%);background:#fff;border-radius:28px;padding:18px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tt-gcard .pic{width:130px;margin:-70px auto 4px}.tt-gcard .pic .tp-bud{width:100%;height:auto}
+.tt-gcard h3{font-size:24px;font-weight:900;margin:0 0 6px;color:#1d1d1f}.tt-gcard p{font-size:15px;color:#5c5f6b;margin:0 0 12px;line-height:1.4}
+.tt-gcard ul{list-style:none;padding:0;margin:0 0 14px;text-align:left}.tt-gcard li{background:#f3efff;border-radius:12px;padding:9px 12px;margin-top:6px;font-weight:800;color:#3b2a6a}
+.tt-gcard .kbtn{width:100%;margin:0}
+.ttw{background:var(--card,#fff);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ttw-h{display:flex;align-items:center;gap:10px}.ttw-h b{flex:1;font-size:16px}.ttw-h span{font-size:13px;color:var(--muted,#8e8e93);font-weight:600}
+.ttw-bars{display:flex;align-items:flex-end;gap:8px;height:74px;margin:12px 2px 4px}
+.ttw-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.ttw-bars i{display:block;width:100%;min-height:3px;border-radius:6px 6px 3px 3px;background:linear-gradient(#8f7bff,#5856d6)}
+.ttw-bars small{font-size:11px;color:var(--muted,#8e8e93);font-weight:700}
+.ttw-s{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted,#6b6b73)}.ttw-s b{color:var(--text,#1d1d1f)}
+/* v6.0 family board + tour */
+.tt-fam{padding:6px 12px}.tt-fr{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:2px solid #eee8ff}
+.tt-fr.me{background:#f5f0ff;border-radius:14px}.tt-fr .md{font-size:24px;width:30px;text-align:center}
+.tt-fr .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.tt-fr .g{flex:1;min-width:0}.tt-fr b{display:block;font-size:16px}.tt-fr small{color:#6b6b73;font-weight:600;font-size:12.5px}.tt-fr em{font-style:normal;font-weight:900;font-size:16px}
+.tt-tour{position:fixed;inset:0;z-index:300}
+.tt-tour .ring{position:absolute;border-radius:22px;box-shadow:0 0 0 9999px rgba(12,8,40,.62),0 0 0 4px #b6f23a,0 0 24px 6px rgba(182,242,58,.6);pointer-events:none;animation:ttpulse 1.4s ease-in-out infinite}
+.tt-tour .dim{position:absolute;inset:0;background:rgba(12,8,40,.62)}
+@keyframes ttpulse{50%{box-shadow:0 0 0 9999px rgba(12,8,40,.62),0 0 0 7px #b6f23a,0 0 34px 10px rgba(182,242,58,.7)}}
+.tt-tcard{position:absolute;left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 28px));background:#fff;border-radius:24px;padding:14px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:ttin .25s}
+.tt-tcard .pic{width:84px;margin:-54px auto 0}.tt-tcard .pic .tp-bud{width:100%;height:auto}
+.tt-tcard p{margin:6px 0 12px;font-size:17px;font-weight:800;text-align:center;color:#1d1d1f;line-height:1.35}
+.tt-tcard .row{display:flex;align-items:center;gap:10px}.tt-tcard .skip{all:unset;cursor:pointer;min-width:44px;font-weight:800;color:#8e8e93}
+.tt-tcard .dots{flex:1;display:flex;justify-content:center;gap:5px}.tt-tcard .dots i{width:7px;height:7px;border-radius:50%;background:#ddd6f5}.tt-tcard .dots i.on{background:#7c5cff}
+.tt-tcard .kbtn{width:auto;margin:0;padding:10px 20px}
 /* ===== v5 rendered wardrobe (room art + rendered hats, laid out on the 720x1280 room) ===== */
 .tt-wr.v5{background:#4a2812 no-repeat;background-image:url(img/wardrobe/room.webp?v=1)}
 .tt-wr.v5 .tt-wrbg,.tt-wr.v5>.tt-wrtop{display:none}
@@ -4957,14 +4991,14 @@ function ttMPanel(v){const el=$('ttmpanel');if(!el)return;document.querySelector
       <p class="tt-mnote">${ch.claimed?'Chest opened! Come back tomorrow for the next one.':ch.done?'You did it! Tap your chest to open it.':'Finish the challenge to open today\'s chest. Open one every day to reach the big Day 5 chest!'}</p>`}
   else{const mu=!!tpGet('mute',0),vo=tpGet('voice',1)!==0;
     el.innerHTML=`<div class="tt-mph"><b>GAME OPTIONS</b></div><div class="tt-opts">
-      <button data-act="ttopt" data-v="mute">${mu?'🔇 Sounds: off':'🔊 Sounds: on'}</button><button data-act="ttopt" data-v="voice">${vo?'🗣️ Story voice: on':'🤫 Story voice: off'}</button>
-      <button data-act="ttopt" data-v="help">💬 Help &amp; support</button><button data-act="ttopt" data-v="privacy">📜 Privacy policy</button><button data-act="ttopt" data-v="terms">📜 Terms</button></div>`}}
+      <button data-act="ttopt" data-v="mute">${mu?'🔇 Sounds: off':'🔊 Sounds: on'}</button><button data-act="ttopt" data-v="voice">${vo?'🗣️ Story voice: on':'🤫 Story voice: off'}</button><button data-act="ttopt" data-v="music">${tpGet('music',1)?'🎵 Music: on':'🎵 Music: off'}</button>
+      ${ttStandalone()?'':'<button data-act="ttinstall">📲 Add Tappy to Home Screen</button>'}<button data-act="ttopt" data-v="help">💬 Help &amp; support</button><button data-act="ttopt" data-v="privacy">📜 Privacy policy</button><button data-act="ttopt" data-v="terms">📜 Terms</button></div>`}}
 KACT.ttmtab=(b,id,v)=>{const on=b.classList.contains('on');tpTone(on?520:780,'sine',.07);ttMPanel(on?null:v)};
 KACT.ttdchplay=()=>{const ch=ttDch();document.querySelectorAll('.tt-map').forEach(e=>e.remove());ttArcade(ch.g)};
 KACT.ttdchclaim=()=>{const st=tpGet('dch',{});if(!st.done||st.claimed)return;const c=TT_DCHR[(+st.k||0)%5];st.claimed=1;tpSet0('dch',st);tpSet('coins',ttCoins()+c);tpChime();toast(`🧰 Chest opened! +${c} coins`);
   const p=$('ttmpanel');if(p)for(let k=0;k<14;k++){const s=document.createElement('i');s.className='tp-spark';s.style.cssText=`left:50%;top:60%;background:${['#FFD84D','#FF5A47','#1FB65A','#7C5CFF','#ff9fc4','#32ade6'][k%6]};--x:${Math.cos(k)*140}px;--y:${Math.sin(k)*100-60}px`;p.appendChild(s);setTimeout(()=>s.remove(),900)}
   ttMPanel('daily');document.querySelectorAll('.tt-mbar2 .dot').forEach(e=>e.remove());ttHud&&ttHud()};
-KACT.ttopt=(b,id,v)=>{if(v==='mute'){tpSet0('mute',tpGet('mute',0)?0:1);if(!tpGet('mute',0))tpChime();ttMPanel('opt');return}if(v==='voice'){tpSet0('voice',tpGet('voice',1)!==0?0:1);ttMPanel('opt');return}
+KACT.ttopt=(b,id,v)=>{if(v==='mute'){tpSet0('mute',tpGet('mute',0)?0:1);if(!tpGet('mute',0))tpChime();ttMPanel('opt');return}if(v==='voice'){tpSet0('voice',tpGet('voice',1)!==0?0:1);ttMPanel('opt');return}if(v==='music'){tpSet0('music',tpGet('music',1)?0:1);ttMPanel('opt');return}
   const u={help:'../../support.html',privacy:'../../privacy.html',terms:'../../terms.html'}[v];if(u){const base=location.pathname.includes('/demo/')?u:u.replace('../../','');window.open(base,'_blank','noopener')}};
 {const _t=tpTone;tpTone=function(){if(tpGet('mute',0))return;return _t.apply(this,arguments)}}
 {const _n=tpNoise;tpNoise=function(){if(tpGet('mute',0))return;return _n.apply(this,arguments)}}
@@ -5054,8 +5088,188 @@ function ttPotionFx(v){const pe=$('tcpet'),R=tcRel(),say=t=>tcSay(t);
   return false}
 
 /* ===================== auto-update: reload once when a newer build is live ===================== */
-const TT_BUILD='5.9.3';
+const TT_BUILD='6.0.0';
 setTimeout(()=>{try{if(!/^https?:/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.hostname))return;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===TT_BUILD)return;const k='ttrl-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(()=>{})}catch(e){}},1200);
+
+/* ===================== v6.0 CHORES POWER TAPPY ===================== */
+function ttChoresNow(){if(!KD||!KD.kid||!KD.chores)return[];try{const subs=KD.subs||[];return choresToday(KD.kid.id,KD.chores,subs).map(c=>({c,st:choreState(c,subs)}))}catch(e){return[]}}
+function ttChoresLeft(){return ttChoresNow().filter(x=>x.st.k==='todo'||x.st.k==='redo')}
+function ttChoreName(id){const c=(KD&&KD.chores||[]).find(x=>x.id===id);return c?c.name:'your chore'}
+const ttLow=s=>String(s||'').replace(/^./,m=>m.toLowerCase());
+/* spot new chore activity (sent, approved, sent back) by comparing with what Tappy has already seen */
+function ttChoreSync(){if(!KD||!KD.subs||!KD.kid)return;const key='csub',seen=tpGet(key,null),now={},ev=[];
+  KD.subs.forEach(s=>{now[s.id]=s.status;if(!seen)return;const was=seen[s.id];
+    if(!was&&s.status==='pending')ev.push({k:'sent',id:s.id,c:s.chore_id});
+    else if(s.status==='approved'&&was!=='approved')ev.push({k:'ok',id:s.id,c:s.chore_id,st:s.stars,by:s.by});
+    else if(s.status==='returned'&&was!=='returned')ev.push({k:'redo',id:s.id,c:s.chore_id,note:s.note})});
+  tpSet0(key,now);if(!ev.length)return;const q=tpGet('cq',[]);ev.forEach(e=>{if(!q.some(x=>x.id===e.id&&x.k===e.k))q.push(e)});tpSet0('cq',q.slice(-6));ttChoreChip();if(KS.tab==='care')setTimeout(ttChoreShow,600)}
+const TT_TREATS=['apple','banana','carrot','broccoli','cookie','pizza'];
+function ttChoreShow(){if(KS.tab!=='care'||document.querySelector('.tp-party'))return;const q=tpGet('cq',[]);if(!q.length)return;const e=q.shift();tpSet0('cq',q);const n=ttChoreName(e.c),pe=$('tcpet');
+  if(e.k==='sent'){const f=TT_TREATS[Math.floor(Math.random()*4)],F=TP_FOODS.find(x=>x[0]===f);ttGive(f,1);tpSet('coins',ttCoins()+10);ttEarn(10,0);
+    tpParty({title:'Chore power!',gains:['+10 coins',`+1 ${F?F[1]+' '+F[2]:'treat'} for Tappy`,'+10 Tappy XP'],text:`You did “${n}”! Tappy is so proud of you.`,btn:'Yay!'});
+    if(pe){tcPet('joy');tpDance(pe,'jump');tpHearts(pe,6)}tcSay(tcPick([`You did ${ttLow(n)}! You're my hero!`,`Woohoo! ${n}, done!`,`Thanks for doing ${ttLow(n)}!`]))}
+  else if(e.k==='ok'){tpSet('coins',ttCoins()+20);ttHud&&ttHud();toast(`⭐ “${n}” approved! Tappy gave you +20 coins`);
+    if(pe){tcPet('wow');tpDance(pe,'spin');tpHearts(pe,10)}tcSay(`${e.by?e.by+' said':'They said'} ${ttLow(n)} was great! Happy dance!`)}
+  else{tcSay(`Let's try ${ttLow(n)} again. You've got this!`);if(pe)tcPet('love');toast(`↩️ “${n}” came back${e.note?': '+e.note:''}. Try again for your stars!`)}
+  ttChoreChip();if(q.length)setTimeout(ttChoreShow,2600)}
+/* chores chip under the level ring: how many chores are left today, tap to go do them */
+function ttChoreChip(){const room=$('tcroom');if(!room)return;room.querySelector('.tt-cchip')?.remove();if(!KD||!KD.chores||!KD.chores.length)return;const L=ttChoresLeft().length;
+  const b=document.createElement('button');b.className='tt-cchip'+(L?'':' done');b.dataset.act='ttchores';b.setAttribute('aria-label',L?`${L} chores left today`:'All chores done today');
+  b.innerHTML=L?`<span>📋</span><b>${L}</b><em>chore${L===1?'':'s'}</em>`:`<span>✅</span><em>All done!</em>`;room.appendChild(b)}
+KACT.ttchores=()=>{tpTone(700,'sine',.06);KS.tab='chores';render();window.scrollTo&&window.scrollTo(0,0)};
+/* Tappy asks for a chore by name now and then */
+function ttChoreAsk(){if(KS.tab!=='care'||document.hidden||TC.zz||TC.busy||document.querySelector('.tt-ov,.tp-party,.tt-map'))return;if(Date.now()-(TC.last||0)<9000)return;
+  const L=ttChoresLeft();if(!L.length)return;const c=L[Math.floor(Math.random()*L.length)].c;
+  tcSay(tcPick([`Can you ${ttLow(c.name)}? Then we get a game ticket! 🎟️`,`I'm hungry! Do “${c.name}” and I get a snack!`,`Psst… “${c.name}” is still waiting. Let's do it!`,`If you ${ttLow(c.name)}, I'll do a happy dance!`]))}
+setInterval(()=>{if(Math.random()<.45)ttChoreAsk()},40000);
+{const _l=loadKidState;loadKidState=async function(){const r=await _l.apply(this,arguments);try{ttChoreSync();ttChoreChip()}catch(e){}return r}}
+{const _m=ttLifeMount;ttLifeMount=function(){const r=_m.apply(this,arguments);try{ttChoreChip();setTimeout(ttChoreShow,900)}catch(e){}return r}}
+
+/* ===================== v6.0 SOUND: real-sounding effects + gentle room music ===================== */
+const TTA={nb:null,sfx:null,mus:null};
+function ttAC(){try{TPAC=TPAC||new(window.AudioContext||window.webkitAudioContext)();if(TPAC.state==='suspended')TPAC.resume();if(!TTA.sfx){TTA.sfx=TPAC.createGain();TTA.sfx.gain.value=.9;TTA.sfx.connect(TPAC.destination)}if(!TTA.mus){TTA.mus=TPAC.createGain();TTA.mus.gain.value=0;TTA.mus.connect(TPAC.destination)}return TPAC}catch(e){return null}}
+function ttNoiseBuf(c){if(TTA.nb)return TTA.nb;const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return TTA.nb=b}
+function ttEnv(g,t,a,peak,dec,end){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec);return t+a+dec+(end||0)}
+function ttOsc(c,type,f,t,dur,vol,out,glideTo){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glideTo)o.frequency.exponentialRampToValueAtTime(glideTo,t+dur);o.connect(g);g.connect(out||TTA.sfx);ttEnv(g,t,.005,vol,dur);o.start(t);o.stop(t+dur+.05);return o}
+function ttNz(c,t,dur,vol,ftype,f0,f1,q,out){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=ttNoiseBuf(c);f.type=ftype||'bandpass';f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);s.connect(f);f.connect(g);g.connect(out||TTA.sfx);ttEnv(g,t,Math.min(.03,dur/4),vol,dur);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
+const TT_SFX={
+  pop:(c,t)=>{ttOsc(c,'sine',900,t,.09,.35,null,260);ttNz(c,t,.03,.15,'highpass',2500)},
+  click:(c,t)=>{ttOsc(c,'sine',1500,t,.025,.12)},
+  coin:(c,t)=>{ttOsc(c,'square',988,t,.08,.12);ttOsc(c,'square',1319,t+.08,.28,.12)},
+  chime:(c,t)=>{[1,2.76,5.4].forEach((m,i)=>ttOsc(c,'sine',880*m,t,1.2/(i+1),.18/(i+1)))},
+  whoosh:(c,t)=>{ttNz(c,t,.38,.35,'bandpass',300,3000,1.2)},
+  boing:(c,t)=>{const o=ttOsc(c,'sine',180,t,.45,.35,null,620);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=18;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+.5)},
+  squeak:(c,t)=>{const o=ttOsc(c,'sine',1150,t,.26,.25,null,1700);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=32;lg.gain.value=120;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+.3)},
+  crunch:(c,t)=>{for(let i=0;i<4;i++)ttNz(c,t+i*.085+Math.random()*.02,.05,.4,'bandpass',1800+Math.random()*2200,null,.8)},
+  yum:(c,t)=>{ttOsc(c,'triangle',392,t,.16,.2,null,440);ttOsc(c,'triangle',523,t+.18,.28,.2,null,587)},
+  splash:(c,t)=>{ttNz(c,t,.55,.5,'bandpass',2200,500,.9);ttNz(c,t,.25,.3,'highpass',3500);for(let i=0;i<7;i++){const s=t+.08+Math.random()*.5,f=500+Math.random()*900;ttOsc(c,'sine',f,s,.06,.12,null,f*1.8)}},
+  shower:(c,t)=>{ttNz(c,t,1.6,.22,'highpass',2500,4000,.5);ttNz(c,t,1.6,.12,'bandpass',900,700,.7)},
+  flush:(c,t)=>{ttNz(c,t,1.9,.5,'lowpass',380,1400,2);ttNz(c,t+.5,1.6,.35,'bandpass',900,260,3);ttOsc(c,'sine',70,t,1.8,.25);for(let i=0;i<5;i++){const s=t+1.4+i*.11,f=260+Math.random()*200;ttOsc(c,'sine',f,s,.07,.15,null,f*1.6)}},
+  bubbles:(c,t)=>{for(let i=0;i<10;i++){const s=t+i*.06+Math.random()*.05,f=600+Math.random()*1200;ttOsc(c,'sine',f,s,.07,.12,null,f*1.7)}},
+  giggle:(c,t)=>{for(let i=0;i<5;i++){const s=t+i*.11,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(560-i*18,s);o.frequency.linearRampToValueAtTime(640-i*20,s+.05);f.type='bandpass';f.frequency.value=1100;f.Q.value=4;o.connect(f);f.connect(g);g.connect(TTA.sfx);ttEnv(g,s,.01,.22,.07);o.start(s);o.stop(s+.1)}},
+  fanfare:(c,t)=>{[523,659,784,1047].forEach((f,i)=>ttOsc(c,'triangle',f,t+i*.11,.35,.18));[523,659,784].forEach(f=>ttOsc(c,'triangle',f,t+.5,.9,.1))},
+  snore:(c,t)=>{ttNz(c,t,.9,.18,'lowpass',300,180,4);ttOsc(c,'sine',90,t,.9,.08)}};
+function ttSfx(n){if(tpGet('mute',0))return;const c=ttAC(),f=TT_SFX[n];if(!c||!f||!TTA.sfx)return;try{f(c,c.currentTime+.01)}catch(e){}}
+/* wire sounds into the actions kids do */
+{const _e=tcEat;tcEat=function(id){const r=_e.apply(this,arguments);ttSfx('crunch');setTimeout(()=>ttSfx('yum'),420);return r}}
+{const _f=KACT.tcflush;if(_f)KACT.tcflush=function(){ttSfx('flush');return _f.apply(this,arguments)}}
+{const _r=KACT.tcrinse;if(_r)KACT.tcrinse=function(){ttSfx('shower');return _r.apply(this,arguments)}}
+{const _b=KACT.ttbubbath;if(_b)KACT.ttbubbath=function(){ttSfx('splash');setTimeout(()=>ttSfx('bubbles'),300);return _b.apply(this,arguments)}}
+{const _h=KACT.tchot;KACT.tchot=function(b,id,v){const m={duck:'squeak',teddy:'squeak',faucet:'splash',shower:'shower',towel:'whoosh',window:'whoosh',curtains:'whoosh',tv:'boing',frame:'chime',lamp:'click',tree:'whoosh'}[v];if(m)ttSfx(m);return _h.apply(this,arguments)}}
+{const _s=tpSet;tpSet=function(k,v){if(k==='coins'){const o=+tpGet('coins',0);if(+v>o)setTimeout(()=>ttSfx('coin'),60)}return _s(k,v)}}
+{const _p=tpParty;tpParty=function(o){setTimeout(()=>ttSfx('fanfare'),80);return _p.apply(this,arguments)}}
+/* ---------- room music: soft, simple loops that change with the room ---------- */
+const TT_MUS={play:{s:[0,2,4,7,9],root:60,bpm:96,ins:'pluck'},kitchen:{s:[0,2,4,7,9],root:65,bpm:112,ins:'marimba'},bath:{s:[0,2,4,7,9],root:67,bpm:84,ins:'bubble'},
+  potty:{s:[0,2,4,7,9],root:62,bpm:100,ins:'pluck'},bed:{s:[0,2,4,7,9],root:72,bpm:70,ins:'box'},night:{s:[0,2,4,7,9],root:72,bpm:56,ins:'box'},garden:{s:[0,2,4,7,9,12],root:67,bpm:90,ins:'flute'}};
+const TTM={key:null,timer:null,next:0,step:0,phrase:null,vol:0};
+const ttMidi=n=>440*Math.pow(2,(n-69)/12);
+function ttMusNote(c,ins,f,t,beat){const o=TTA.mus;
+  if(ins==='pluck'){ttOsc(c,'triangle',f,t,beat*1.6,.22,o);ttOsc(c,'sine',f*2,t,beat*.6,.05,o)}
+  else if(ins==='marimba'){ttOsc(c,'sine',f,t,beat*.9,.28,o);ttOsc(c,'sine',f*4,t,.08,.06,o)}
+  else if(ins==='bubble'){ttOsc(c,'sine',f,t,beat*1.1,.22,o,f*1.04);ttOsc(c,'sine',f*2,t,.06,.05,o,f*2.6)}
+  else if(ins==='box'){ttOsc(c,'sine',f*2,t,beat*2.4,.16,o);ttOsc(c,'sine',f*4.02,t,beat*.9,.04,o)}
+  else if(ins==='flute'){const g=c.createGain(),os=c.createOscillator(),l=c.createOscillator(),lg=c.createGain();os.type='sine';os.frequency.value=f;l.frequency.value=5.5;lg.gain.value=f*.012;l.connect(lg);lg.connect(os.frequency);os.connect(g);g.connect(o);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.18,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+beat*1.5);os.start(t);l.start(t);os.stop(t+beat*1.6);l.stop(t+beat*1.6)}}
+function ttMusPhrase(M){let i=2;const p=[];for(let k=0;k<8;k++){i=Math.max(0,Math.min(M.s.length-1,i+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));p.push(Math.random()<.18?null:M.s[i])}p[7]=0;return p}
+function ttMusSched(){const c=TPAC;if(!c||!TTM.key||!TTA.mus)return;const M=TT_MUS[TTM.key],beat=60/M.bpm/2;
+  while(TTM.next<c.currentTime+.25){const t=TTM.next,st=TTM.step%16;if(st===0&&(TTM.step%64===0||!TTM.phrase))TTM.phrase=ttMusPhrase(M);
+    const n=TTM.phrase[(st>>1)%8];if(st%2===0&&n!=null)ttMusNote(c,M.ins,ttMidi(M.root+n),t,beat*2);
+    if(st%8===0){ttOsc(c,'sine',ttMidi(M.root-24+(st===8?7:0)),t,beat*3.5,.16,TTA.mus)}
+    if(M.ins==='flute'&&Math.random()<.02){const f=2400+Math.random()*900;for(let k=0;k<3;k++)ttOsc(c,'sine',f,t+k*.07,.05,.04,TTA.mus,f*1.3)}
+    TTM.next+=beat;TTM.step++}}
+function ttMusWant(){if(screen!=='kid'||KS.tab!=='care'||document.hidden||tpGet('mute',0)||!tpGet('music',1))return null;const room=$('tcroom');if(!room)return null;const m=TC.mode;if(m==='music')return null;if(document.querySelector('.tg-area,.tp-game'))return null;if(m==='bed'&&TC.zz)return'night';return TT_MUS[m]?m:null}
+function ttMusTick(){if(!TPAC)return;ttAC();if(!TTA.mus)return;const want=ttMusWant(),duck=!!document.querySelector('.tt-ov,.tp-party,.tt-map');const vol=want?(duck?.25:(want==='night'?.45:.6)):0;
+  if(TTA.mus){TTA.mus.gain.cancelScheduledValues(TPAC.currentTime);TTA.mus.gain.setTargetAtTime(vol*.5,TPAC.currentTime,.6)}
+  if(want!==TTM.key){if(!want){setTimeout(()=>{if(!ttMusWant()){TTM.key=null;clearInterval(TTM.timer);TTM.timer=null}},1500);return}TTM.key=want;TTM.phrase=null;TTM.step=0;TTM.next=TPAC.currentTime+.6;clearInterval(TTM.timer);TTM.timer=setInterval(ttMusSched,90)}}
+setInterval(ttMusTick,700);
+document.addEventListener('pointerdown',()=>{if(screen==='kid')ttAC()},{passive:true});
+
+/* ===================== v6.0 FAST + INSTALLABLE ===================== */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
+let TT_INSTALL=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();TT_INSTALL=e});
+function ttStandalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+/* warm up the room pictures in the background so switching rooms is instant */
+let TT_WARM=0;function ttWarm(){if(TT_WARM||typeof TT_BG==='undefined')return;TT_WARM=1;const L=Object.values(TT_BG);if(navigator.connection&&navigator.connection.saveData)return;
+  let i=0;const next=()=>{if(i>=L.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(next,150);im.src=L[i++]};setTimeout(next,2500)}
+setInterval(()=>{if(screen==='kid'&&KS.tab==='care')ttWarm()},3000);
+KACT.ttinstall=async()=>{if(TT_INSTALL){TT_INSTALL.prompt();try{await TT_INSTALL.userChoice}catch(e){}TT_INSTALL=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  tpParty({title:'Put Tappy on your Home Screen',gains:[ios?'1. Tap Share ⬆️':'1. Tap the ⋮ menu',ios?'2. Add to Home Screen ➕':'2. Install app / Add to Home screen','3. Tap Add'],text:'Then Tappy opens like a real app, full screen and faster.',btn:'Got it'})};
+
+/* ===================== v6.0 PARENT CONTROLS: daily Tappy time, chores first, weekly report ===================== */
+let TT_TIME=null;const TT_TLOG={sec:0,feeds:0,baths:0,games:0,naps:0};let TT_TFLUSH=0;
+async function ttTimeLoad(){if(!KID)return;try{const r=await q(sb.rpc('kid_tappy_state',{p_token:KID.token,p_tz:TP_TZ}));TT_TIME=Object.assign(r||{},{local:0})}catch(e){TT_TIME=null}ttGate()}
+async function ttTimeFlush(force){if(!KID||!TT_TIME)return;const mins=Math.floor(TT_TLOG.sec/60),any=mins||TT_TLOG.feeds||TT_TLOG.baths||TT_TLOG.games||TT_TLOG.naps;if(!any||(!force&&Date.now()-TT_TFLUSH<55000))return;TT_TFLUSH=Date.now();
+  const L={...TT_TLOG};TT_TLOG.sec-=mins*60;TT_TLOG.feeds=TT_TLOG.baths=TT_TLOG.games=TT_TLOG.naps=0;
+  try{const r=await q(sb.rpc('kid_tappy_log',{p_token:KID.token,p_tz:TP_TZ,p_minutes:mins,p_feeds:L.feeds,p_baths:L.baths,p_games:L.games,p_naps:L.naps}));if(r&&r.used!=null){TT_TIME.used=r.used;TT_TIME.local=TT_TLOG.sec}}catch(e){TT_TLOG.sec+=mins*60}}
+function ttUsedMin(){return TT_TIME?(+TT_TIME.used||0)+(TT_TIME.local||0)/60:0}
+function ttSentToday(){const t=new Date().toDateString();return Math.max(+((TT_TIME&&TT_TIME.sent_today)||0),(KD&&KD.subs||[]).filter(s=>new Date(s.created_at).toDateString()===t).length)}
+function ttGateWhy(){if(!TT_TIME)return null;if(TT_TIME.minutes>0&&ttUsedMin()>=TT_TIME.minutes)return'time';if(TT_TIME.chores_first&&ttChoresNow().length&&!ttSentToday())return'chores';return null}
+function ttGate(){const room=$('tcroom');if(!room||KS.tab!=='care')return;const why=ttGateWhy(),old=room.querySelector('.tt-gate');
+  if(!why){if(old){old.remove();tcSay('Yay, you\'re back! Let\'s play!')}return}if(old&&old.dataset.k===why)return;old?.remove();
+  document.querySelectorAll('.tt-ov,.tt-map').forEach(e=>e.remove());try{arStop&&arStop(true)}catch(e){}
+  const g=document.createElement('div');g.className='tt-gate';g.dataset.k=why;g.setAttribute('role','dialog');
+  if(why==='time')g.innerHTML=`<div class="tt-gcard"><div class="pic">${tpBuddy('sleep',tpStats().outfit)}</div><h3>Tappy is sleepy</h3><p>That's all the Tappy time for today. ${esc(TP_NAME)} will be waiting for you tomorrow!</p><button class="kbtn" data-act="ttchores">See my chores</button></div>`;
+  else{const L=ttChoresLeft().slice(0,3);g.innerHTML=`<div class="tt-gcard"><div class="pic">${tpBuddy('wave',tpStats().outfit)}</div><h3>Chores first!</h3><p>Do one chore and Tappy wakes up to play.</p>${L.length?`<ul>${L.map(x=>`<li>📋 ${esc(x.c.name)}</li>`).join('')}</ul>`:''}<button class="kbtn" data-act="ttchores">Go do a chore</button></div>`}
+  room.appendChild(g);ttSfx('chime')}
+let TT_WARNED='';
+setInterval(()=>{if(screen!=='kid'||KS.tab!=='care'||document.hidden||!$('tcroom'))return;if(ttGateWhy()){ttGate();return}
+  TT_TLOG.sec+=5;if(TT_TIME)TT_TIME.local=(TT_TIME.local||0)+5;
+  if(TT_TIME&&TT_TIME.minutes>0){const left=TT_TIME.minutes-ttUsedMin(),d=new Date().toDateString();if(left<=2&&left>0&&TT_WARNED!==d){TT_WARNED=d;toast(`⏰ 2 more minutes with ${esc(TP_NAME)} today!`)}}
+  ttGate();ttTimeFlush()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ttTimeFlush(true)});
+{const _l=loadKidState;loadKidState=async function(){const r=await _l.apply(this,arguments);ttTimeLoad();return r}}
+{const _m=ttLifeMount;ttLifeMount=function(){const r=_m.apply(this,arguments);setTimeout(ttGate,50);return r}}
+{const _e=tcEat;tcEat=function(){TT_TLOG.feeds++;return _e.apply(this,arguments)}}
+{const _b=KACT.tcrinse;if(_b)KACT.tcrinse=function(){TT_TLOG.baths++;return _b.apply(this,arguments)}}
+{const _a=arEnd;arEnd=function(){if(AR&&!AR.ended)TT_TLOG.games++;return _a.apply(this,arguments)}}
+{const _n=KACT.ttdnap;if(_n)KACT.ttdnap=function(){TT_TLOG.naps++;return _n.apply(this,arguments)}}
+/* ---------- parent side: Tappy time settings + this week's report ---------- */
+let FT=null,FTE=null;
+{const _lk=loadKids;loadKids=async function(hid){const r=await _lk.apply(this,arguments);try{FT=kidsOn()&&KIDS.length?await q(sb.rpc('family_tappy_get',{p_household:hid,p_tz:TP_TZ})):null}catch(e){FT=null}return r}}
+function ttWeekCard(k){const D=k.days||[],max=Math.max(15,...D.map(d=>+d.minutes||0)),sum=f=>D.reduce((n,d)=>n+(+d[f]||0),0),kid=KIDS.find(x=>x.id===k.id)||k;
+  const lbl=['S','M','T','W','T','F','S'];
+  return`<div class="ttw"><div class="ttw-h">${kav(kid,32)}<b>${esc(k.name)}</b><span>${sum('minutes')} min this week</span></div>
+  <div class="ttw-bars">${D.map(d=>{const dt=new Date(d.day+'T12:00:00');return`<div><i style="height:${Math.round((+d.minutes||0)/max*100)}%"></i><small>${lbl[dt.getDay()]}</small></div>`}).join('')}</div>
+  <div class="ttw-s">${[['📋','chores','chore','sent'],['⭐','approved','',' approved'],['🍎','feeds','meal'],['🛁','baths','bath'],['🎮','games','game'],['😴','naps','nap']].map(([e,f,w,x])=>{const n=sum(f);return`<span>${e} <b>${n}</b> ${w?w+(n===1?'':'s'):''}${x?(w?' ':'')+x.trim():''}</span>`}).join('')}</div></div>`}
+function kidsTappyHtml(){if(!FT||!KIDS.length)return'';const adult=isAdultMe(),tag=adult?'button':'div',act=adult?' data-act="tappyset"':'';
+  return`<div class="sec"><h2>Tappy</h2></div><div class="group">
+  <${tag} class="r"${act}>${ktile('clock','#5856d6','s',17)}<div class="g"><b>Daily Tappy time</b><small>${FT.minutes?`${FT.minutes} minutes a day per kid`:'No limit'}</small></div>${adult?ic('chev',16):''}</${tag}>
+  <${tag} class="r"${act}>${ktile('lock','#ff9500','s',17)}<div class="g"><b>Chores first</b><small>${FT.chores_first?'Tappy wakes up after the first chore each day':'Off: kids can play with Tappy any time'}</small></div>${adult?ic('chev',16):''}</${tag}></div>
+  <p class="sl">This week with Tappy</p>${(FT.kids||[]).map(ttWeekCard).join('')}`}
+{const _kp=kidsPlayHtml;kidsPlayHtml=function(){return _kp()+kidsTappyHtml()}}
+SH.tappyset=function(){const p=FTE;return shd('Tappy time','Set healthy limits for the Tappy pet')+`
+  <p class="sl">Daily Tappy time per kid</p><div class="group fpad"><div class="opts">${[0,15,30,45,60,90,120].map(n=>`<button class="${p.minutes===n?'on':''}" data-act="ttpf" data-k="minutes" data-v="${n}">${n?n+' min':'No limit'}</button>`).join('')}</div></div>
+  <p class="sl">When time is up, Tappy goes to sleep until tomorrow. Chores and rewards still work.</p>
+  <p class="sl">Chores first</p><div class="group fpad"><div class="opts">${[[1,'On'],[0,'Off']].map(([v,t])=>`<button class="${(p.cf?1:0)===v?'on':''}" data-act="ttpf" data-k="cf" data-v="${v}">${t}</button>`).join('')}</div></div>
+  <p class="sl">Tappy stays asleep each day until your kid sends their first chore.</p>
+  <div style="margin-top:18px"><button class="btn" data-act="tappysave">Save</button></div>`};
+KACT.tappyset=()=>{FTE={minutes:FT?+FT.minutes:0,cf:!!(FT&&FT.chores_first)};openSheet('tappyset')};
+KACT.ttpf=(b,id,v)=>{if(b.dataset.k==='cf')FTE.cf=!!+v;else FTE.minutes=+v;renderSheet()};
+KACT.tappysave=async b=>{b.disabled=true;try{FT=await q(sb.rpc('family_tappy_save',{p_household:H.id,p_minutes:FTE.minutes,p_chores_first:FTE.cf,p_tz:TP_TZ}));closeSheet();refresh();toast('Saved')}catch(e){b.disabled=false;toast('Could not save: '+esc(e.message))}};
+
+/* ===================== v6.0 POLISH: haptics, family board, first-time tour ===================== */
+const TT_BUZZ={pop:10,coin:[12,30,12],fanfare:[20,40,20,40,30],splash:25,crunch:12,squeak:15,boing:20,flush:[30,60,30]};
+function ttBuzz(p){if(tpGet('vibe',1)===0)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+{const _s=ttSfx;ttSfx=function(n){const r=_s.apply(this,arguments);if(TT_BUZZ[n])ttBuzz(TT_BUZZ[n]);return r}}
+document.addEventListener('pointerdown',e=>{if(screen!=='kid')return;const b=e.target.closest&&e.target.closest('button,[data-act]');if(b)ttBuzz(6)},{passive:true});
+/* ---------- family board (4th tab on the level map) ---------- */
+function ttFamilyBoard(){const F=(TT_TIME&&TT_TIME.family&&TT_TIME.family.length)?TT_TIME.family:[{name:KD&&KD.kid?KD.kid.name:'You',color:KD&&KD.kid?KD.kid.color:'#7c5cff',me:true,stars_week:0,chores_week:(KD&&KD.subs||[]).filter(s=>Date.now()-Date.parse(s.created_at)<7*864e5).length,xp:tpStats().xp}];
+  const L=[...F].sort((a,b)=>(+b.stars_week||0)-(+a.stars_week||0)||(+b.chores_week||0)-(+a.chores_week||0)),tot=L.reduce((n,k)=>n+(+k.stars_week||0),0),medal=['🥇','🥈','🥉'];
+  return`<div class="tt-mph"><b>FAMILY BOARD</b><small>This week</small></div><div class="tt-fam">${L.map((k,i)=>`<div class="tt-fr ${k.me?'me':''}"><span class="md">${medal[i]||'⭐'}</span><span class="av" style="background:${esc(k.color||'#7c5cff')}">${esc((k.name||'?')[0])}</span><div class="g"><b>${esc(k.name)}${k.me?' (you)':''}</b><small>${+k.chores_week||0} chore${(+k.chores_week||0)===1?'':'s'} · ${+k.xp||0} game XP</small></div><em>${+k.stars_week||0} ⭐</em></div>`).join('')}</div>
+  <p class="tt-mnote">${L.length>1?`Team total: ${tot} stars this week. Cheer each other on!`:'Add a brother or sister in the grown-up app to race together!'}</p>`}
+{const _p=ttMPanel;ttMPanel=function(v){if(v!=='fam')return _p.apply(this,arguments);const el=$('ttmpanel');if(!el)return;document.querySelectorAll('.tt-mbar2 button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const mi=$('ttminfo');if(mi)mi.style.display='none';el.hidden=false;el.innerHTML=ttFamilyBoard()}}
+{const _m=ttMap;ttMap=function(){const r=_m.apply(this,arguments);const bar=document.querySelector('.tt-mbar2');if(bar&&!bar.querySelector('[data-v=fam]')){const b=document.createElement('button');b.dataset.act='ttmtab';b.dataset.v='fam';b.setAttribute('aria-label','Family board');b.innerHTML='<span>🏆</span>';bar.insertBefore(b,bar.children[2]||null)}return r}}
+/* ---------- first-time tour: Tappy shows kids around ---------- */
+const TT_TOUR=[[null,"Hi! I'm Tappy, your new buddy! Let me show you around."],['.tt-nav',"Tap these to visit my rooms: eat, play, bath time, potty and bed."],['#ttlv',"This is my level. Tap it for my journey, prizes and a daily challenge!"],['.tt-cchip',"Do your chores and I get coins, treats and game tickets!"],['.tt-games',"Play games here to win coins."],['[data-act=ttward]',"Dress me up in cool outfits here!"],['.tt-potb',"Potions do magic things. Try one!"],[null,"That's it! Let's have fun together!"]];
+function ttTour(i){i=i||0;document.querySelector('.tt-tour')?.remove();const room=$('tcroom');if(!room||KS.tab!=='care')return;
+  while(i<TT_TOUR.length&&TT_TOUR[i][0]&&!document.querySelector(TT_TOUR[i][0]))i++;if(i>=TT_TOUR.length){tpSet0('tour',1);return}
+  const [sel,txt]=TT_TOUR[i],t=sel&&document.querySelector(sel),last=i===TT_TOUR.length-1,el=document.createElement('div');el.className='tt-tour';el.setAttribute('role','dialog');el.setAttribute('aria-label','Tappy tour');
+  let ring='',top=null;if(t){const r=t.getBoundingClientRect(),p=8;ring=`<i class="ring" style="left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px"></i>`;top=r.top>innerHeight/2?Math.max(20,r.top-230):r.bottom+24}
+  el.innerHTML=`${ring||'<i class="dim"></i>'}<div class="tt-tcard" style="${top!=null?`top:${top}px`:'top:50%;transform:translate(-50%,-50%)'}"><div class="pic">${tpBuddy(i===0?'wave':last?'joy':'happy',tpStats().outfit)}</div><p>${txt}</p><div class="row"><button class="skip" data-act="tttourend">${last?'':'Skip'}</button><span class="dots">${TT_TOUR.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><button class="kbtn" data-act="tttour" data-v="${i+1}">${last?"Let's play!":'Next'}</button></div></div>`;
+  document.body.appendChild(el);ttSfx(i?'pop':'chime')}
+KACT.tttour=(b,id,v)=>{const n=+v;if(n>=TT_TOUR.length){KACT.tttourend();return}ttTour(n)};
+KACT.tttourend=()=>{document.querySelector('.tt-tour')?.remove();tpSet0('tour',1);tcSay("Let's play!")};
+setInterval(()=>{if(!window.__notour&&screen==='kid'&&KS.tab==='care'&&!tpGet('tour',0)&&$('tcroom')&&TC.mode==='play'&&!document.querySelector('.tt-tour,.tt-gate,.tp-party,.tt-ov,.tt-map')){tpSet0('tour',0.5);setTimeout(()=>ttTour(0),400)}},2000);
 
 const TT_POSE={thumbs:{"top": [192, 75, 215], "face": [192, 170, 88], "body": [185, 320, 150], "w": 336, "h": 411},cool:{"top": [140, 70, 230], "face": [150, 160, 95], "body": [110, 320, 120], "noFace": 1, "w": 447, "h": 420},wink:{"top": [155, 75, 225], "face": [158, 175, 90], "body": [130, 330, 140], "w": 396, "h": 423},laptop:{"top": [138, 50, 245], "face": [145, 165, 85], "body": [110, 290, 130], "w": 307, "h": 385},cheer:{"top": [158, 45, 205], "face": [160, 125, 80], "body": [150, 250, 130], "w": 316, "h": 363},clip:{"top": [140, 45, 200], "face": [140, 150, 82], "body": [135, 285, 120], "w": 299, "h": 363},sleep:{"top": [155, 60, 200], "face": [155, 215, 80], "body": [120, 320, 120], "noTop": 1, "w": 306, "h": 379},hey:{"top": [195, 105, 200], "face": [183, 215, 80], "body": [170, 320, 100], "w": 304, "h": 401},detective:{"top": [150, 40, 200], "face": [150, 170, 90], "body": [140, 310, 120], "noTop": 1, "noFace": 1, "noBody": 1, "w": 270, "h": 397},hero:{"top": [165, 20, 230], "face": [168, 105, 95], "body": [195, 250, 140], "w": 338, "h": 394},love:{"top": [155, 55, 240], "face": [150, 160, 85], "body": [165, 290, 130], "noBody": 1, "w": 301, "h": 393},idle:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 280, "h": 393},blink:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 279, "h": 394},sad:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "w": 277, "h": 394},cry:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noFace": 1, "w": 278, "h": 394},aah:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 285, "h": 392},chew:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 281, "h": 393},yawn:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 279, "h": 393},laugh:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 278, "h": 391},wow:{"top": [140, 62, 220], "face": [142, 160, 77], "body": [140, 305, 140], "noBody": 1, "w": 287, "h": 386},wave:{"top": [148, 50, 225], "face": [148, 150, 85], "body": [150, 290, 140], "w": 287, "h": 386},think:{"top": [140, 50, 225], "face": [142, 150, 88], "body": [140, 300, 140], "w": 274, "h": 385},dizzy:{"top": [142, 50, 235], "face": [145, 160, 88], "body": [145, 290, 140], "w": 276, "h": 384},dance1:{"top": [155, 45, 215], "face": [157, 140, 85], "body": [150, 255, 120], "w": 274, "h": 369},dance2:{"top": [150, 30, 205], "face": [152, 140, 78], "body": [130, 260, 120], "w": 272, "h": 368},jump:{"top": [150, 50, 215], "face": [150, 140, 82], "body": [150, 255, 130], "w": 278, "h": 366},fly:{"top": [158, 60, 230], "face": [180, 150, 72], "body": [130, 240, 120], "noBody": 1, "w": 286, "h": 311},kick:{"top": [137, 45, 210], "face": [142, 140, 85], "body": [120, 260, 120], "w": 290, "h": 383},piano:{"top": [135, 45, 210], "face": [140, 140, 76], "body": [135, 260, 120], "noBody": 1, "w": 262, "h": 390},potty:{"top": [125, 45, 200], "face": [125, 140, 80], "body": [115, 250, 130], "w": 241, "h": 385},bath:{"top": [142, 55, 200], "face": [145, 150, 78], "body": [140, 260, 120], "noBody": 1, "w": 283, "h": 384},brush:{"top": [135, 45, 220], "face": [138, 140, 87], "body": [130, 270, 130], "w": 256, "h": 363},wash:{"top": [128, 45, 205], "face": [128, 140, 82], "body": [128, 250, 120], "noBody": 1, "w": 249, "h": 352},lie:{"top": [0, 0, 1], "face": [0, 0, 1], "body": [0, 0, 1], "noTop": 1, "noFace": 1, "noBody": 1, "w": 282, "h": 215},sit:{"top": [130, 50, 215], "face": [132, 150, 85], "body": [130, 280, 160], "w": 255, "h": 345}};
 const TT_ARTIMG={thumbs:'img/tappy/thumbs.webp?v=1',cool:'img/tappy/cool.webp?v=1',wink:'img/tappy/wink.webp?v=1',laptop:'img/tappy/laptop.webp?v=1',cheer:'img/tappy/cheer.webp?v=1',clip:'img/tappy/clip.webp?v=1',sleep:'img/tappy/sleep.webp?v=1',hey:'img/tappy/hey.webp?v=1',detective:'img/tappy/detective.webp?v=1',hero:'img/tappy/hero.webp?v=1',love:'img/tappy/love.webp?v=1',idle:'img/tappy/idle.webp?v=1',blink:'img/tappy/blink.webp?v=1',sad:'img/tappy/sad.webp?v=1',cry:'img/tappy/cry.webp?v=1',aah:'img/tappy/aah.webp?v=1',chew:'img/tappy/chew.webp?v=1',yawn:'img/tappy/yawn.webp?v=1',laugh:'img/tappy/laugh.webp?v=1',wow:'img/tappy/wow.webp?v=1',wave:'img/tappy/wave.webp?v=1',think:'img/tappy/think.webp?v=1',dizzy:'img/tappy/dizzy.webp?v=1',dance1:'img/tappy/dance1.webp?v=1',dance2:'img/tappy/dance2.webp?v=1',jump:'img/tappy/jump.webp?v=1',fly:'img/tappy/fly.webp?v=1',kick:'img/tappy/kick.webp?v=1',piano:'img/tappy/piano.webp?v=1',potty:'img/tappy/potty.webp?v=1',bath:'img/tappy/bath.webp?v=1',brush:'img/tappy/brush.webp?v=1',wash:'img/tappy/wash.webp?v=1',lie:'img/tappy/lie.webp?v=1',sit:'img/tappy/sit.webp?v=1'};

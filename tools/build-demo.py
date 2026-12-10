@@ -20,7 +20,7 @@ sub('<meta charset="utf-8">', '<meta name="robots" content="noindex">\n<meta cha
 sub(re.search(r'<script src="config\.js[^"]*"></script>', s).group(0),
     '<script>window.KNOWD_CONFIG={url:"demo",key:"demo",stripe:{}};</script>')
 sub(re.search(r'<script src="supabase\.js[^"]*"></script>', s).group(0),
-    '<script src="demo-backend.js?v=1"></script>')
+    '<script src="demo-backend.js?v=2"></script>')
 # the demo lives two folders down: point shared files back at the site root
 s = re.sub(r'(?<=["\'`(])(img/|legal\.js|apple-touch-icon\.png|icon-192\.png|icon-512\.png|manifest\.webmanifest|privacy\.html|terms\.html|support\.html|delete\.html)', r'../../\1', s)
 # start signed in as the demo kid
